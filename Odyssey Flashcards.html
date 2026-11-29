@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Odyssey Flashcards</title>
-<meta name="description" content="Flashcards for all 24 books of the Odyssey, in six sections">
+<meta name="description" content="Flashcards for all 24 books + final exam review: themes, symbols, epic conventions & essay prep">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,12 @@
   .a{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(25px,4vw,32px);line-height:1.2;text-align:center;color:var(--gold-soft)}
 .qb{font:500 14px/1.4 Inter,sans-serif;color:#e3c9d1;text-align:center;margin:0 auto 10px;max-width:470px}
   .note{font-size:16px;line-height:1.55;text-align:left;margin:18px auto 0;max-width:470px;color:#f6e9ec;border-top:1px solid rgba(232,210,154,.35);padding-top:14px}
+  .note{white-space:pre-line}
+  .card.long .back{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:40px}
+  .card.long .a{font-size:clamp(19px,3vw,23px);line-height:1.3}
+  .card.long .note{font-size:14.5px;margin-top:12px;padding-top:10px}
+  .card.long .back .hint{display:none}
+  .chip.final{border-color:var(--gold-soft);font-weight:600}
   .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
   .back .hint{color:#d9b9c3}
   .actions{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
@@ -108,7 +114,7 @@
 <div class="meander"></div>
 <header>
   <h1>The Odyssey</h1>
-  <div class="sub">Flashcards for Emily Wilson's translation — all 24 books</div>
+  <div class="sub">Flashcards for Emily Wilson's translation — all 24 books + final exam review</div>
 </header>
 
 <div class="controls" id="filters"></div>
@@ -173,7 +179,7 @@
   <button class="chip on" id="sfxBtn">🔔 Sounds: on</button>
 </div>
 
-<footer>Covers the characters, key events, details and big ideas in all 24 books, grouped into six sections. Missed cards come back later in the round until you get them right. Music starts with your first tap.</footer>
+<footer>Covers the characters, key events, details and big ideas in all 24 books, grouped into six sections. Missed cards come back later in the round until you get them right. Music starts with your first tap.<br>🏛️ <b>Final exam review</b> covers themes, Greek values, symbols, epic conventions, literary devices and character arcs. Switch to Flip cards to also get 10 essay-prep cards with thesis ideas and evidence.</footer>
 
 <script>
 const CARDS = [
@@ -614,23 +620,184 @@ const CARDS = [
  {b:24,t:"Event",q:"Who kills Eupeithes?",a:"Laertes, with a spear thrown with Athena's help",w:["Odysseus","Telemachus","Philoetius"],
   n:"Three generations — grandfather, father and son — fight side by side."},
  {b:24,t:"Event",q:"How does the Odyssey end?",a:"Athena stops the fighting and makes peace, backed by Zeus' thunderbolt",w:["Odysseus kills all the families","Odysseus leaves Ithaca forever","Penelope crowns Telemachus king"],
-  n:"Athena appears as Mentor. The cycle of revenge is ended by the gods — a sudden ending that readers still debate."}
+  n:"Athena appears as Mentor. The cycle of revenge is ended by the gods — a sudden ending that readers still debate."},
+ // ═════════ FINAL EXAM REVIEW — whole book (b:0): themes, Greek values, epic conventions, literary devices, analysis ═════════
+ // Greek values & key terms
+ {b:0,t:"Greek value",q:"What is xenia?",a:"The sacred custom of hospitality between hosts and guests",w:["The Greek word for homecoming","Glory that lives on after death","Cunning intelligence"],
+  n:"Hosts owe strangers food, a bath, a bed, gifts and safe passage before even asking their name. Guests owe respect and must not overstay. Zeus himself protects it."},
+ {b:0,t:"Greek value",q:"Which god is the protector of guests, strangers and beggars?",a:"Zeus",w:["Athena","Poseidon","Hermes"],
+  n:"That's why breaking xenia isn't just rude, it's an offense against the king of the gods. Remember this when you explain why the suitors are punished."},
+ {b:0,t:"Greek value",q:"What does nostos mean?",a:"Homecoming: the hero's return home",w:["Hospitality","Excessive pride","Fate"],
+  n:"The whole poem is a nostos story. It also contrasts Odysseus' return with other heroes' homecomings, especially Agamemnon's deadly one."},
+ {b:0,t:"Greek value",q:"What does kleos mean?",a:"Glory or fame, a reputation that lives on after you die",w:["Cleverness","Homecoming","A guest-gift"],
+  n:"Heroes fight for kleos. Penelope earns it too. In Book 24, Agamemnon's ghost says her loyalty will be famous forever."},
+ {b:0,t:"Greek value",q:"What does metis mean, the quality Odysseus is most famous for?",a:"Cunning intelligence: clever tricks and quick thinking",w:["Brute strength","Loyalty to the gods","Beauty"],
+  n:"The Trojan Horse, 'Nobody', escaping under the sheep, the beggar disguise. Athena loves him because she has metis too."},
+ {b:0,t:"Greek value",q:"What is hubris?",a:"Excessive pride, acting as if you're above the gods or the rules",w:["Hospitality","Grief for the dead","A prophecy"],
+  n:"In Greek stories hubris is almost always punished. Both Odysseus (with the Cyclops) and the suitors show it."},
+ {b:0,t:"Greek value",q:"Which moment is the clearest example of ODYSSEUS' hubris?",a:"Shouting his real name at the Cyclops as he sails away",w:["Tying himself to the mast for the Sirens","Disguising himself as a beggar","Building a raft to leave Calypso"],
+  n:"His bragging lets Polyphemus pray to Poseidon for a curse, and Poseidon makes his journey years longer. His pride costs him and his men."},
+ {b:0,t:"Greek value",q:"Why should a Greek treat every stranger well, even a beggar?",a:"Any stranger might be a god in disguise testing them",w:["Strangers usually carry gold","It's the law of Ithaca's assembly","Beggars can curse you"],
+  n:"In Book 17 even another suitor warns Antinous that the beggar he hit could be a god. That's dramatic irony: the beggar is Odysseus, and Athena is watching."},
+ // Xenia as a theme
+ {b:0,t:"Theme",q:"Which of these hosts shows GOOD xenia?",a:"Eumaeus, who shares his little food with a ragged beggar",w:["Polyphemus","The suitors","The Laestrygonians"],
+  n:"Other good hosts: Nestor, Menelaus, the Phaeacians (King Alcinous and Queen Arete). A poor swineherd being the best host makes the point that xenia is about character, not wealth."},
+ {b:0,t:"Theme",q:"How does Polyphemus twist the rules of xenia?",a:"He eats his guests, and his 'gift' is to eat 'Nobody' last",w:["He makes them stay too long","He refuses to tell his name","He gives them poisoned wine"],
+  n:"He also says the Cyclopes don't care about Zeus. To be fair, Odysseus wasn't a perfect guest either: he walked in and ate the cheese uninvited."},
+ {b:0,t:"Theme",q:"How do the suitors break xenia?",a:"As guests, they eat up the host's wealth for years and abuse a beggar",w:["They refuse to let Telemachus travel","They never bring gifts to Penelope","They steal the bow"],
+  n:"They're bad GUESTS. They plot to murder the host's son and throw things at a stranger. They break xenia from both sides."},
+ {b:0,t:"Theme",q:"How does the poem justify Odysseus killing the suitors?",a:"They broke xenia and ignored many warnings and omens",w:["They tried to steal his ship","Zeus ordered it in Book 1","They had killed Laertes"],
+  n:"Halitherses' eagle omen, Odysseus' warning to Amphinomus, Theoclymenus' vision: they had chances. It echoes Zeus' Book 1 point about Aegisthus ignoring warnings."},
+ // Loyalty, disguise, identity
+ {b:0,t:"Theme",q:"Which servant is DISLOYAL to Odysseus?",a:"Melanthius the goatherd",w:["Eumaeus the swineherd","Philoetius the cowherd","Eurycleia the nurse"],
+  n:"Melanthius kicks the beggar and sneaks weapons to the suitors. Loyal servants are rewarded and disloyal ones are punished. That's a core theme."},
+ {b:0,t:"Symbol",q:"What does Argos the dog represent?",a:"Loyalty that lasts through 20 years",w:["Odysseus' pride","The danger of the sea","The suitors' greed"],
+  n:"Neglected and lying on a dung heap, he recognizes his master, wags his tail and dies. Odysseus has to hide his tears, an emotional moment in Book 17."},
+ {b:0,t:"Symbol",q:"What does the bed built around a living olive tree symbolize?",a:"Their marriage: rooted, secret and impossible to move",w:["Odysseus' wealth","The gods' power","Telemachus growing up"],
+  n:"Penelope's test (asking to move the bed) works because only the real Odysseus would know it can't be moved. Their bond is as fixed as the tree."},
+ {b:0,t:"Symbol",q:"What does Odysseus' great bow symbolize?",a:"His rightful power and identity as king of Ithaca",w:["The power of Apollo","Penelope's cleverness","The Trojan War"],
+  n:"No suitor can string it. Telemachus almost can (he's nearly ready to be a man) but stops when his father signals."},
+ {b:0,t:"Symbol",q:"What does Penelope's weaving and secret unweaving of Laertes' shroud show about her?",a:"She has cunning (metis) to match Odysseus",w:["She has given up on Odysseus","She is obeying the suitors","She is preparing for Laertes' funeral"],
+  n:"She stalls the suitors for three years. Like Odysseus, she uses tricks and patience instead of force."},
+ {b:0,t:"Theme",q:"Odysseus' beggar disguise and Athena's many disguises connect to which theme?",a:"Appearances can be deceiving",w:["Revenge is always wrong","The sea is dangerous","Youth beats age"],
+  n:"Ask who sees through a disguise and who doesn't. The suitors judge by looks. Eumaeus, Penelope and Eurycleia judge by character."},
+ {b:0,t:"Theme",q:"Why does Odysseus test people (Eumaeus, Penelope, Laertes) before revealing himself?",a:"He needs to know who is loyal before he trusts anyone",w:["He enjoys tricking his family","Athena forbids him to speak","He has forgotten who they are"],
+  n:"Agamemnon's ghost in Book 11 warned him to be careful coming home, since Agamemnon was murdered by his own wife. Caution keeps Odysseus alive."},
+ {b:0,t:"Theme",q:"Why does Odysseus tell Polyphemus his name is 'Nobody'?",a:"So when the Cyclops cries 'Nobody is hurting me!' no one comes to help",w:["He is ashamed of his name","Athena told him to","Nobody was his childhood nickname"],
+  n:"Identity theme: giving up his name saves him, and insisting on his name (hubris) dooms him. Later in Ithaca he hides his name on purpose and patiently waits."},
+ // Temptation, choices, fate
+ {b:0,t:"Theme",q:"The Lotus-Eaters, the Sirens and the Cattle of Helios all test what?",a:"Self-control: resisting temptation to stay focused on home",w:["Physical strength","Skill at sailing","Hospitality"],
+  n:"The lotus makes men forget home. The Sirens' song lures sailors to death. The cattle tempt starving men. Only Odysseus passes every test."},
+ {b:0,t:"Theme",q:"According to the poem's opening lines, why did Odysseus' crew die?",a:"Their own recklessness: they ate the sun god's cattle",w:["Odysseus abandoned them","Poseidon drowned them for the Cyclops","They were killed in the Trojan War"],
+  n:"They were warned twice (by Tiresias and Circe) and swore an oath, then ate the cattle while Odysseus slept. Zeus destroys the ship."},
+ {b:0,t:"Theme",q:"What idea does Zeus introduce in Book 1 with the story of Aegisthus?",a:"Humans make their own suffering worse through reckless choices",w:["The gods control every human action","Revenge is always forbidden","Mortals can become gods"],
+  n:"Fate vs. free will: the gods set some things, but people are responsible for ignoring warnings. This applies to the crew and the suitors."},
+ {b:0,t:"Theme",q:"What does the Cyclops' curse predict?",a:"Odysseus will get home late, alone, on a stranger's ship, and find trouble in his house",w:["Odysseus will die at sea","Telemachus will become king","Penelope will remarry"],
+  n:"Every part comes true: 10 years of wandering, all his men lost, the Phaeacian ship, and the suitors. Great evidence for 'actions have consequences.'"},
+ {b:0,t:"Analysis",q:"Why does Odysseus sail closer to Scylla than to Charybdis?",a:"Losing six men is better than losing the whole ship",w:["Scylla is asleep at night","Athena told him Scylla was gone","He wants to fight Scylla for glory"],
+  n:"'Between Scylla and Charybdis' now means choosing between two bad options. A leader has to make painful choices. He doesn't tell his men, which you could criticize."},
+ // Gods
+ {b:0,t:"Analysis",q:"Why does Athena favor Odysseus so much?",a:"He is clever and resourceful, like her",w:["He is her son","He built her temple at Troy","Zeus ordered her to"],
+  n:"In Book 13 she laughs at his lies and says they are two of a kind, both the best at tricks among gods and mortals."},
+ {b:0,t:"Analysis",q:"Which god is Odysseus' main ENEMY, and why?",a:"Poseidon, because Odysseus blinded his son Polyphemus",w:["Zeus, because Odysseus insulted him","Apollo, because of the suitors","Hermes, because of Circe"],
+  n:"Gods help (Athena, Hermes, Ino) and hurt (Poseidon, Helios). The gods are powerful but also personal and emotional, much like humans."},
+ {b:0,t:"Theme",q:"What does the ending (Athena stopping the fight with the suitors' families) suggest?",a:"The cycle of revenge has to end for there to be peace",w:["Odysseus was wrong to come home","The gods don't care about humans","Ithaca will have no king"],
+  n:"Revenge could go on forever: family avenges family. Only divine intervention breaks the cycle. Many readers find the sudden ending surprising, which is a good discussion point."},
+ // Heroism
+ {b:0,t:"Analysis",q:"How is Odysseus different from a warrior hero like Achilles?",a:"He wins mostly through cunning, patience and disguise, not just strength",w:["He never fights anyone","He is a god","He refuses to go to war"],
+  n:"He can fight (the slaughter in Book 22), but his real weapons are his mind and his patience: 20 years of endurance."},
+ {b:0,t:"Analysis",q:"In the underworld, Achilles says he'd rather be a poor laborer alive than king of the dead. What does this suggest?",a:"Life may matter more than glory, which questions the warrior ideal",w:["Achilles regrets nothing","The underworld is a paradise","Odysseus should die young"],
+  n:"Achilles chose a short, glorious life. Now he isn't sure it was worth it. That supports the Odyssey's focus on survival, family and home."},
+ {b:0,t:"Analysis",q:"What is a FAIR criticism of Odysseus as a leader?",a:"He comes home with none of his men, partly because of his own choices",w:["He never cared about his men","He was a coward in battle","He refused help from the gods"],
+  n:"Examples: lingering in the Cyclops' cave out of curiosity, boasting his name, staying a year with Circe until his men nudged him. To be fair, his men also disobey him (the wind bag, the cattle)."},
+ {b:0,t:"Analysis",q:"Which characteristic of an EPIC HERO does Odysseus NOT have?",a:"He never makes mistakes",w:["He is larger than life","He receives help from the gods","He goes on a long, dangerous journey"],
+  n:"Epic heroes have flaws. That's what makes them interesting. Odysseus is proud, curious and a liar, and also brave, loyal and brilliant."},
+ // Character growth
+ {b:0,t:"Character",q:"What is Telemachus' main character arc?",a:"He grows from an unsure boy into a confident man who fights beside his father",w:["He turns from loyal son to traitor","He stays exactly the same","He becomes a god"],
+  n:"Evidence: he calls an assembly (Book 2), travels to Pylos and Sparta (3–4), stands up to the suitors, nearly strings the bow, and fights in Book 22. He's a dynamic character."},
+ {b:0,t:"Character",q:"Why do characters keep telling Telemachus the story of Orestes?",a:"Orestes is a role model, a son who acted boldly to defend his family",w:["Orestes is the suitors' leader","Orestes is Telemachus' brother","Orestes was Odysseus' enemy at Troy"],
+  n:"Orestes avenged his father Agamemnon by killing Aegisthus. The message: Telemachus needs to step up."},
+ {b:0,t:"Character",q:"Why is Clytemnestra used as a FOIL to Penelope?",a:"She betrayed and helped murder her husband, while Penelope stays faithful",w:["She was Penelope's sister","She also wove a shroud","She helped Odysseus at Troy"],
+  n:"A foil is a character who contrasts with another to highlight their traits. The Agamemnon family story runs through the whole poem as a warning."},
+ {b:0,t:"Character",q:"Which best describes Penelope?",a:"Faithful and clever: she tricks the suitors and even tests Odysseus",w:["Helpless and only waits to be rescued","Secretly in love with Antinous","Uninterested in Odysseus' return"],
+  n:"The shroud trick, the bow contest, the bed test. Many readers argue she's Odysseus' equal in cunning."},
+ {b:0,t:"Character",q:"What does the death of Amphinomus, the 'nicest' suitor, show?",a:"Even a decent person shares the punishment when he stays with the wrong group",w:["Odysseus killed him by mistake","Athena saved him","He was secretly the worst suitor"],
+  n:"Odysseus even warns him to leave. He stays anyway, and Athena has already marked him to die. It raises questions about fate and fairness."},
+ {b:0,t:"Character",q:"How has Odysseus changed between the Cyclops episode and his return to Ithaca?",a:"He has learned patience and restraint: he hides his identity and waits",w:["He has become more boastful","He no longer trusts Athena","He has stopped using tricks"],
+  n:"With the Cyclops he couldn't resist bragging. In Ithaca he takes insults, kicks and a thrown stool without revealing himself until the right moment."},
+ // Epic conventions & structure
+ {b:0,t:"Epic convention",q:"The poem opens by asking a goddess to help tell the story. What is this called?",a:"Invocation of the Muse",w:["In medias res","Epic simile","Epithet"],
+  n:"Epic poets called on the Muse (goddess of poetry) for inspiration. The Iliad does it too."},
+ {b:0,t:"Epic convention",q:"The story begins with Odysseus already stuck on Calypso's island, 10 years after Troy. What is this technique?",a:"In medias res: starting in the middle of things",w:["Foreshadowing","Invocation","Dramatic irony"],
+  n:"We learn the earlier adventures later, through Odysseus' flashback in Books 9–12."},
+ {b:0,t:"Epic convention",q:"A long comparison using 'like' or 'as', sometimes for many lines, is called…",a:"An epic (Homeric) simile",w:["An epithet","A metaphor","Hyperbole"],
+  n:"Example: in Book 23, Penelope's joy at holding Odysseus is compared to shipwrecked sailors finally reaching land. The image flips: SHE feels like the survivor."},
+ {b:0,t:"Epic convention",q:"Repeated descriptive phrases like 'rosy-fingered Dawn' are called…",a:"Epithets",w:["Epic similes","Invocations","Allusions"],
+  n:"They describe a person or thing's key trait (grey-eyed Athena, much-enduring Odysseus)."},
+ {b:0,t:"Epic convention",q:"Why does the Odyssey use so many repeated phrases and scenes?",a:"It was an oral poem, and repetition helped bards memorize and perform it",w:["Homer ran out of ideas","To make the poem longer","Translators added them"],
+  n:"Bards performed from memory for hours. Repeated epithets and typical scenes (feasts, sacrifices, arrivals) were building blocks."},
+ {b:0,t:"Context",q:"Who is traditionally credited with composing the Odyssey?",a:"Homer, a Greek poet around the 8th century BCE",w:["Sophocles","Virgil","Plato"],
+  n:"Tradition says he was blind. The poems came out of a long oral tradition before they were written down."},
+ {b:0,t:"Context",q:"What is special about Emily Wilson's 2017 translation?",a:"She was the first woman to publish an English translation of the Odyssey",w:["It is written in prose","It changes the ending","It is the oldest English version"],
+  n:"She kept the line count the same as Homer's and used plain, direct language, like 'complicated man' in the first line."},
+ {b:0,t:"Structure",q:"Books 1–4, which focus on Telemachus, are often called…",a:"The Telemachy",w:["The Iliad","The Nekyia","The Nostoi"],
+  n:"The poem's three parts: the Telemachy (1–4), the wanderings (5–12), and the return to Ithaca and revenge (13–24)."},
+ {b:0,t:"Structure",q:"Who narrates Books 9–12 (the Cyclops, Circe, the underworld, the Sirens)?",a:"Odysseus himself, telling the Phaeacians",w:["Homer directly","Athena","Telemachus"],
+  n:"It's a flashback inside the story. Since Odysseus is a famous liar, some readers wonder how much he exaggerates. He's a possibly unreliable narrator."},
+ {b:0,t:"Epic convention",q:"Odysseus' visit to the land of the dead (Book 11) is an example of which epic archetype?",a:"Descent into the underworld",w:["The call to adventure","The wise old mentor","The return with the prize"],
+  n:"Many epic heroes visit the dead and come back wiser. Odysseus gets Tiresias' prophecy and meets his mother, Achilles and Agamemnon."},
+ {b:0,t:"Analysis",q:"Why include bards like Phemius and Demodocus in the story?",a:"They show the power of song to preserve kleos, mirroring Homer himself",w:["They are secretly gods","They spy for the suitors","They provide comic relief only"],
+  n:"Demodocus' song about Troy makes Odysseus weep and leads to him revealing his name. The poem is about how stories make heroes immortal."},
+ // Literary devices
+ {b:0,t:"Literary device",q:"When the suitors mock the beggar, not knowing he's Odysseus, it creates…",a:"Dramatic irony",w:["Situational irony","Foreshadowing","Flashback"],
+  n:"Dramatic irony is when the audience knows something the characters don't. Books 17–21 are full of it, and it builds suspense."},
+ {b:0,t:"Literary device",q:"Theoclymenus sees the suitors' faces covered in darkness and the walls dripping with blood. This is…",a:"Foreshadowing",w:["An epic simile","An epithet","A flashback"],
+  n:"Other foreshadowing: Halitherses' two eagles (Book 2) and Penelope's dream of an eagle killing her geese (Book 19)."},
+ {b:0,t:"Literary device",q:"In Penelope's dream, an eagle kills her 20 geese. What do they represent?",a:"The eagle is Odysseus, the geese are the suitors",w:["The eagle is Zeus, the geese are the crew","The eagle is Telemachus, the geese are the maids","The eagle is Athena, the geese are the Phaeacians"],
+  n:"In the dream the eagle even explains itself. The disguised Odysseus tells her the dream means exactly what it says."},
+ {b:0,t:"Literary device",q:"When Eurycleia finds the scar, the story pauses to tell how Odysseus got it on a boar hunt. This is…",a:"A flashback (digression)",w:["In medias res","Foreshadowing","An invocation"],
+  n:"It builds suspense at the most tense moment and explains his name, given by his grandfather Autolycus."},
+ {b:0,t:"Literary device",q:"Penelope tests the 'stranger' with the bed. Odysseus tested everyone else with lies. What kind of irony is it that HE is now the one being tested?",a:"Situational irony",w:["Dramatic irony","Verbal irony","No irony at all"],
+  n:"Situational irony is when the opposite of what you expect happens. The master tester gets out-tricked by his wife, and he loses his temper for once."},
+ {b:0,t:"Literary device",q:"A character who contrasts with another to highlight their qualities is a…",a:"Foil",w:["Epithet","Archetype","Narrator"],
+  n:"Foils in the Odyssey: Penelope vs. Clytemnestra, Telemachus vs. Orestes, Eumaeus vs. Melanthius, Odysseus vs. Agamemnon."},
+ // Theme statements & big picture
+ {b:0,t:"Theme",q:"Which is a THEME statement, not just a topic?",a:"Loyalty is rewarded, while betrayal is punished",w:["Loyalty","Odysseus goes home","The Cyclops is a monster"],
+  n:"A theme is a complete idea about life that the story suggests. 'Loyalty' alone is only a topic. A plot summary isn't a theme either."},
+ {b:0,t:"Theme",q:"Which is another strong theme statement for the Odyssey?",a:"Cleverness and patience can be more powerful than strength",w:["Odysseus is clever","The Trojan War lasted ten years","Athena is a goddess"],
+  n:"Other themes: the longing for home, the importance of hospitality, pride comes before a fall, appearances can be deceiving, and perseverance through suffering."},
+ {b:0,t:"Theme",q:"Which theme does Odysseus choosing mortal Penelope over immortality with Calypso best support?",a:"Home and human love matter more than an easy, perfect life",w:["The gods always win","Pride leads to a fall","Strangers can't be trusted"],
+  n:"Calypso offers him eternal youth. He admits she's more beautiful, but he still cries on the shore every day for home."},
+ // Timeline & facts
+ {b:0,t:"Timeline",q:"How long is Odysseus away from Ithaca?",a:"20 years: 10 at war in Troy, 10 getting home",w:["10 years","7 years","30 years"],
+  n:"About 7 of the 10 travel years are spent on Calypso's island, and 1 with Circe."},
+ {b:0,t:"Timeline",q:"Which famous Trojan War trick is credited to Odysseus?",a:"The wooden horse",w:["Achilles' heel","Paris' arrow","The golden apple"],
+  n:"Demodocus sings about it in Book 8, and Odysseus weeps. It's proof of his metis."},
+ {b:0,t:"Timeline",q:"Which of these adventures happens FIRST?",a:"The Lotus-Eaters",w:["Circe","The Sirens","Calypso"],
+  n:"Order: Cicones → Lotus-Eaters → Cyclops → Aeolus → Laestrygonians → Circe → Underworld → Sirens → Scylla & Charybdis → Thrinacia (the cattle) → Calypso → Phaeacians."},
+ {b:0,t:"Timeline",q:"Which adventure comes right BEFORE Odysseus washes up on Calypso's island?",a:"Thrinacia and the Cattle of Helios",w:["The Cyclops","Aeolus and the bag of winds","The Lotus-Eaters"],
+  n:"Zeus wrecks the ship. Odysseus alone survives, passing Charybdis again, and drifts nine days to Ogygia."},
+ {b:0,t:"Timeline",q:"Which adventure happens AFTER the underworld?",a:"The Sirens",w:["The Cyclops","Circe's first spell on the crew","Aeolus' bag of winds"],
+  n:"After the underworld they return briefly to Circe to bury Elpenor. She warns them about the Sirens, Scylla and Charybdis, and the cattle."},
+ // ESSAY PREP — flip mode only (no multiple-choice options)
+ {b:0,t:"Essay prep",q:"Is Odysseus a true hero? Take a side.",a:"Thesis idea: Odysseus is a hero because of his intelligence and endurance, even though pride makes him flawed",
+  n:"FOR: outsmarts the Cyclops, resists Sirens and Calypso, endures 20 years, protects his family, restores order.\nAGAINST: his boasting brings Poseidon's anger, no men survive, harsh revenge (the maids).\nTip: admit the counterargument, then explain why your side wins."},
+ {b:0,t:"Essay prep",q:"How does the Odyssey show the importance of xenia?",a:"Thesis idea: Good hosts are rewarded and those who break xenia are destroyed",
+  n:"GOOD: Nestor, Menelaus, the Phaeacians, Eumaeus.\nBAD: Polyphemus (eats guests), the Laestrygonians, the suitors (abusive guests).\nRESULT: Polyphemus blinded, suitors killed. Zeus protects strangers."},
+ {b:0,t:"Essay prep",q:"Was Odysseus justified in killing the suitors?",a:"Thesis idea: Yes by Greek values (they broke xenia and ignored warnings), but the poem raises doubts",
+  n:"JUSTIFIED: they ate his wealth, plotted to kill Telemachus, pressured Penelope, mistreated a guest, ignored omens.\nDOUBTS: Amphinomus was decent; the maids are hanged; the families seek revenge until Athena steps in.\nConnect to the theme of justice vs. revenge."},
+ {b:0,t:"Essay prep",q:"How does Telemachus change over the course of the poem?",a:"Thesis idea: He grows from a passive boy into a confident adult worthy of his father",
+  n:"BEGINNING: can't control the suitors, unsure Odysseus is even his father.\nMIDDLE: calls the assembly, travels to Pylos and Sparta, learns from Nestor and Menelaus.\nEND: plans with Odysseus, nearly strings the bow, fights in Book 22. Athena (Mentor) guides him."},
+ {b:0,t:"Essay prep",q:"Is Penelope Odysseus' equal?",a:"Thesis idea: Penelope matches Odysseus in cunning and loyalty, making her his true partner",
+  n:"Evidence: the shroud trick (3 years), questioning the beggar, setting the bow contest, and the bed test that even fools Odysseus.\nContrast: Clytemnestra. Agamemnon's ghost praises her kleos in Book 24."},
+ {b:0,t:"Essay prep",q:"Do the characters control their own fate, or do the gods?",a:"Thesis idea: The gods shape events, but humans are responsible for their own choices",
+  n:"GODS: Poseidon delays him, Athena guides him, Zeus wrecks the ship.\nCHOICES: the crew opens the wind bag and eats the cattle, the suitors ignore omens, Odysseus boasts.\nKey evidence: Zeus' speech in Book 1 about Aegisthus."},
+ {b:0,t:"Essay prep",q:"Is Odysseus a good leader?",a:"Thesis idea: Odysseus is brave and clever, but his secrecy and pride cost his men their lives",
+  n:"GOOD: saves men from the lotus, rescues them from Circe, makes the hard Scylla choice.\nBAD: Cyclops cave curiosity, boasting, doesn't tell them about the wind bag or Scylla, stays a year with Circe.\nBut: the crew ignores direct orders about the cattle."},
+ {b:0,t:"Essay prep",q:"How does the theme 'appearances can be deceiving' run through the poem?",a:"Thesis idea: Disguise lets the faithful be revealed and the wicked expose themselves",
+  n:"Athena as Mentes, Mentor, a young shepherd and a girl. Odysseus as a beggar.\nWho passes: Eumaeus, Penelope, Eurycleia, Argos.\nWho fails: Antinous, Melanthius, Melantho, Eurymachus."},
+ {b:0,t:"Essay prep",q:"Why does the poem keep retelling the story of Agamemnon, Clytemnestra and Orestes?",a:"Thesis idea: It's a warning and a model, the homecoming Odysseus must avoid and the son Telemachus must become",
+  n:"Book 1: Zeus on Aegisthus. Books 3–4: Nestor and Menelaus. Book 11: Agamemnon's ghost warns Odysseus. Book 24: his ghost praises Penelope.\nOdysseus succeeds where Agamemnon failed because of caution and Penelope's loyalty."},
+ {b:0,t:"Essay prep",q:"How do the temptations Odysseus faces connect to the theme of homecoming?",a:"Thesis idea: Each temptation offers an easier life, and choosing home over them proves what matters most",
+  n:"Lotus (forget home), Sirens (knowledge and fame), Circe (a year of comfort), Calypso (immortality), the Phaeacians (marriage to Nausicaa).\nHe rejects them all. The crew fails the cattle test and never gets home."}
 ];
 
 const $ = id => document.getElementById(id);
 let filter = "all", deck = [], idx = 0, flipped = false, answered = false, pendingOk = false,
     known = 0, streak = 0, best = 0, missed = new Set(), roundSize = 0, charsOnly = false, mode = "mc";
-try { best = +localStorage.getItem("odyBest") || 0; const m = localStorage.getItem("odyMode"); if (m) mode = m; const f = localStorage.getItem("odySec"); if (f && (f==="all"||/^\d+-\d+$/.test(f))) filter = f; } catch(e){}
+try { best = +localStorage.getItem("odyBest") || 0; const m = localStorage.getItem("odyMode"); if (m) mode = m; const f = localStorage.getItem("odySec"); if (f && (f==="all"||f==="final"||/^\d+-\d+$/.test(f))) filter = f; } catch(e){}
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 const SECTIONS = [[1,4],[5,8],[9,12],[13,16],[17,20],[21,24]];
-const inSec = (c,f) => { if (f==="all") return true; const [lo,hi]=String(f).split("-").map(Number); return c.b>=lo && c.b<=hi; };
-const pool = () => CARDS.filter(c=>inSec(c,filter) && (!charsOnly || c.t==="Character"));
+const inSec = (c,f) => { if (f==="final") return c.b===0; if (c.b===0) return false; if (f==="all") return true; const [lo,hi]=String(f).split("-").map(Number); return c.b>=lo && c.b<=hi; };
+const usable = c => mode==="flip" || (c.w && c.w.length); // essay-prep cards have no choices: flip mode only
+const pool = () => CARDS.filter(c=>inSec(c,filter) && usable(c) && (!charsOnly || c.t==="Character"));
 
 function buildFilters(){
-  const cnt = f => CARDS.filter(c=>inSec(c,f) && (!charsOnly||c.t==="Character")).length;
+  const cnt = f => CARDS.filter(c=>inSec(c,f) && usable(c) && (!charsOnly||c.t==="Character")).length;
   const opts = [["all","All books",cnt("all")]].concat(SECTIONS.map(([lo,hi])=>[lo+"-"+hi,"Books "+lo+"–"+hi,cnt(lo+"-"+hi)]));
   $("filters").innerHTML = opts.map(([v,l,c])=>`<button class="chip${String(v)===String(filter)?" on":""}" data-v="${v}">${l}<small>${c}</small></button>`).join("")
+    + `<button class="chip final${filter==="final"?" on":""}" data-v="final">🏛️ Final exam review<small>${cnt("final")}</small></button>`
     + `<button class="chip${charsOnly?" on":""}" id="charChip">👤 Characters only</button>`;
   $("filters").querySelectorAll(".chip[data-v]").forEach(btn=>btn.onclick=()=>{ filter = btn.dataset.v; try{localStorage.setItem("odySec",filter);}catch(e){} buildFilters(); start(); });
   $("charChip").onclick = () => { charsOnly = !charsOnly; buildFilters(); start(); };
@@ -653,7 +820,8 @@ function show(){
   $("card").classList.remove("flipped");
   const fill = () => {
     $("q").textContent = c.q; $("qb").textContent = c.q; $("a").textContent = c.a; $("n").textContent = c.n || "";
-    const tag = `Book ${c.b} · ${c.t}`;
+    const tag = c.b ? `Book ${c.b} · ${c.t}` : `Whole book · ${c.t}`;
+    $("card").classList.toggle("long", c.a.length > 70 || (c.n||"").length > 260);
     $("tagF").textContent = tag; $("tagB").textContent = tag;
     $("numF").textContent = $("numB").textContent = `${idx+1}/${deck.length}`;
     $("hintF").textContent = mode==="mc" ? "Pick an answer (or press 1–4)" : "Tap or press space to reveal";
