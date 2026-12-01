@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡Repaso de Español! - 9th Grade Drill</title>
-<meta name="description" content="Unidad 3.1 vocab, grammar lessons, conjugation trainer (present, imperfect, preterite), warm-ups & a 2-player challenge">
+<meta name="description" content="Test review: travel, childhood & biography vocab, preterite (regular + U/I/J stems), imperfect, numbers, conjugation trainer & 2-player game">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
                 <span class="text-3xl">✨</span>
                 <div>
                     <h1 class="text-xl font-bold text-pink-600">¡Repaso de Español!</h1>
-                    <p class="text-xs text-gray-500">Unidad 3.1 · Imperfecto · Gramática</p>
+                    <p class="text-xs text-gray-500">R2 · Pretérito · Imperfecto · Vocab</p>
                 </div>
             </div>
             
@@ -79,6 +79,7 @@
                 <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Modo de Práctica</span>
                 <h2 class="text-2xl font-bold text-gray-800">Tarjetas de Vocabulario</h2>
             </div>
+            <div class="flex justify-center mb-4"><select onchange="setVocabCat(this.value)" class="vocab-cat bg-white border-2 border-pink-100 rounded-xl px-3 py-2 text-sm font-bold text-gray-600 focus:outline-none focus:border-pink-400"></select></div>
             <div class="max-w-md mx-auto card-flip h-64 cursor-pointer" onclick="flipCard()">
                 <div id="flashcard" class="card-inner w-full h-full relative rounded-3xl shadow-lg border-2 border-pink-100 bg-white p-6 flex flex-col justify-between text-center">
                     <div class="card-front absolute inset-0 p-6 flex flex-col justify-between items-center bg-white rounded-3xl">
@@ -113,6 +114,7 @@
                 <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Demuestra lo que sabes</span>
                 <h2 class="text-2xl font-bold text-gray-800">Opción Múltiple</h2>
             </div>
+            <div class="flex justify-center mb-4"><select onchange="setVocabCat(this.value)" class="vocab-cat bg-white border-2 border-pink-100 rounded-xl px-3 py-2 text-sm font-bold text-gray-600 focus:outline-none focus:border-pink-400"></select></div>
             <div class="text-center mb-6">
                 <span class="text-xs text-gray-400 font-bold block mb-1" id="quiz-cat">CATEGORÍA</span>
                 <p class="text-xl font-bold text-gray-800" id="quiz-question">Pregunta...</p>
@@ -122,7 +124,7 @@
         <!-- ===== GRAMÁTICA (lessons + practice) ===== -->
         <div id="view-grammar" class="view-panel hidden max-w-2xl mx-auto">
             <div class="text-center mb-5">
-                <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Unidad 3.1 · Antes y ahora</span>
+                <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">R2 · Repaso para el examen</span>
                 <h2 class="text-2xl font-bold text-gray-800">Gramática 📘</h2>
                 <p class="text-sm text-gray-500 font-semibold">Read a mini-lesson, then practice below 👇</p>
             </div>
@@ -315,7 +317,113 @@
 
             { cat: "Los Recuerdos", es: "extrañar", en: "to miss" },
             { cat: "Los Recuerdos", es: "marcar la infancia de alguien", en: "to leave a mark on one's childhood" },
-            { cat: "Los Recuerdos", es: "traer buenos / malos recuerdos", en: "to bring back good / bad memories" }
+            { cat: "Los Recuerdos", es: "traer buenos / malos recuerdos", en: "to bring back good / bad memories" },
+            { cat: "Las Actividades", es: "caminar", en: "to walk" },
+            { cat: "Las Actividades", es: "esquiar", en: "to ski" },
+            { cat: "Las Actividades", es: "explorar", en: "to explore" },
+            { cat: "Las Actividades", es: "bañarse (en un río, en el mar)", en: "to swim (in a river, in the sea)" },
+            { cat: "Las Actividades", es: "recorrer", en: "to go all over" },
+            { cat: "Las Actividades", es: "ir a la montaña", en: "to go to the mountains" },
+            { cat: "Las Actividades", es: "ir a la playa", en: "to go to the beach" },
+            { cat: "Las Actividades", es: "ir de campamento", en: "to go camping" },
+            { cat: "Las Actividades", es: "ir de excursión", en: "to go hiking / on an outing" },
+            { cat: "Las Actividades", es: "ir de viaje", en: "to travel / go on a trip" },
+            { cat: "Las Actividades", es: "hacer un crucero", en: "to go on a cruise" },
+            { cat: "Las Actividades", es: "hacer una excursión", en: "to go on a hike / trip" },
+            { cat: "Las Actividades", es: "hacer esnórquel", en: "to snorkel" },
+            { cat: "Las Actividades", es: "ver ballenas", en: "to go whale watching" },
+            { cat: "Las Actividades", es: "ver pingüinos", en: "to see penguins" },
+            { cat: "Las Actividades", es: "ver atracciones turísticas", en: "to see tourist attractions" },
+            { cat: "El Alojamiento", es: "el campamento", en: "campsite" },
+            { cat: "El Alojamiento", es: "el albergue", en: "hostel, inn" },
+            { cat: "El Alojamiento", es: "el hotel", en: "hotel" },
+            { cat: "El Alojamiento", es: "el apartamento turístico", en: "tourist apartment" },
+            { cat: "Medios de Transporte", es: "ir en autobús", en: "to go by bus" },
+            { cat: "Medios de Transporte", es: "ir en avión", en: "to go by plane" },
+            { cat: "Medios de Transporte", es: "ir en barco", en: "to go by boat" },
+            { cat: "Medios de Transporte", es: "ir en bicicleta", en: "to go by bike" },
+            { cat: "Medios de Transporte", es: "ir en auto / en carro", en: "to go by car" },
+            { cat: "Medios de Transporte", es: "ir en tren", en: "to go by train" },
+            { cat: "Medios de Transporte", es: "ir a pie", en: "to go on foot" },
+            { cat: "Los Números Ordinales", es: "primero/a (primer)", en: "first" },
+            { cat: "Los Números Ordinales", es: "segundo/a", en: "second" },
+            { cat: "Los Números Ordinales", es: "tercero/a (tercer)", en: "third" },
+            { cat: "Los Números Ordinales", es: "cuarto/a", en: "fourth" },
+            { cat: "Los Números Ordinales", es: "quinto/a", en: "fifth" },
+            { cat: "Los Números Ordinales", es: "sexto/a", en: "sixth" },
+            { cat: "Los Números Ordinales", es: "séptimo/a", en: "seventh" },
+            { cat: "Los Números Ordinales", es: "octavo/a", en: "eighth" },
+            { cat: "Los Números Ordinales", es: "noveno/a", en: "ninth" },
+            { cat: "Los Números Ordinales", es: "décimo/a", en: "tenth" },
+            { cat: "Las Direcciones", es: "ir a Calafate", en: "to go to Calafate" },
+            { cat: "Las Direcciones", es: "ir de Mendoza a Córdoba", en: "to go from Mendoza to Córdoba" },
+            { cat: "Las Direcciones", es: "pasar por Rosario", en: "to pass through Rosario" },
+            { cat: "Las Direcciones", es: "estar en Ushuaia", en: "to be in Ushuaia" },
+            { cat: "Describir Experiencias", es: "el diario de viaje", en: "travel diary" },
+            { cat: "Describir Experiencias", es: "compartir", en: "to share" },
+            { cat: "Describir Experiencias", es: "contar (ue)", en: "to tell" },
+            { cat: "Describir Experiencias", es: "describir", en: "to describe" },
+            { cat: "Describir Experiencias", es: "recomendar (ie)", en: "to recommend" },
+            { cat: "Describir Experiencias", es: "recordar (ue)", en: "to remember" },
+            { cat: "Experiencias Positivas", es: "Fue divertido.", en: "It was fun." },
+            { cat: "Experiencias Positivas", es: "Fue espectacular.", en: "It was spectacular." },
+            { cat: "Experiencias Positivas", es: "Fue impresionante.", en: "It was amazing." },
+            { cat: "Experiencias Positivas", es: "Fue genial.", en: "It was great, wonderful." },
+            { cat: "Experiencias Positivas", es: "Fue increíble.", en: "It was incredible." },
+            { cat: "Experiencias Positivas", es: "La pasé (muy) bien.", en: "I had a (very) good time." },
+            { cat: "Experiencias Negativas", es: "Fue aburrido.", en: "It was boring." },
+            { cat: "Experiencias Negativas", es: "Fue decepcionante.", en: "It was disappointing." },
+            { cat: "Experiencias Negativas", es: "Fue terrible.", en: "It was terrible." },
+            { cat: "Experiencias Negativas", es: "Fue un desastre.", en: "It was a disaster." },
+            { cat: "Conseguir Objetos", es: "regalar", en: "to give as a present" },
+            { cat: "Conseguir Objetos", es: "conseguir (i)", en: "to get" },
+            { cat: "Conseguir Objetos", es: "comprar", en: "to buy" },
+            { cat: "Conseguir Objetos", es: "dar", en: "to give" },
+            { cat: "Conseguir Objetos", es: "hacer", en: "to make / to do" },
+            { cat: "Conseguir Objetos", es: "prestar", en: "to lend" },
+            { cat: "Conseguir Objetos", es: "traer", en: "to bring" },
+            { cat: "La Biografía", es: "nacer", en: "to be born" },
+            { cat: "La Biografía", es: "pasar la infancia", en: "to spend one's childhood" },
+            { cat: "La Biografía", es: "conocer a alguien", en: "to meet someone" },
+            { cat: "La Biografía", es: "dar clases", en: "to teach classes" },
+            { cat: "La Biografía", es: "tener (ie) hijos", en: "to have children" },
+            { cat: "La Biografía", es: "trasladarse", en: "to move (to another place)" },
+            { cat: "La Biografía", es: "tener (ie) reconocimiento", en: "to get recognition" },
+            { cat: "La Biografía", es: "recibir premios", en: "to receive awards" },
+            { cat: "La Biografía", es: "morir (ue)", en: "to die" },
+            { cat: "Contar una Historia", es: "Era un día / una noche…", en: "It was a day / a night…" },
+            { cat: "Contar una Historia", es: "Un día", en: "One day" },
+            { cat: "Contar una Historia", es: "entonces = en ese momento", en: "then, at that moment" },
+            { cat: "Contar una Historia", es: "de repente", en: "suddenly" },
+            { cat: "Contar una Historia", es: "después de unos minutos", en: "after a few minutes" },
+            { cat: "Contar una Historia", es: "después = luego", en: "then, afterwards" },
+            { cat: "Contar una Historia", es: "más tarde", en: "later" },
+            { cat: "Contar una Historia", es: "unos años después", en: "some years later" },
+            { cat: "Contar una Historia", es: "al final", en: "in the end" },
+            { cat: "Los Números 1000–100 000", es: "mil", en: "1000" },
+            { cat: "Los Números 1000–100 000", es: "mil uno", en: "1001" },
+            { cat: "Los Números 1000–100 000", es: "mil veintitrés", en: "1023" },
+            { cat: "Los Números 1000–100 000", es: "mil cien", en: "1100" },
+            { cat: "Los Números 1000–100 000", es: "mil ciento treinta y cinco", en: "1135" },
+            { cat: "Los Números 1000–100 000", es: "mil doscientos", en: "1200" },
+            { cat: "Los Números 1000–100 000", es: "mil quinientos", en: "1500" },
+            { cat: "Los Números 1000–100 000", es: "mil setecientos", en: "1700" },
+            { cat: "Los Números 1000–100 000", es: "mil novecientos", en: "1900" },
+            { cat: "Los Números 1000–100 000", es: "dos mil uno", en: "2001" },
+            { cat: "Los Números 1000–100 000", es: "dos mil veinticuatro", en: "2024" },
+            { cat: "Los Números 1000–100 000", es: "cinco mil", en: "5000" },
+            { cat: "Los Números 1000–100 000", es: "nueve mil", en: "9000" },
+            { cat: "Los Números 1000–100 000", es: "cien mil", en: "100 000" },
+            { cat: "Reaccionar", es: "¿Y (entonces) qué pasó?", en: "So (then) what happened?" },
+            { cat: "Reaccionar", es: "¿Y qué hiciste?", en: "And what did you do?" },
+            { cat: "Reaccionar", es: "¿De verdad?", en: "Really?" },
+            { cat: "Reaccionar", es: "¿Ah, sí?", en: "Seriously?" },
+            { cat: "Reaccionar", es: "¡Qué bueno!", en: "That's great!" },
+            { cat: "Reaccionar", es: "¡Qué suerte!", en: "How lucky!" },
+            { cat: "Reaccionar", es: "¡Qué gracioso!", en: "How funny!" },
+            { cat: "Reaccionar", es: "¡Qué mal!", en: "How awful!" },
+            { cat: "Reaccionar", es: "¡Qué miedo!", en: "How scary!" },
+            { cat: "Reaccionar", es: "¡Qué horror!", en: "How terrible!" }
         ];
 
         const verbData = [
@@ -682,9 +790,10 @@
             <li><b>Age:</b> Cuando <b>tenía</b> cuatro años… (use tener!)</li>
             <li><b>Time:</b> <b>Eran</b> las ocho. / <b>Era</b> la una.</li>
             <li><b>Ongoing actions</b>, often with <b>mientras</b>: Mientras yo <b>estudiaba</b>, mi hermano <b>veía</b> la tele.</li>
-            <li><b>Feelings & opinions in the past:</b> Me <b>gustaba</b>… / <b>Estaba</b> contenta.</li>
+            <li><b>Health & emotions:</b> <b>Estaba</b> enferma. / El estudiante <b>estaba</b> nervioso. / Me <b>gustaba</b>…</li>
+            <li><b>Dates:</b> <b>Era</b> el cinco de mayo.</li>
             </ul>
-            <p class="mt-2">🔎 <b>Trigger words:</b> antes · de niño/a · a los cuatro años · cuando era pequeño/a · en los años ochenta · en el siglo XX · hace cien años · siempre · todos los días · a menudo · mientras</p>` },
+            <p class="mt-2">🔎 <b>Trigger words:</b> antes · de niño/a · a los cuatro años · cuando era pequeño/a · en los años ochenta · en el siglo XX · hace cien años · siempre · todos los días · cada año · cada verano · a veces · de vez en cuando · a menudo · mientras</p>` },
         { icon: '⚖️', title: 'Antes vs. ahora (imperfect vs. present)', body: `
             ${tbl(['Antes (imperfecto)', 'Ahora (presente)'], [['La gente <b>enviaba</b> cartas.', 'La gente <b>envía</b> mensajes de texto.'], ['<b>Escuchábamos</b> la radio.', '<b>Usamos</b> plataformas de streaming.'], ['<b>Había</b> carruajes.', '<b>Hay</b> tráfico y tranvías.'], ['Los colegios no <b>eran</b> mixtos.', 'Los colegios <b>son</b> mixtos.']])}
             <p>🔎 <b>Present-tense triggers:</b> ahora · hoy en día · en la actualidad</p>
@@ -701,9 +810,48 @@
         { icon: '🧩', title: 'Review: tricky present-tense verbs', body: `
             ${tbl(['', 'jugar (u→ue)', 'tener (-go + ie)', 'hacer (-go)', 'enviar (í)'], P6.map((p, i) => [p, ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'][i], ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'][i], ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'][i], ['envío', 'envías', 'envía', 'enviamos', 'enviáis', 'envían'][i]]))}
             <p>💡 Stem changes skip <b>nosotros</b> and <b>vosotros</b> (the "boot" verbs 👢).</p>` },
-        { icon: '📝', title: 'Bonus review: imperfect vs. preterite', body: `
-            ${tbl(['Imperfecto 🎞️ (background, habit)', 'Pretérito 📸 (one finished action)'], [['Todos los veranos <b>íbamos</b> a la playa.', 'El verano pasado <b>fuimos</b> a la playa.'], ['De niño, <b>veía</b> dibujos animados.', 'Ayer <b>vi</b> una película.'], ['siempre, a menudo, todos los días, mientras', 'ayer, una vez, el año pasado, de repente']])}
-            <p>Think: <b>imperfect = the movie</b> (ongoing, repeated). <b>Preterite = the snapshot</b> (happened once, done).</p>` },
+        { icon: '📸', title: 'The preterite: regular verbs', body: `
+            <p>Use the preterite for <b>completed</b> actions in the past: <i>Ayer <b>fui</b> a la tienda. El lunes pasado <b>compró</b> una camisa.</i></p>
+            ${tbl(['', 'hablar', 'comer', 'vivir'], P6.map((p, i) => [p, 'habl' + ['é', 'aste', 'ó', 'amos', 'asteis', 'aron'][i], 'com' + ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'][i], 'viv' + ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'][i]]))}
+            <p>💡 Accents on <b>yo</b> and <b>él/ella</b>: hablé, habló, comí, comió. Without the accent, <i>hablo</i> is present tense!</p>
+            <p>💡 <b>-car / -gar / -zar</b> change spelling in yo only: busqué, llegué, empecé, jugué.</p>
+            <p>🔎 <b>Trigger words:</b> ayer · anoche · el lunes pasado · la semana pasada · el año pasado · una vez · de repente · en 2019</p>` },
+        { icon: '🧩', title: 'Irregular preterite: U, I and J stems', body: `
+            ${tbl(['Stem', 'Verbs'], [['<b>U</b>', 'estar → <b>estuv</b>- · tener → <b>tuv</b>- · poner → <b>pus</b>- · poder → <b>pud</b>-'], ['<b>I</b>', 'querer → <b>quis</b>- · hacer → <b>hic</b>- (hizo) · venir → <b>vin</b>-'], ['<b>J</b>', 'decir → <b>dij</b>- · traer → <b>traj</b>- · traducir → <b>traduj</b>-']])}
+            <p>All of them use the same special endings, with <b>no accents</b>:</p>
+            ${tbl(['', 'endings', 'tener', 'decir (J)'], P6.map((p, i) => [p, ['-e', '-iste', '-o', '-imos', '-isteis', '-ieron'][i] + (i === 5 ? ' (J: <b>-eron</b>)' : ''), ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'][i], ['dije', 'dijiste', 'dijo', 'dijimos', 'dijisteis', 'dijeron'][i]]))}
+            <p>💡 J-stems drop the i in ellos: dij<b>eron</b>, traj<b>eron</b>, traduj<b>eron</b> (not dijieron).</p>
+            <p>💡 hacer: <b>hizo</b> (c→z so it keeps the same sound). querer in the preterite often means <b>tried</b>: <i>Quise llamarte</i> = I tried to call you.</p>` },
+        { icon: '👯', title: 'ser = ir, plus ver and dar', body: `
+            ${tbl(['', 'ser / ir', 'ver', 'dar'], P6.map((p, i) => [p, ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'][i], ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'][i], ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'][i]]))}
+            <p>💡 <b>ser</b> and <b>ir</b> are identical in the preterite. Use context: <i>Fui a la playa</i> (I went) vs. <i>Fue genial</i> (It was great).</p>
+            <p>💡 No accents on fui, fue, vi, vio, di, dio. <b>dar</b> is an -ar verb but takes -er/-ir endings.</p>` },
+        { icon: '👢', title: '-ir stem changers: only él & ellos', body: `
+            <p>-ir boot verbs change their stem in the preterite <b>only in él/ella/usted and ellos/ellas/ustedes</b>:</p>
+            ${tbl(['', 'dormir (o→u)', 'sentir (e→i)'], P6.map((p, i) => [p, ['dormí', 'dormiste', '<b>durmió</b>', 'dormimos', 'dormisteis', '<b>durmieron</b>'][i], ['sentí', 'sentiste', '<b>sintió</b>', 'sentimos', 'sentisteis', '<b>sintieron</b>'][i]]))}
+            <p>Same pattern: morir → <b>murió, murieron</b> · conseguir → <b>consiguió, consiguieron</b>.</p>
+            <p>💡 -ar and -er boot verbs (contar, recordar, recomendar) do <b>not</b> change in the preterite: conté, recordó, recomendaron.</p>` },
+        { icon: '🎬', title: 'Preterite vs. imperfect (SIMBA)', body: `
+            ${tbl(['Pretérito 📸: S·I·M·B·A', 'Imperfecto 🎞️'], [['<b>S</b>ingle actions: <i>Compré un regalo.</i>', '<b>Characteristics</b>: <i>Mi abuelo era generoso.</i>'], ['<b>I</b>nterruptions: <i>…cuando <b>sonó</b> el teléfono.</i>', '<b>Ongoing</b> actions: <i>Yo <b>leía</b>…</i>'], ['<b>M</b>ain events: <i>Fuimos a Ushuaia.</i>', '<b>Health</b> & <b>emotions</b>: <i>Estaba enferma / nerviosa.</i>'], ['<b>B</b>eginnings & endings: <i>La película empezó a las 8.</i>', '<b>Age</b>, <b>time</b>, <b>date</b>: <i>Tenía diez años. Eran las siete. Era el cinco de mayo.</i>'], ['<b>A</b>rrivals & departures: <i>Llegamos a las 3.</i>', '<b>Habits</b> (used to / would): <i>Cada verano iba a Vermont.</i>']])}
+            <p>🔎 <b>Imperfect triggers:</b> siempre · todos los días · cada año · cada verano · a veces · de vez en cuando · mientras</p>
+            <p>🔎 <b>Preterite triggers:</b> ayer · anoche · una vez · de repente · el año pasado</p>
+            <p>📖 <b>Telling a story:</b> set the scene with the imperfect (<i>Era una noche oscura y llovía…</i>), then move the action with the preterite (<i>De repente, oímos un ruido… Al final, todo fue un desastre.</i>).</p>` },
+        { icon: '🔢', title: 'Numbers 1000–100 000', body: `
+            <ul class="list-disc pl-5 space-y-1.5">
+            <li><b>mil</b> = 1000. Never "un mil". 2000 = <b>dos mil</b> (never "dos miles").</li>
+            <li>Years are said as full numbers: 1998 = <b>mil novecientos noventa y ocho</b>, 2024 = <b>dos mil veinticuatro</b>.</li>
+            <li>Spelling traps: <b>quinientos</b> (500), <b>setecientos</b> (700), <b>novecientos</b> (900).</li>
+            <li>Hundreds agree with feminine nouns: <b>doscientas</b> personas, mil <b>quinientas</b> casas.</li>
+            <li>Large numbers use a space or a period: 100 000 / 100.000 = <b>cien mil</b>.</li>
+            </ul>` },
+        { icon: '🥇', title: 'Ordinal numbers', body: `
+            <p>primero · segundo · tercero · cuarto · quinto · sexto · séptimo · octavo · noveno · décimo</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+            <li>They agree like adjectives: el <b>segundo</b> día, la <b>segunda</b> vez.</li>
+            <li><b>primero</b> and <b>tercero</b> drop the -o before a masculine singular noun: el <b>primer</b> viaje, el <b>tercer</b> piso.</li>
+            </ul>` },
+        { icon: '🧭', title: 'Ir a / ir de / ir en', body: `
+            ${tbl(['Use', 'Example'], [['<b>ir a</b> + place', 'ir a la playa, ir a Calafate'], ['<b>ir de</b> + activity', 'ir de campamento, ir de excursión, ir de viaje'], ['<b>ir en</b> + vehicle', 'ir en avión, en tren, en carro'], ['<b>ir a pie</b>', 'on foot (the one exception!)'], ['<b>ir de</b> X <b>a</b> Y', 'ir de Mendoza a Córdoba'], ['<b>pasar por</b>', 'pasar por Rosario (pass through)'], ['<b>estar en</b>', 'estar en Ushuaia (be in)']])}` },
     ];
     $g('gram-lessons').innerHTML = LESSONS.map((l, i) => `
         <details class="bg-white rounded-2xl shadow-sm border border-pink-100 overflow-hidden" ${i === 0 ? 'open' : ''}>
@@ -738,7 +886,60 @@
         ['imp', 'Mi abuela ___ mucho su pueblo cuando vivía en la ciudad.', 'extrañar', ['extrañaba', 'extrañó', 'extraña', 'extrañaban'], 'A feeling over time in the past → imperfect.'],
         ['pret', 'Ayer yo ___ una película en una plataforma de streaming.', 'ver', ['vi', 'veía', 'vío', 'veo'], 'REVIEW: "Ayer" = one finished action → preterite. vi has no accent.'],
         ['pret', 'Una vez, mi abuelo ___ a Madrid en tren.', 'ir', ['fue', 'iba', 'va', 'fui'], 'REVIEW: "Una vez" = happened once → preterite: fue.'],
-        ['pret', 'De niño, siempre ___ dibujos animados los sábados.', 'ver · yo', ['veía', 'vi', 'veo', 'vio'], 'Trick question! "Siempre" + "de niño" = habit → imperfect, not preterite.'],
+        ['mix', 'De niño, siempre ___ dibujos animados los sábados.', 'ver · yo', ['veía', 'vi', 'veo', 'vio'], 'Trick question! "Siempre" + "de niño" = habit → imperfect, not preterite.'],
+        ['pret', 'Ayer yo ___ en el mar.', 'bañarse', ['me bañé', 'me bañaba', 'me baño', 'se bañó'], '"Ayer" = one completed action → preterite. yo → me bañé (accent!).'],
+        ['pret', 'El verano pasado mis padres ___ un crucero.', 'hacer', ['hicieron', 'hacieron', 'hacían', 'hicimos'], 'hacer is an I-stem verb: hic- + ieron → hicieron.'],
+        ['pret', 'La semana pasada nosotros ___ la ciudad en bicicleta.', 'recorrer', ['recorrimos', 'recorremos', 'recorríamos', 'recorrieron'], 'Preterite -er nosotros = -imos. Recorremos is present tense.'],
+        ['pret', 'Yo ___ a Ushuaia a las tres de la tarde.', 'llegar', ['llegué', 'llegé', 'llegó', 'llegaba'], 'Arrival (SIMBA: A) → preterite. -gar verbs → -gué in yo.'],
+        ['pret', 'Ayer mi hermana ___ en la playa por dos horas.', 'estar', ['estuvo', 'estuvió', 'estó', 'estuve'], 'A finished, limited time (por dos horas) → preterite. U-stem: estuv- + o, no accent.'],
+        ['pret', 'Nosotros no ___ ir a la playa porque llovió.', 'poder', ['pudimos', 'podimos', 'pudemos', 'pudieron'], 'U-stem: pud- + imos.'],
+        ['pret', '¿Dónde ___ tú las llaves del hotel?', 'poner', ['pusiste', 'ponaste', 'pusistes', 'puso'], 'U-stem: pus- + iste. (tú never ends in -s in the preterite!)'],
+        ['pret', 'Mis abuelos ___ a visitarnos en diciembre.', 'venir', ['vinieron', 'venieron', 'vinían', 'vinimos'], 'I-stem: vin- + ieron.'],
+        ['pret', 'Ella me ___ la verdad.', 'decir', ['dijo', 'dijó', 'dició', 'dije'], 'J-stem: dij- + o. No accent!'],
+        ['pret', 'Ellos ___ regalos para todos.', 'traer', ['trajeron', 'trajieron', 'traeron', 'trayeron'], 'J-stems end in -eron in ellos (not -ieron).'],
+        ['pret', 'Yo ___ el diario de viaje al inglés.', 'traducir', ['traduje', 'tradují', 'traducí', 'tradujé'], 'J-stem: traduj- + e.'],
+        ['pret', 'Ella ___ un pastel para la fiesta.', 'hacer', ['hizo', 'hico', 'hació', 'hice'], 'hacer → hizo (c changes to z so the sound stays soft).'],
+        ['pret', 'Mi abuela ___ en mil novecientos cincuenta.', 'nacer', ['nació', 'nacía', 'nací', 'nacó'], 'A biography event → preterite: nació.'],
+        ['pret', 'El artista ___ en dos mil diez.', 'morir', ['murió', 'morió', 'muerió', 'moría'], '-ir boot verb: o→u only in él/ellos → murió.'],
+        ['pret', 'Anoche los niños ___ diez horas.', 'dormir', ['durmieron', 'dormieron', 'duermieron', 'dormían'], '-ir boot verb: o→u in ellos → durmieron.'],
+        ['pret', '¿Cómo te ___ después del examen?', 'sentir · tú', ['sentiste', 'sintiste', 'sentistes', 'sintió'], 'The stem only changes in él/ellos. tú stays sentiste.'],
+        ['pret', 'Mi amiga ___ entradas para el concierto.', 'conseguir', ['consiguió', 'conseguió', 'consigió', 'conseguía'], '-ir boot verb e→i in él: consiguió.'],
+        ['pret', 'Ayer yo le ___ un regalo a mi mamá.', 'dar', ['di', 'dí', 'dé', 'daba'], 'dar: di, diste, dio… no accents.'],
+        ['pret', '¿___ tú las ballenas en el crucero?', 'ver', ['Viste', 'Vistes', 'Veías', 'Vió'], 'ver: vi, viste, vio. No accents, and tú never ends in -s.'],
+        ['pret', 'El año pasado nosotros ___ de campamento.', 'ir', ['fuimos', 'íbamos', 'fueron', 'vamos'], '"El año pasado" + one trip → preterite: fuimos.'],
+        ['pret', 'La excursión ___ un desastre.', 'ser', ['fue', 'fué', 'fui', 'fueron'], 'ser: fue (no accent). Fue un desastre = It was a disaster.'],
+        ['mix', 'Yo leía cuando ___ el teléfono.', 'sonar', ['sonó', 'sonaba', 'sueno', 'sonaste'], 'Interruption (SIMBA: I) → preterite. The ongoing background action (leía) is imperfect.'],
+        ['mix', 'Era una noche oscura y ___ mucho.', 'llover', ['llovía', 'llovió', 'llueve', 'lloviendo'], 'Setting the scene / weather → imperfect.'],
+        ['mix', 'De repente, nosotros ___ un ruido.', 'escuchar', ['escuchamos', 'escuchábamos', 'escuchaban', 'escucharon'], '"De repente" = a single sudden action → preterite.'],
+        ['mix', 'Cada verano, yo ___ a Vermont.', 'ir', ['iba', 'fui', 'voy', 'fue'], '"Cada verano" = a habit → imperfect.'],
+        ['mix', 'El verano pasado, yo ___ a Vermont.', 'ir', ['fui', 'iba', 'voy', 'fue'], 'One specific, completed trip → preterite.'],
+        ['mix', 'El estudiante ___ nervioso antes del examen final.', 'estar', ['estaba', 'estuvo', 'era', 'está'], 'Emotions in the past → imperfect.'],
+        ['mix', '___ el cinco de mayo y toda la ciudad celebraba la fiesta.', 'ser', ['Era', 'Fue', 'Es', 'Eran'], 'Dates in the past → imperfect.'],
+        ['mix', 'Mientras los padres hablaban, los niños ___ en el parque.', 'jugar', ['jugaban', 'jugaron', 'juegan', 'jugó'], '"Mientras" = two ongoing actions → imperfect.'],
+        ['mix', 'Cuando tenía diez años, mi familia ___ a Chile.', 'trasladarse', ['se trasladó', 'se trasladaba', 'se traslada', 'nos trasladamos'], 'Moving is one completed main event → preterite. Age (tenía) is imperfect.'],
+        ['vocab', 'The preterite is used for S·I·M·B·A. Which of these is one of them?', '', ['Arrivals and departures', 'Age', 'Time of day', 'Health'], 'S = single actions, I = interruptions, M = main events, B = beginnings/endings, A = arrivals/departures.'],
+        ['vocab', 'Which of these uses the IMPERFECT?', '', ['Health: Estaba enferma.', 'A single action: Compré un regalo.', 'An interruption: …cuando sonó el teléfono.', 'An ending: La fiesta terminó.'], 'Imperfect: characteristics, health, emotions, age, time, ongoing actions, dates, habits.'],
+        ['vocab', 'tener, estar, poder and poner are which kind of preterite verb?', '', ['U-stem', 'I-stem', 'J-stem', 'Regular'], 'tuv-, estuv-, pud-, pus-.'],
+        ['vocab', 'querer, hacer and venir are which kind of preterite verb?', '', ['I-stem', 'U-stem', 'J-stem', 'Regular'], 'quis-, hic-, vin-.'],
+        ['vocab', 'decir, traer and traducir are which kind of preterite verb?', '', ['J-stem', 'U-stem', 'I-stem', 'Regular'], 'dij-, traj-, traduj-. In ellos they end in -eron.'],
+        ['vocab', '"Quise llamarte" (querer in the preterite) means…', '', ['I tried to call you', 'I wanted to call you all the time', 'I will call you', 'I love calling you'], 'querer in the preterite = tried.'],
+        ['vocab', '"Fui" can mean…', '', ['"I went" or "I was"', 'only "I went"', 'only "I was"', '"I go"'], 'ser and ir share the same preterite forms. Context tells you which one.'],
+        ['vocab', 'How do you say 1998?', '', ['mil novecientos noventa y ocho', 'un mil novecientos noventa y ocho', 'mil nuevecientos noventa y ocho', 'diecinueve noventa y ocho'], 'No "un" before mil, and 900 = novecientos.'],
+        ['vocab', 'How do you say 2024?', '', ['dos mil veinticuatro', 'veinte veinticuatro', 'dos miles veinticuatro', 'dos mil y veinticuatro'], 'dos mil (never "miles") + veinticuatro.'],
+        ['vocab', 'How do you say 1500?', '', ['mil quinientos', 'mil cincocientos', 'un mil quinientos', 'quince cientos'], '500 = quinientos.'],
+        ['vocab', 'How do you say 700 personas?', '', ['setecientas personas', 'setecientos personas', 'sietecientas personas', 'sietecientos personas'], '700 = setecientos, and it agrees with feminine personas → setecientas.'],
+        ['vocab', 'Es mi ___ viaje a Argentina. (1st)', '', ['primer', 'primero', 'primera', 'uno'], 'primero → primer before a masculine singular noun.'],
+        ['vocab', 'Nuestro hotel está en el ___ piso. (3rd)', '', ['tercer', 'tercero', 'tercera', 'tres'], 'tercero → tercer before a masculine singular noun.'],
+        ['vocab', 'Es la ___ vez que esquío. (2nd)', '', ['segunda', 'segundo', 'segunde', 'dos'], 'vez is feminine → segunda.'],
+        ['vocab', 'Fuimos a Calafate ___ avión.', '', ['en', 'a', 'de', 'por'], 'ir en + vehicle.'],
+        ['vocab', 'Fuimos al hotel ___ pie.', '', ['a', 'en', 'de', 'por'], 'ir a pie is the exception!'],
+        ['vocab', 'El verano pasado fuimos ___ campamento.', '', ['de', 'a', 'en', 'por'], 'ir de + activity (campamento, excursión, viaje).'],
+        ['vocab', 'Viajamos de Mendoza a Córdoba y pasamos ___ Rosario.', '', ['por', 'en', 'de', 'a'], 'pasar por = to pass through.'],
+        ['vocab', 'Your friend says "¡Gané un premio!" Best reaction?', '', ['¡Qué suerte!', '¡Qué miedo!', '¡Qué horror!', '¡Qué mal!'], '¡Qué suerte! = How lucky! (¡Qué bueno! also works.)'],
+        ['vocab', 'Your friend says "Anoche vi un fantasma." Best reaction?', '', ['¡Qué miedo!', '¡Qué suerte!', '¡Qué gracioso!', '¡Qué bueno!'], '¡Qué miedo! = How scary!'],
+        ['vocab', 'You want to ask "So then what happened?"', '', ['¿Y entonces qué pasó?', '¿Y qué hiciste?', '¿De verdad?', '¡Qué horror!'], '¿Y qué hiciste? = And what did you do?'],
+        ['vocab', '"Fue decepcionante" means…', '', ['It was disappointing', 'It was deceptive', 'It was amazing', 'It was boring'], 'decepcionante is a false friend: it means disappointing.'],
+        ['vocab', 'Which phrase goes at the END of a story?', '', ['Al final', 'Era una noche', 'Un día', 'De repente'], 'al final = in the end.'],
         ['vocab', 'What does "Ya no juego con muñecas" mean?', '', ['I don\'t play with dolls anymore', 'I still play with dolls', 'I used to play with dolls', 'I never played with dolls'], 'ya no = not anymore.'],
         ['vocab', 'What does "Todavía escucho la radio" mean?', '', ['I still listen to the radio', 'I don\'t listen to the radio anymore', 'I used to listen to the radio', 'I listened to the radio yesterday'], 'todavía = still.'],
         ['vocab', '"Jugaba" can mean…', '', ['"used to play" or "was playing"', '"played once"', '"will play"', '"plays"'], 'The imperfect is for ongoing or repeated past actions.'],
@@ -748,11 +949,11 @@
         ['vocab', 'Which imperfect form needs a written accent?', '', ['estábamos', 'estaba', 'estaban', 'estabas'], '-ar verbs only take an accent in nosotros: -ábamos.'],
         ['vocab', '"Mientras yo estudiaba, mi hermano veía la tele." Why imperfect?', '', ['Two actions happening at the same time', 'Both actions happened only once', 'It describes the future', 'It\'s a command'], '"Mientras" (while) signals ongoing, simultaneous actions.'],
     ];
-    const GTAG = { imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pres: ['Presente', 'bg-teal-100 text-teal-700'], pret: ['Repaso: pretérito', 'bg-amber-100 text-amber-700'], vocab: ['Concepto', 'bg-purple-100 text-purple-700'] };
+    const GTAG = { imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pres: ['Presente', 'bg-teal-100 text-teal-700'], pret: ['Pretérito', 'bg-amber-100 text-amber-700'], mix: ['Pretérito vs. imperfecto', 'bg-indigo-100 text-indigo-700'], vocab: ['Concepto y vocab', 'bg-purple-100 text-purple-700'] };
     let gqFilter = 'all', gqList = [], gqI = 0, gqRight = 0, gqMissed = [];
-    chipRow($g('gq-filters'), [['all', 'Todo'], ['imp', 'Imperfecto'], ['pres', 'Presente'], ['vocab', 'Conceptos'], ['pret', 'Repaso pretérito']], 'all', v => { gqFilter = v; gqStart(); });
+    chipRow($g('gq-filters'), [['all', 'Todo'], ['pret', 'Pretérito'], ['imp', 'Imperfecto'], ['mix', 'Pret. vs. imp.'], ['pres', 'Presente'], ['vocab', 'Vocab y conceptos']], 'all', v => { gqFilter = v; gqStart(); });
     function gqStart() {
-        gqList = shuf(GQ.filter(q => gqFilter === 'all' || q[0] === gqFilter)).slice(0, 15);
+        gqList = shuf(GQ.filter(q => gqFilter === 'all' || q[0] === gqFilter)).slice(0, 20);
         gqI = 0; gqRight = 0; gqMissed = [];
         $g('gq-end').classList.add('hidden');
         ['gq-q', 'gq-hint', 'gq-opts'].forEach(id => $g(id).classList.remove('hidden'));
@@ -807,28 +1008,56 @@
     const VERBS = [
         { v: 'hablar', en: 'to talk' }, { v: 'enseñar', en: 'to teach' }, { v: 'escuchar', en: 'to listen' }, { v: 'extrañar', en: 'to miss' },
         { v: 'viajar', en: 'to travel' }, { v: 'caminar', en: 'to walk' }, { v: 'estudiar', en: 'to study' }, { v: 'usar', en: 'to use' },
-        { v: 'castigar', en: 'to punish', pret: ['castigué', 'castigaste', 'castigó', 'castigamos', 'castigasteis', 'castigaron'] },
-        { v: 'descargar', en: 'to download', pret: ['descargué', 'descargaste', 'descargó', 'descargamos', 'descargasteis', 'descargaron'] },
+        { v: 'castigar', en: 'to punish', sp: 'pret', pret: ['castigué', 'castigaste', 'castigó', 'castigamos', 'castigasteis', 'castigaron'] },
+        { v: 'descargar', en: 'to download', sp: 'pret', pret: ['descargué', 'descargaste', 'descargó', 'descargamos', 'descargasteis', 'descargaron'] },
         { v: 'aprender', en: 'to learn' }, { v: 'comer', en: 'to eat' }, { v: 'comprender', en: 'to understand' }, { v: 'correr', en: 'to run' },
         { v: 'vivir', en: 'to live' }, { v: 'asistir', en: 'to attend' }, { v: 'escribir', en: 'to write' }, { v: 'compartir', en: 'to share' },
-        { v: 'jugar', en: 'to play', irr: 1, pres: ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'], pret: ['jugué', 'jugaste', 'jugó', 'jugamos', 'jugasteis', 'jugaron'] },
+        { v: 'jugar', en: 'to play', irr: 1, sp: 'pret', pres: ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'], pret: ['jugué', 'jugaste', 'jugó', 'jugamos', 'jugasteis', 'jugaron'] },
         { v: 'enviar', en: 'to send', irr: 1, pres: ['envío', 'envías', 'envía', 'enviamos', 'enviáis', 'envían'] },
         { v: 'leer', en: 'to read', irr: 1, pret: ['leí', 'leíste', 'leyó', 'leímos', 'leísteis', 'leyeron'] },
-        { v: 'ser', en: 'to be', irr: 1, pres: ['soy', 'eres', 'es', 'somos', 'sois', 'son'], imp: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
-        { v: 'ir', en: 'to go', irr: 1, pres: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], imp: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
-        { v: 'ver', en: 'to see / watch', irr: 1, pres: ['veo', 'ves', 've', 'vemos', 'veis', 'ven'], imp: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'], pret: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'] },
-        { v: 'tener', en: 'to have', irr: 1, pres: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], pret: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'] },
-        { v: 'estar', en: 'to be (location/feeling)', irr: 1, pres: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'], pret: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvisteis', 'estuvieron'] },
-        { v: 'hacer', en: 'to do / make', irr: 1, pres: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], pret: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'] },
-        { v: 'poder', en: 'to be able to', irr: 1, pres: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], pret: ['pude', 'pudiste', 'pudo', 'pudimos', 'pudisteis', 'pudieron'] },
+        { g: 's', v: 'ser', en: 'to be', irr: 1, pres: ['soy', 'eres', 'es', 'somos', 'sois', 'son'], imp: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
+        { g: 's', v: 'ir', en: 'to go', irr: 1, pres: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], imp: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
+        { g: 's', v: 'ver', en: 'to see / watch', irr: 1, pres: ['veo', 'ves', 've', 'vemos', 'veis', 'ven'], imp: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'], pret: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'] },
+        { g: 'u', v: 'tener', en: 'to have', irr: 1, pres: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], pret: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'] },
+        { g: 'u', v: 'estar', en: 'to be (location/feeling)', irr: 1, pres: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'], pret: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvisteis', 'estuvieron'] },
+        { g: 'i', v: 'hacer', en: 'to do / make', irr: 1, pres: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], pret: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'] },
+        { v: 'poder', en: 'to be able to', irr: 1, g: 'u', pres: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], pret: ['pude', 'pudiste', 'pudo', 'pudimos', 'pudisteis', 'pudieron'] },
+        { v: 'regalar', en: 'to give as a present' }, { v: 'comprar', en: 'to buy' }, { v: 'prestar', en: 'to lend' }, { v: 'explorar', en: 'to explore' },
+        { v: 'recorrer', en: 'to go all over' }, { v: 'describir', en: 'to describe' }, { v: 'recibir', en: 'to receive' },
+        { v: 'llegar', en: 'to arrive', sp: 'pret', pret: ['llegué', 'llegaste', 'llegó', 'llegamos', 'llegasteis', 'llegaron'] },
+        { v: 'buscar', en: 'to look for', sp: 'pret', pret: ['busqué', 'buscaste', 'buscó', 'buscamos', 'buscasteis', 'buscaron'] },
+        { v: 'esquiar', en: 'to ski', irr: 1, pres: ['esquío', 'esquías', 'esquía', 'esquiamos', 'esquiáis', 'esquían'] },
+        { v: 'nacer', en: 'to be born', irr: 1, pres: ['nazco', 'naces', 'nace', 'nacemos', 'nacéis', 'nacen'] },
+        { v: 'conocer', en: 'to meet / know', irr: 1, pres: ['conozco', 'conoces', 'conoce', 'conocemos', 'conocéis', 'conocen'] },
+        { v: 'contar', en: 'to tell', irr: 1, pres: ['cuento', 'cuentas', 'cuenta', 'contamos', 'contáis', 'cuentan'] },
+        { v: 'recordar', en: 'to remember', irr: 1, pres: ['recuerdo', 'recuerdas', 'recuerda', 'recordamos', 'recordáis', 'recuerdan'] },
+        { v: 'recomendar', en: 'to recommend', irr: 1, pres: ['recomiendo', 'recomiendas', 'recomienda', 'recomendamos', 'recomendáis', 'recomiendan'] },
+        { v: 'poner', en: 'to put', irr: 1, g: 'u', pres: ['pongo', 'pones', 'pone', 'ponemos', 'ponéis', 'ponen'], pret: ['puse', 'pusiste', 'puso', 'pusimos', 'pusisteis', 'pusieron'] },
+        { v: 'querer', en: 'to want (pret: to try)', irr: 1, g: 'i', pres: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'], pret: ['quise', 'quisiste', 'quiso', 'quisimos', 'quisisteis', 'quisieron'] },
+        { v: 'venir', en: 'to come', irr: 1, g: 'i', pres: ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'], pret: ['vine', 'viniste', 'vino', 'vinimos', 'vinisteis', 'vinieron'] },
+        { v: 'decir', en: 'to say / tell', irr: 1, g: 'j', pres: ['digo', 'dices', 'dice', 'decimos', 'decís', 'dicen'], pret: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijisteis', 'dijeron'] },
+        { v: 'traer', en: 'to bring', irr: 1, g: 'j', pres: ['traigo', 'traes', 'trae', 'traemos', 'traéis', 'traen'], pret: ['traje', 'trajiste', 'trajo', 'trajimos', 'trajisteis', 'trajeron'] },
+        { v: 'traducir', en: 'to translate', irr: 1, g: 'j', pres: ['traduzco', 'traduces', 'traduce', 'traducimos', 'traducís', 'traducen'], pret: ['traduje', 'tradujiste', 'tradujo', 'tradujimos', 'tradujisteis', 'tradujeron'] },
+        { v: 'dar', en: 'to give', irr: 1, g: 's', pres: ['doy', 'das', 'da', 'damos', 'dais', 'dan'], pret: ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'] },
+        { v: 'dormir', en: 'to sleep', irr: 1, g: 'b', pres: ['duermo', 'duermes', 'duerme', 'dormimos', 'dormís', 'duermen'], pret: ['dormí', 'dormiste', 'durmió', 'dormimos', 'dormisteis', 'durmieron'] },
+        { v: 'sentir', en: 'to feel', irr: 1, g: 'b', pres: ['siento', 'sientes', 'siente', 'sentimos', 'sentís', 'sienten'], pret: ['sentí', 'sentiste', 'sintió', 'sentimos', 'sentisteis', 'sintieron'] },
+        { v: 'conseguir', en: 'to get', irr: 1, g: 'b', pres: ['consigo', 'consigues', 'consigue', 'conseguimos', 'conseguís', 'consiguen'], pret: ['conseguí', 'conseguiste', 'consiguió', 'conseguimos', 'conseguisteis', 'consiguieron'] },
+        { v: 'morir', en: 'to die', irr: 1, g: 'b', pres: ['muero', 'mueres', 'muere', 'morimos', 'morís', 'mueren'], pret: ['morí', 'moriste', 'murió', 'morimos', 'moristeis', 'murieron'] },
     ];
     const conj = (vb, t) => vb[t] || END[t][vb.v.slice(-2)].map(e => vb.v.slice(0, -2) + e);
-    const isIrr = (vb, t) => !!vb[t] && !['castigar', 'descargar'].includes(vb.v); // spelling changes (gué) count as regular-ish
+    const isIrr = (vb, t) => !!vb[t] && vb.sp !== t; // spelling-only changes (llegué, busqué) count as regular
     const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('ñ', 'n');
 
-    let cjT = 'imp', cjG = 'all', cjM = 'one', cjItem = null, cjDone = false, cjTried = false;
-    chipRow($g('cj-tense'), [['imp', 'Imperfecto'], ['pres', 'Presente'], ['pret', 'Pretérito'], ['mix', '🎲 Mezcla']], 'imp', v => { cjT = v; cjNext(); });
-    chipRow($g('cj-group'), [['all', 'Todos los verbos'], ['reg', 'Regulares'], ['irr', 'Irregulares ⭐']], 'all', v => { cjG = v; cjNext(); });
+    let cjT = 'pret', cjG = 'all', cjM = 'one', cjItem = null, cjDone = false, cjTried = false;
+    const TENSE_OPTS = [['pret', 'Pretérito'], ['imp', 'Imperfecto'], ['pres', 'Presente'], ['mix', '🎲 Mezcla']];
+    const TENSE_CB = v => { cjT = v; cjNext(); };
+    chipRow($g('cj-tense'), TENSE_OPTS, 'pret', TENSE_CB);
+    const PGRP = { u: 'U-stem', i: 'I-stem', j: 'J-stem', s: 'ser · ir · ver · dar', b: '-ir boot (durmió)' };
+    chipRow($g('cj-group'), [['all', 'Todos los verbos'], ['reg', 'Regulares'], ['irr', 'Irregulares ⭐'], ...Object.entries(PGRP).map(([k, l]) => [k, '📸 ' + l])], 'all', v => {
+        cjG = v;
+        if (PGRP[v] && cjT !== 'pret') { cjT = 'pret'; chipRow($g('cj-tense'), TENSE_OPTS, 'pret', TENSE_CB); }
+        cjNext();
+    });
     chipRow($g('cj-mode'), [['one', 'Una forma'], ['table', 'Tabla completa']], 'one', v => { cjM = v; $g('cj-drill').classList.toggle('hidden', v !== 'one'); $g('cj-table').classList.toggle('hidden', v !== 'table'); cjNext(); });
     $g('cj-vos').onchange = cjNext;
     $g('cj-accents').innerHTML = ['á', 'é', 'í', 'ó', 'ú', 'ñ'].map(c => `<button onmousedown="event.preventDefault()" onclick="cjAccent('${c}')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">${c}</button>`).join('');
@@ -837,8 +1066,8 @@
     function cjAccent(c) { const el = cjFocus || $g('cj-input'); const p = el.selectionStart ?? el.value.length; el.value = el.value.slice(0, p) + c + el.value.slice(el.selectionEnd ?? p); el.focus(); el.setSelectionRange(p + 1, p + 1); }
 
     function cjPick() {
-        const tense = cjT === 'mix' ? shuf(['pres', 'imp', 'pret'])[0] : cjT;
-        const pool = VERBS.filter(vb => cjG === 'all' || (cjG === 'irr') === isIrr(vb, tense));
+        const tense = PGRP[cjG] ? 'pret' : cjT === 'mix' ? shuf(['pres', 'imp', 'pret'])[0] : cjT;
+        const pool = VERBS.filter(vb => PGRP[cjG] ? vb.g === cjG : cjG === 'all' || (cjG === 'irr') === isIrr(vb, tense));
         const persons = [0, 1, 2, 3, 4, 5].filter(i => i !== 4 || $g('cj-vos').checked);
         const vb = (pool.length ? shuf(pool) : shuf(VERBS))[0];
         return { vb, tense, p: shuf(persons)[0], persons };
@@ -850,12 +1079,12 @@
         const { vb, tense, p, persons } = cjItem;
         if (cjM === 'one') {
             tag($g('cj-tensetag'), tense);
-            $g('cj-person').textContent = PERS[p]; $g('cj-verb').textContent = vb.v; $g('cj-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ irregular' : '');
+            $g('cj-person').textContent = PERS[p]; $g('cj-verb').textContent = vb.v; $g('cj-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ ' + (tense === 'pret' && PGRP[vb.g] ? PGRP[vb.g] : 'irregular') : '');
             const inp = $g('cj-input'); inp.value = ''; inp.className = inp.className.replace(/border-(green|red)-\d+/g, 'border-pink-200');
             if (window.innerWidth > 640) inp.focus();
         } else {
             tag($g('cjt-tensetag'), tense);
-            $g('cjt-verb').textContent = vb.v; $g('cjt-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ irregular' : '');
+            $g('cjt-verb').textContent = vb.v; $g('cjt-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ ' + (tense === 'pret' && PGRP[vb.g] ? PGRP[vb.g] : 'irregular') : '');
             $g('cjt-rows').innerHTML = persons.map(i => `<label class="flex items-center gap-2 bg-pink-50 rounded-xl px-3 py-2"><span class="w-24 text-xs font-bold text-gray-500">${PERS[i]}</span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" class="cjt-in flex-1 min-w-0 bg-white border-2 border-pink-100 rounded-lg px-2 py-1.5 font-bold focus:outline-none focus:border-pink-400"></label>`).join('');
             cjFocus = null;
         }
@@ -911,9 +1140,21 @@
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$g('view-conj').classList.contains('hidden')) { e.preventDefault(); cjCheck(); } });
 
     // cheat sheet
-    $g('cj-endings').innerHTML = ['imp', 'pres', 'pret'].map(t => `<div><b class="${TENSE[t][1]} px-2 py-0.5 rounded-full text-xs">${TENSE[t][0]}</b>${tbl(['', '-ar', '-er', '-ir'], PERS.map((p, i) => [p, '-' + END[t].ar[i], '-' + END[t].er[i], '-' + END[t].ir[i]]))}</div>`).join('')
-        + '<p class="text-xs text-gray-500">⭐ Irregular in the imperfect: only <b>ser, ir, ver</b>. Present irregulars: soy, voy, tengo, hago, estoy, juego, puedo, envío. Preterite irregulars: fui, vi, tuve, estuve, hice, pude, leyó, jugué.</p>';
+    $g('cj-endings').innerHTML = ['pret', 'imp', 'pres'].map(t => `<div><b class="${TENSE[t][1]} px-2 py-0.5 rounded-full text-xs">${TENSE[t][0]}</b>${tbl(['', '-ar', '-er', '-ir'], PERS.map((p, i) => [p, '-' + END[t].ar[i], '-' + END[t].er[i], '-' + END[t].ir[i]]))}</div>`).join('')
+        + '<p class="text-xs text-gray-500">⭐ Irregular in the imperfect: only <b>ser, ir, ver</b>. Present irregulars: soy, voy, tengo, hago, estoy, juego, puedo, envío. </p>' + `<div><b class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-xs">Pretérito irregular</b>${tbl(['', 'U / I stems', 'J stems'], PERS.map((p, i) => [p, ['-e', '-iste', '-o', '-imos', '-isteis', '-ieron'][i], ['-e', '-iste', '-o', '-imos', '-isteis', '-eron'][i]]))}<p class="text-xs text-gray-500">U: estuv-, tuv-, pus-, pud- · I: quis-, hic- (hizo), vin- · J: dij-, traj-, traduj- · ser/ir: fui · ver: vi · dar: di · -ir boot: durmió, sintió, murió, consiguió</p></div>`;
 
+    /* vocab category picker: filters the shared vocab list in place (flashcards, quiz, 2-player) */
+    const ALL_VOCAB = vocabData.slice();
+    const VCATS = [...new Set(ALL_VOCAB.map(v => v.cat))];
+    document.querySelectorAll('.vocab-cat').forEach(s => s.innerHTML = `<option value="">📚 Todo el vocabulario (${ALL_VOCAB.length})</option>` + VCATS.map(c => `<option>${c}</option>`).join(''));
+    function setVocabCat(c) {
+        document.querySelectorAll('.vocab-cat').forEach(s => s.value = c);
+        const list = shuf(ALL_VOCAB.filter(v => !c || v.cat === c));
+        vocabData.length = 0; vocabData.push(...list);
+        currentFlashcardIdx = 0; currentQuizIdx = 0;
+        loadFlashcard(); loadQuiz();
+    }
+    setVocabCat('');
     gqStart(); cjNext();
     </script>
 </body>
