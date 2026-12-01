@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡Repaso de Español! - 9th Grade Drill</title>
-<meta name="description" content="Unidad 3.1 vocab, imperfecto, warm-ups & a 2-player challenge">
+<meta name="description" content="Unidad 3.1 vocab, grammar lessons, conjugation trainer (present, imperfect, preterite), warm-ups & a 2-player challenge">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
                 <span class="text-3xl">✨</span>
                 <div>
                     <h1 class="text-xl font-bold text-pink-600">¡Repaso de Español!</h1>
-                    <p class="text-xs text-gray-500">Unidad 3.1 & Imperfecto</p>
+                    <p class="text-xs text-gray-500">Unidad 3.1 · Imperfecto · Gramática</p>
                 </div>
             </div>
             
@@ -56,8 +56,11 @@
             <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                 <i class="fas fa-question-circle mr-1.5"></i> Opción Múltiple
             </button>
-            <button onclick="switchTab('verbs')" id="tab-verbs" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
-                <i class="fas fa-bolt mr-1.5"></i> Imperfecto
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                <i class="fas fa-book-open mr-1.5"></i> Gramática
+            </button>
+            <button onclick="switchTab('conj')" id="tab-conj" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                <i class="fas fa-pen mr-1.5"></i> Conjugación
             </button>
             <button onclick="switchTab('warmups')" id="tab-warmups" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                 <i class="fas fa-pen-fancy mr-1.5"></i> Warm-ups
@@ -116,32 +119,85 @@
             </div>
             <div id="quiz-options" class="space-y-3"></div>
         </div>
+        <!-- ===== GRAMÁTICA (lessons + practice) ===== -->
+        <div id="view-grammar" class="view-panel hidden max-w-2xl mx-auto">
+            <div class="text-center mb-5">
+                <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Unidad 3.1 · Antes y ahora</span>
+                <h2 class="text-2xl font-bold text-gray-800">Gramática 📘</h2>
+                <p class="text-sm text-gray-500 font-semibold">Read a mini-lesson, then practice below 👇</p>
+            </div>
+            <div id="gram-lessons" class="space-y-3"></div>
 
-        <!-- Imperfect Conjugation View -->
-        <div id="view-verbs" class="view-panel hidden max-w-md mx-auto bg-white p-6 rounded-3xl shadow-md border border-pink-100">
-            <div class="text-center mb-6">
-                <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Gramática</span>
-                <h2 class="text-2xl font-bold text-gray-800">Entrenador del Imperfecto</h2>
-            </div>
-            <div class="text-center mb-4">
-                <p class="text-lg font-bold text-pink-600" id="verb-prompt">Conjuga...</p>
-                <p class="text-xs text-gray-400" id="verb-hint">Tensión del pasado</p>
-            </div>
-            <div class="space-y-4">
-                <input type="text" id="verb-input" placeholder="Escribe la conjugación..." class="w-full text-center py-3 border-2 border-pink-200 rounded-xl font-bold focus:outline-none focus:border-pink-500 text-lg">
-                <div class="flex justify-center gap-1.5">
-                    <button onclick="insertAccent('á')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">á</button>
-                    <button onclick="insertAccent('é')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">é</button>
-                    <button onclick="insertAccent('í')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">í</button>
-                    <button onclick="insertAccent('ó')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">ó</button>
-                    <button onclick="insertAccent('ú')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">ú</button>
-                    <button onclick="insertAccent('ñ')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">ñ</button>
+            <div class="bg-white p-6 rounded-3xl shadow-md border border-pink-100 mt-8">
+                <div class="text-center mb-4">
+                    <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Práctica de gramática</span>
+                    <h3 class="text-xl font-bold text-gray-800">¿Cuál es correcto?</h3>
                 </div>
-                <button onclick="checkVerb()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-xl shadow-md">
-                    Comprobar Respuesta
-                </button>
-                <div id="verb-feedback" class="text-center font-bold min-h-[24px]"></div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4" id="gq-filters"></div>
+                <div class="flex justify-between text-xs font-bold text-gray-400 mb-1"><span id="gq-tag"></span><span id="gq-pos"></span></div>
+                <div class="h-2 bg-pink-50 rounded-full overflow-hidden mb-4"><div id="gq-bar" class="h-full bg-gradient-to-r from-pink-400 to-purple-400 transition-all" style="width:0%"></div></div>
+                <p class="text-lg font-bold text-gray-800 text-center mb-1" id="gq-q"></p>
+                <p class="text-xs text-gray-400 text-center mb-4 font-semibold" id="gq-hint"></p>
+                <div id="gq-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="gq-why" class="hidden mt-4 p-3 rounded-xl bg-purple-50 border-l-4 border-purple-400 text-sm font-semibold text-gray-700"></div>
+                <div class="text-right mt-3"><button id="gq-next" onclick="gqNext()" class="hidden bg-pink-500 hover:bg-pink-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Siguiente ➡️</button></div>
+                <div id="gq-end" class="hidden text-center">
+                    <div class="text-5xl mb-2" id="gq-emoji"></div>
+                    <div class="text-4xl font-bold text-pink-600" id="gq-score"></div>
+                    <p class="font-semibold text-gray-600 my-2" id="gq-msg"></p>
+                    <div id="gq-missed" class="text-left text-sm space-y-2 my-3"></div>
+                    <button onclick="gqStart()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Otra vez 🔁</button>
+                </div>
             </div>
+        </div>
+
+        <!-- ===== CONJUGACIÓN (drill + full chart) ===== -->
+        <div id="view-conj" class="view-panel hidden max-w-xl mx-auto bg-white p-6 rounded-3xl shadow-md border border-pink-100">
+            <div class="text-center mb-4">
+                <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Gramática</span>
+                <h2 class="text-2xl font-bold text-gray-800">Entrenador de Conjugación ✍️</h2>
+            </div>
+            <div class="space-y-2 mb-4">
+                <div class="flex flex-wrap justify-center gap-2" id="cj-tense"></div>
+                <div class="flex flex-wrap justify-center gap-2" id="cj-group"></div>
+                <div class="flex flex-wrap justify-center gap-2" id="cj-mode"></div>
+                <div class="flex justify-center">
+                    <label class="flex items-center gap-2 text-xs font-bold text-gray-500 cursor-pointer"><input type="checkbox" id="cj-vos" class="accent-pink-500"> Include vosotros</label>
+                </div>
+            </div>
+
+            <!-- single-form drill -->
+            <div id="cj-drill">
+                <div class="text-center mb-3">
+                    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" id="cj-tensetag"></span>
+                    <p class="text-3xl font-bold text-gray-800"><span class="text-pink-500" id="cj-person"></span> · <span id="cj-verb"></span></p>
+                    <p class="text-xs text-gray-400 font-semibold" id="cj-meaning"></p>
+                </div>
+                <input type="text" id="cj-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la forma..." class="w-full text-center py-3 border-2 border-pink-200 rounded-xl font-bold focus:outline-none focus:border-pink-500 text-xl">
+            </div>
+
+            <!-- full chart -->
+            <div id="cj-table" class="hidden">
+                <div class="text-center mb-3">
+                    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" id="cjt-tensetag"></span>
+                    <p class="text-3xl font-bold text-gray-800" id="cjt-verb"></p>
+                    <p class="text-xs text-gray-400 font-semibold" id="cjt-meaning"></p>
+                </div>
+                <div id="cjt-rows" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="flex justify-center gap-1.5 mt-3" id="cj-accents"></div>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+                <button onclick="cjCheck()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-xl shadow-md">Comprobar ✓</button>
+                <button onclick="cjReveal()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 rounded-xl">Ver respuesta 👀</button>
+            </div>
+            <div id="cj-feedback" class="text-center font-bold min-h-[28px] mt-3"></div>
+            <div class="text-center"><button id="cj-next" onclick="cjNext()" class="hidden bg-purple-500 hover:bg-purple-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-md">Siguiente ➡️</button></div>
+
+            <details class="mt-5 bg-pink-50 rounded-2xl p-3">
+                <summary class="font-bold text-pink-600 cursor-pointer text-sm">📋 Cheat sheet: endings</summary>
+                <div id="cj-endings" class="text-sm mt-3 space-y-3"></div>
+            </details>
         </div>
 
         <!-- Warm-ups View -->
@@ -387,11 +443,13 @@
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.id === 'tab-versus') return; // keeps its gradient style
                 btn.classList.remove('bg-pink-500', 'text-white', 'shadow-md');
                 btn.classList.add('bg-white', 'text-gray-600');
             });
             const activeBtn = document.getElementById(`tab-${tabId}`);
             if (tabId !== 'versus') {
+                activeBtn.classList.remove('bg-white', 'text-gray-600');
                 activeBtn.classList.add('bg-pink-500', 'text-white', 'shadow-md');
             }
             
@@ -587,7 +645,276 @@
         // Initialize default views
         loadFlashcard();
         loadQuiz();
-        loadVerb();
+    </script>
+    <script>
+    /* ============ GRAMÁTICA + CONJUGACIÓN (added) ============ */
+    const $g = id => document.getElementById(id);
+    const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function chipRow(el, opts, cur, cb) {
+        el.innerHTML = '';
+        opts.forEach(([v, l]) => {
+            const b = document.createElement('button');
+            const on = v === cur;
+            b.className = 'px-3 py-1.5 rounded-full text-xs font-bold border-2 transition-all ' + (on ? 'bg-pink-500 border-pink-500 text-white' : 'bg-white border-pink-100 text-gray-600 hover:border-pink-300');
+            b.textContent = l;
+            b.onclick = () => { chipRow(el, opts, v, cb); cb(v); };
+            el.appendChild(b);
+        });
+    }
+
+    /* ---------- Mini-lessons ---------- */
+    const tbl = (head, rows) => `<div class="overflow-x-auto"><table class="w-full text-sm my-2 bg-white rounded-xl overflow-hidden"><tr>${head.map(h => `<th class="text-left px-3 py-1.5 bg-pink-100 text-pink-700">${h}</th>`).join('')}</tr>${rows.map(r => `<tr class="border-t border-pink-50">${r.map((c, i) => `<td class="px-3 py-1.5 ${i ? 'font-bold' : 'text-gray-500 font-semibold'}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    const P6 = ['yo', 'tú', 'él / ella / usted', 'nosotros/as', 'vosotros/as', 'ellos / ellas / ustedes'];
+    const LESSONS = [
+        { icon: '🧱', title: 'The imperfect: how to form it', body: `
+            <p>Drop <b>-ar / -er / -ir</b> and add these endings. <b>No stem changes</b> in the imperfect: jugar → <b>jugaba</b> (not juegaba).</p>
+            ${tbl(['', 'hablar', 'aprender', 'vivir'], P6.map((p, i) => [p, 'habl' + ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'][i], 'aprend' + ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][i], 'viv' + ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][i]]))}
+            <p>💡 Accent check: <b>-ar</b> verbs only have an accent in <b>nosotros</b> (habl<b>á</b>bamos). <b>-er/-ir</b> verbs have an accent on <b>every</b> í.</p>
+            <p>💡 <b>yo</b> and <b>él/ella</b> look the same (hablaba), so use the subject to be clear.</p>` },
+        { icon: '⭐', title: 'Only 3 irregulars: ser, ir, ver', body: `
+            ${tbl(['', 'ser', 'ir', 'ver'], P6.map((p, i) => [p, ['era', 'eras', 'era', 'éramos', 'erais', 'eran'][i], ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'][i], ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'][i]]))}
+            <p>That's it! Every other verb is regular in the imperfect, even tener (tenía), hacer (hacía) and estar (estaba).</p>
+            <p>💡 <b>hay → había</b> (there was / there were). Always singular: <i>Había muchos árboles.</i> ✅ <s>Habían</s> ❌</p>` },
+        { icon: '🕰️', title: 'When do I use the imperfect?', body: `
+            <ul class="list-disc pl-5 space-y-1.5">
+            <li><b>Habits (used to / would):</b> De niña, <b>jugaba</b> con muñecas.</li>
+            <li><b>Descriptions</b> of people, places, weather: La ciudad <b>era</b> pequeña y <b>había</b> muchos árboles.</li>
+            <li><b>Age:</b> Cuando <b>tenía</b> cuatro años… (use tener!)</li>
+            <li><b>Time:</b> <b>Eran</b> las ocho. / <b>Era</b> la una.</li>
+            <li><b>Ongoing actions</b>, often with <b>mientras</b>: Mientras yo <b>estudiaba</b>, mi hermano <b>veía</b> la tele.</li>
+            <li><b>Feelings & opinions in the past:</b> Me <b>gustaba</b>… / <b>Estaba</b> contenta.</li>
+            </ul>
+            <p class="mt-2">🔎 <b>Trigger words:</b> antes · de niño/a · a los cuatro años · cuando era pequeño/a · en los años ochenta · en el siglo XX · hace cien años · siempre · todos los días · a menudo · mientras</p>` },
+        { icon: '⚖️', title: 'Antes vs. ahora (imperfect vs. present)', body: `
+            ${tbl(['Antes (imperfecto)', 'Ahora (presente)'], [['La gente <b>enviaba</b> cartas.', 'La gente <b>envía</b> mensajes de texto.'], ['<b>Escuchábamos</b> la radio.', '<b>Usamos</b> plataformas de streaming.'], ['<b>Había</b> carruajes.', '<b>Hay</b> tráfico y tranvías.'], ['Los colegios no <b>eran</b> mixtos.', 'Los colegios <b>son</b> mixtos.']])}
+            <p>🔎 <b>Present-tense triggers:</b> ahora · hoy en día · en la actualidad</p>
+            <p>💡 <i>la gente</i> is <b>singular</b>: la gente <b>viajaba</b> / <b>viaja</b> (not viajaban).</p>` },
+        { icon: '🔁', title: 'Todavía vs. ya no', body: `
+            <ul class="list-disc pl-5 space-y-1.5">
+            <li><b>todavía</b> = still. <i>Todavía <b>juego</b> con videojuegos.</i> I still play video games.</li>
+            <li><b>ya no</b> = not anymore. <i>Ya no <b>juego</b> con muñecas.</i> I don't play with dolls anymore.</li>
+            </ul>
+            <p class="mt-2">Both usually go with the <b>present</b>, because they describe how things are now compared to before.</p>` },
+        { icon: '💖', title: 'Gustar in the past', body: `
+            <p>Like the present, gustar matches <b>the thing you like</b>, not the person:</p>
+            ${tbl(['', 'one thing / an infinitive', 'plural things'], [['me', 'me <b>gustaba</b> la muñeca', 'me <b>gustaban</b> los patines'], ['te', 'te <b>gustaba</b> volar cometas', 'te <b>gustaban</b> los videojuegos'], ['le', 'le <b>gustaba</b> leer', 'le <b>gustaban</b> los yoyos'], ['nos', 'nos <b>gustaba</b> el walkman', 'nos <b>gustaban</b> las películas']])}` },
+        { icon: '🧩', title: 'Review: tricky present-tense verbs', body: `
+            ${tbl(['', 'jugar (u→ue)', 'tener (-go + ie)', 'hacer (-go)', 'enviar (í)'], P6.map((p, i) => [p, ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'][i], ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'][i], ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'][i], ['envío', 'envías', 'envía', 'enviamos', 'enviáis', 'envían'][i]]))}
+            <p>💡 Stem changes skip <b>nosotros</b> and <b>vosotros</b> (the "boot" verbs 👢).</p>` },
+        { icon: '📝', title: 'Bonus review: imperfect vs. preterite', body: `
+            ${tbl(['Imperfecto 🎞️ (background, habit)', 'Pretérito 📸 (one finished action)'], [['Todos los veranos <b>íbamos</b> a la playa.', 'El verano pasado <b>fuimos</b> a la playa.'], ['De niño, <b>veía</b> dibujos animados.', 'Ayer <b>vi</b> una película.'], ['siempre, a menudo, todos los días, mientras', 'ayer, una vez, el año pasado, de repente']])}
+            <p>Think: <b>imperfect = the movie</b> (ongoing, repeated). <b>Preterite = the snapshot</b> (happened once, done).</p>` },
+    ];
+    $g('gram-lessons').innerHTML = LESSONS.map((l, i) => `
+        <details class="bg-white rounded-2xl shadow-sm border border-pink-100 overflow-hidden" ${i === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer px-4 py-3 font-bold text-gray-800 flex items-center gap-2"><span class="text-xl">${l.icon}</span>${l.title}</summary>
+            <div class="px-4 pb-4 text-sm text-gray-700 space-y-2 leading-relaxed">${l.body}</div>
+        </details>`).join('');
+
+    /* ---------- Grammar practice (first option is correct; shuffled) ---------- */
+    const GQ = [
+        ['imp', 'De niña, yo ___ con muñecas todos los días.', 'jugar', ['jugaba', 'juego', 'jugué', 'juegaba'], '"De niña" + "todos los días" = a past habit → imperfect. No stem change in the imperfect (not juegaba).'],
+        ['imp', 'Hace cien años, la gente ___ en carruaje.', 'viajar', ['viajaba', 'viajaban', 'viaja', 'viajó'], '"Hace cien años" → imperfect. "La gente" is singular, so it\'s viajaba.'],
+        ['imp', 'Antes no ___ teléfonos celulares.', 'haber', ['había', 'habían', 'hay', 'hubo'], 'hay → había. It\'s always singular, even with plural things.'],
+        ['pres', 'Ahora ___ muchos rascacielos en mi ciudad.', 'haber', ['hay', 'había', 'han', 'habían'], '"Ahora" → present: hay.'],
+        ['imp', 'Cuando mi abuela ___ diez años, vivía en un pueblo.', 'tener', ['tenía', 'tuvo', 'era', 'estaba'], 'Age in the past uses TENER in the imperfect: tenía diez años.'],
+        ['imp', 'De joven, mi abuelo ___ alto y muy simpático.', 'ser', ['era', 'estaba', 'fue', 'es'], 'Describing a person in the past → imperfect of ser: era.'],
+        ['imp', 'Antes nosotros ___ al parque cada domingo.', 'ir', ['íbamos', 'ibamos', 'fuimos', 'vamos'], 'Habit + "antes" → imperfect. ir is irregular: íbamos (with an accent!).'],
+        ['imp', 'En los años setenta, mis padres ___ la televisión en blanco y negro.', 'ver', ['veían', 'vían', 'ven', 'vieron'], 'ver is irregular in the imperfect: veía, veías, veía, veíamos, veían.'],
+        ['pres', 'Ya no ___ cartas; ahora enviamos correos electrónicos.', 'escribir · nosotros', ['escribimos', 'escribíamos', 'escriben', 'escribí'], '"Ya no" + present = not anymore.'],
+        ['pres', 'Todavía ___ en la misma casa que de niña.', 'vivir · yo', ['vivo', 'vivía', 'viví', 'vive'], '"Todavía" (still) describes now → present: vivo.'],
+        ['pres', 'Hoy en día, los jóvenes ___ mensajes de texto.', 'enviar', ['envían', 'enviaban', 'envian', 'enviamos'], '"Hoy en día" → present. Don\'t forget the accent: envían.'],
+        ['pres', 'Los niños de hoy ___ con videojuegos.', 'jugar', ['juegan', 'jugan', 'jugaban', 'juegaban'], 'Present + "de hoy". jugar is a u→ue boot verb: juegan.'],
+        ['imp', 'Antes, en el colegio, los maestros ___ a los estudiantes.', 'castigar', ['castigaban', 'castigan', 'castigaba', 'castigaron'], '"Antes" + a repeated action → imperfect, ellos form: castigaban.'],
+        ['imp', 'En los años noventa, mi mamá ___ un walkman.', 'tener', ['tenía', 'tiene', 'tuvo', 'tenían'], '"En los años noventa" → imperfect. mi mamá = ella → tenía.'],
+        ['imp', 'Antes los colegios no ___ mixtos.', 'ser', ['eran', 'son', 'estaban', 'fueron'], 'Description of how things were → eran.'],
+        ['pres', 'En la actualidad, la enseñanza ___ obligatoria hasta los dieciséis años.', 'ser', ['es', 'era', 'está', 'son'], '"En la actualidad" → present: es.'],
+        ['imp', 'De niña, me ___ los patines.', 'gustar', ['gustaban', 'gustaba', 'gusté', 'gustan'], 'Gustar matches the thing liked: los patines (plural) → gustaban.'],
+        ['imp', 'A mi hermano le ___ volar cometas.', 'gustar', ['gustaba', 'gustaban', 'gustó', 'gustamos'], 'With an infinitive (volar) gustar stays singular: gustaba.'],
+        ['imp', 'Mientras yo ___, mi hermano escuchaba la radio.', 'estudiar', ['estudiaba', 'estudié', 'estudio', 'estudiaban'], '"Mientras" = two things happening at the same time → imperfect.'],
+        ['imp', '___ las nueve de la noche y llovía.', 'ser', ['Eran', 'Era', 'Fueron', 'Son'], 'Time in the past → imperfect of ser. Plural hours use eran (era la una).'],
+        ['imp', 'Nosotros ___ el periódico cada mañana.', 'leer · antes', ['leíamos', 'leiamos', 'leímos', 'leemos'], '-er verbs: -íamos with an accent. Habit → imperfect.'],
+        ['imp', 'A los cuatro años, tú ___ al jardín de niños.', 'asistir', ['asistías', 'asistes', 'asististe', 'asistias'], '"A los cuatro años" → imperfect. tú → asistías (accent on the í).'],
+        ['imp', 'Mi abuela ___ mucho su pueblo cuando vivía en la ciudad.', 'extrañar', ['extrañaba', 'extrañó', 'extraña', 'extrañaban'], 'A feeling over time in the past → imperfect.'],
+        ['pret', 'Ayer yo ___ una película en una plataforma de streaming.', 'ver', ['vi', 'veía', 'vío', 'veo'], 'REVIEW: "Ayer" = one finished action → preterite. vi has no accent.'],
+        ['pret', 'Una vez, mi abuelo ___ a Madrid en tren.', 'ir', ['fue', 'iba', 'va', 'fui'], 'REVIEW: "Una vez" = happened once → preterite: fue.'],
+        ['pret', 'De niño, siempre ___ dibujos animados los sábados.', 'ver · yo', ['veía', 'vi', 'veo', 'vio'], 'Trick question! "Siempre" + "de niño" = habit → imperfect, not preterite.'],
+        ['vocab', 'What does "Ya no juego con muñecas" mean?', '', ['I don\'t play with dolls anymore', 'I still play with dolls', 'I used to play with dolls', 'I never played with dolls'], 'ya no = not anymore.'],
+        ['vocab', 'What does "Todavía escucho la radio" mean?', '', ['I still listen to the radio', 'I don\'t listen to the radio anymore', 'I used to listen to the radio', 'I listened to the radio yesterday'], 'todavía = still.'],
+        ['vocab', '"Jugaba" can mean…', '', ['"used to play" or "was playing"', '"played once"', '"will play"', '"plays"'], 'The imperfect is for ongoing or repeated past actions.'],
+        ['vocab', 'Which phrase is a trigger for the IMPERFECT?', '', ['de niño', 'ahora', 'hoy en día', 'en la actualidad'], 'de niño = as a child (in the past). The others mean now.'],
+        ['vocab', 'Which phrase is a trigger for the PRESENT?', '', ['en la actualidad', 'a los cuatro años', 'hace cien años', 'en los años ochenta'], 'en la actualidad = currently.'],
+        ['vocab', 'Which 3 verbs are irregular in the imperfect?', '', ['ser, ir, ver', 'tener, estar, hacer', 'ser, estar, ir', 'ir, ver, hacer'], 'Only ser (era), ir (iba) and ver (veía). Everything else is regular!'],
+        ['vocab', 'Which imperfect form needs a written accent?', '', ['estábamos', 'estaba', 'estaban', 'estabas'], '-ar verbs only take an accent in nosotros: -ábamos.'],
+        ['vocab', '"Mientras yo estudiaba, mi hermano veía la tele." Why imperfect?', '', ['Two actions happening at the same time', 'Both actions happened only once', 'It describes the future', 'It\'s a command'], '"Mientras" (while) signals ongoing, simultaneous actions.'],
+    ];
+    const GTAG = { imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pres: ['Presente', 'bg-teal-100 text-teal-700'], pret: ['Repaso: pretérito', 'bg-amber-100 text-amber-700'], vocab: ['Concepto', 'bg-purple-100 text-purple-700'] };
+    let gqFilter = 'all', gqList = [], gqI = 0, gqRight = 0, gqMissed = [];
+    chipRow($g('gq-filters'), [['all', 'Todo'], ['imp', 'Imperfecto'], ['pres', 'Presente'], ['vocab', 'Conceptos'], ['pret', 'Repaso pretérito']], 'all', v => { gqFilter = v; gqStart(); });
+    function gqStart() {
+        gqList = shuf(GQ.filter(q => gqFilter === 'all' || q[0] === gqFilter)).slice(0, 15);
+        gqI = 0; gqRight = 0; gqMissed = [];
+        $g('gq-end').classList.add('hidden');
+        ['gq-q', 'gq-hint', 'gq-opts'].forEach(id => $g(id).classList.remove('hidden'));
+        gqShow();
+    }
+    function gqShow() {
+        const [t, s, verb, opts, why] = gqList[gqI];
+        $g('gq-tag').innerHTML = `<span class="px-2 py-0.5 rounded-full ${GTAG[t][1]}">${GTAG[t][0]}</span>`;
+        $g('gq-pos').textContent = `${gqI + 1} / ${gqList.length}`;
+        $g('gq-bar').style.width = (gqI / gqList.length * 100) + '%';
+        $g('gq-q').innerHTML = s.replace('___', '<span class="text-pink-500">_____</span>');
+        $g('gq-hint').textContent = verb ? `(${verb})` : '';
+        $g('gq-why').classList.add('hidden'); $g('gq-next').classList.add('hidden');
+        const box = $g('gq-opts'); box.innerHTML = '';
+        shuf(opts.map((o, i) => [o, i === 0])).forEach(([o, ok]) => {
+            const b = document.createElement('button');
+            b.className = 'p-3 rounded-xl border-2 border-gray-100 hover:border-pink-300 hover:bg-pink-50 font-bold text-gray-700 transition-all';
+            b.textContent = o; b.dataset.ok = ok;
+            b.onclick = () => {
+                [...box.children].forEach(x => { x.disabled = true; if (x.dataset.ok === 'true') x.className = 'p-3 rounded-xl border-2 border-green-400 bg-green-50 font-bold text-green-700'; });
+                if (!ok) { b.className = 'p-3 rounded-xl border-2 border-red-300 bg-red-50 font-bold text-red-600'; gqMissed.push(gqList[gqI]); } else gqRight++;
+                updateScoreboard(ok);
+                $g('gq-why').innerHTML = (ok ? '✅ <b>¡Correcto!</b> ' : '💡 <b>¡Casi!</b> ') + why;
+                $g('gq-why').classList.remove('hidden'); $g('gq-next').classList.remove('hidden');
+            };
+            box.appendChild(b);
+        });
+    }
+    function gqNext() {
+        gqI++;
+        if (gqI < gqList.length) return gqShow();
+        $g('gq-why').classList.add('hidden'); $g('gq-next').classList.add('hidden');
+        ['gq-q', 'gq-hint', 'gq-opts'].forEach(id => $g(id).classList.add('hidden'));
+        $g('gq-bar').style.width = '100%';
+        const pct = gqRight / gqList.length;
+        $g('gq-emoji').textContent = pct >= .9 ? '🏆' : pct >= .7 ? '🌟' : '💪';
+        $g('gq-score').textContent = `${gqRight} / ${gqList.length}`;
+        $g('gq-msg').textContent = pct >= .9 ? '¡Increíble! You\'re ready.' : pct >= .7 ? '¡Muy bien! Review the ones below.' : '¡Sigue practicando! Re-read the mini-lessons above, then try again.';
+        $g('gq-missed').innerHTML = gqMissed.map(q => `<div class="p-2 rounded-xl bg-pink-50"><b>${q[1].replace('___', '<u>' + q[3][0] + '</u>')}</b><br><span class="text-gray-500">${q[4]}</span></div>`).join('');
+        $g('gq-end').classList.remove('hidden');
+    }
+
+    /* ---------- Conjugation engine ---------- */
+    const PERS = ['yo', 'tú', 'él / ella', 'nosotros', 'vosotros', 'ellos / ellas'];
+    const END = {
+        pres: { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] },
+        imp:  { ar: ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'], ir: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'] },
+        pret: { ar: ['é', 'aste', 'ó', 'amos', 'asteis', 'aron'], er: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'], ir: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'] },
+    };
+    const TENSE = { pres: ['Presente', 'bg-teal-100 text-teal-700'], imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pret: ['Pretérito', 'bg-amber-100 text-amber-700'] };
+    // irregular: true = irregular in at least one tense; overrides per tense (full 6-form arrays)
+    const VERBS = [
+        { v: 'hablar', en: 'to talk' }, { v: 'enseñar', en: 'to teach' }, { v: 'escuchar', en: 'to listen' }, { v: 'extrañar', en: 'to miss' },
+        { v: 'viajar', en: 'to travel' }, { v: 'caminar', en: 'to walk' }, { v: 'estudiar', en: 'to study' }, { v: 'usar', en: 'to use' },
+        { v: 'castigar', en: 'to punish', pret: ['castigué', 'castigaste', 'castigó', 'castigamos', 'castigasteis', 'castigaron'] },
+        { v: 'descargar', en: 'to download', pret: ['descargué', 'descargaste', 'descargó', 'descargamos', 'descargasteis', 'descargaron'] },
+        { v: 'aprender', en: 'to learn' }, { v: 'comer', en: 'to eat' }, { v: 'comprender', en: 'to understand' }, { v: 'correr', en: 'to run' },
+        { v: 'vivir', en: 'to live' }, { v: 'asistir', en: 'to attend' }, { v: 'escribir', en: 'to write' }, { v: 'compartir', en: 'to share' },
+        { v: 'jugar', en: 'to play', irr: 1, pres: ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'], pret: ['jugué', 'jugaste', 'jugó', 'jugamos', 'jugasteis', 'jugaron'] },
+        { v: 'enviar', en: 'to send', irr: 1, pres: ['envío', 'envías', 'envía', 'enviamos', 'enviáis', 'envían'] },
+        { v: 'leer', en: 'to read', irr: 1, pret: ['leí', 'leíste', 'leyó', 'leímos', 'leísteis', 'leyeron'] },
+        { v: 'ser', en: 'to be', irr: 1, pres: ['soy', 'eres', 'es', 'somos', 'sois', 'son'], imp: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
+        { v: 'ir', en: 'to go', irr: 1, pres: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], imp: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'], pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'] },
+        { v: 'ver', en: 'to see / watch', irr: 1, pres: ['veo', 'ves', 've', 'vemos', 'veis', 'ven'], imp: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'], pret: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'] },
+        { v: 'tener', en: 'to have', irr: 1, pres: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], pret: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'] },
+        { v: 'estar', en: 'to be (location/feeling)', irr: 1, pres: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'], pret: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvisteis', 'estuvieron'] },
+        { v: 'hacer', en: 'to do / make', irr: 1, pres: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], pret: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'] },
+        { v: 'poder', en: 'to be able to', irr: 1, pres: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], pret: ['pude', 'pudiste', 'pudo', 'pudimos', 'pudisteis', 'pudieron'] },
+    ];
+    const conj = (vb, t) => vb[t] || END[t][vb.v.slice(-2)].map(e => vb.v.slice(0, -2) + e);
+    const isIrr = (vb, t) => !!vb[t] && !['castigar', 'descargar'].includes(vb.v); // spelling changes (gué) count as regular-ish
+    const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('ñ', 'n');
+
+    let cjT = 'imp', cjG = 'all', cjM = 'one', cjItem = null, cjDone = false, cjTried = false;
+    chipRow($g('cj-tense'), [['imp', 'Imperfecto'], ['pres', 'Presente'], ['pret', 'Pretérito'], ['mix', '🎲 Mezcla']], 'imp', v => { cjT = v; cjNext(); });
+    chipRow($g('cj-group'), [['all', 'Todos los verbos'], ['reg', 'Regulares'], ['irr', 'Irregulares ⭐']], 'all', v => { cjG = v; cjNext(); });
+    chipRow($g('cj-mode'), [['one', 'Una forma'], ['table', 'Tabla completa']], 'one', v => { cjM = v; $g('cj-drill').classList.toggle('hidden', v !== 'one'); $g('cj-table').classList.toggle('hidden', v !== 'table'); cjNext(); });
+    $g('cj-vos').onchange = cjNext;
+    $g('cj-accents').innerHTML = ['á', 'é', 'í', 'ó', 'ú', 'ñ'].map(c => `<button onmousedown="event.preventDefault()" onclick="cjAccent('${c}')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">${c}</button>`).join('');
+    let cjFocus = null;
+    document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('#cj-input, .cjt-in')) cjFocus = e.target; });
+    function cjAccent(c) { const el = cjFocus || $g('cj-input'); const p = el.selectionStart ?? el.value.length; el.value = el.value.slice(0, p) + c + el.value.slice(el.selectionEnd ?? p); el.focus(); el.setSelectionRange(p + 1, p + 1); }
+
+    function cjPick() {
+        const tense = cjT === 'mix' ? shuf(['pres', 'imp', 'pret'])[0] : cjT;
+        const pool = VERBS.filter(vb => cjG === 'all' || (cjG === 'irr') === isIrr(vb, tense));
+        const persons = [0, 1, 2, 3, 4, 5].filter(i => i !== 4 || $g('cj-vos').checked);
+        const vb = (pool.length ? shuf(pool) : shuf(VERBS))[0];
+        return { vb, tense, p: shuf(persons)[0], persons };
+    }
+    function tag(el, t) { el.textContent = TENSE[t][0]; el.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ' + TENSE[t][1]; }
+    function cjNext() {
+        cjItem = cjPick(); cjDone = false; cjTried = false;
+        $g('cj-feedback').textContent = ''; $g('cj-next').classList.add('hidden');
+        const { vb, tense, p, persons } = cjItem;
+        if (cjM === 'one') {
+            tag($g('cj-tensetag'), tense);
+            $g('cj-person').textContent = PERS[p]; $g('cj-verb').textContent = vb.v; $g('cj-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ irregular' : '');
+            const inp = $g('cj-input'); inp.value = ''; inp.className = inp.className.replace(/border-(green|red)-\d+/g, 'border-pink-200');
+            if (window.innerWidth > 640) inp.focus();
+        } else {
+            tag($g('cjt-tensetag'), tense);
+            $g('cjt-verb').textContent = vb.v; $g('cjt-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ irregular' : '');
+            $g('cjt-rows').innerHTML = persons.map(i => `<label class="flex items-center gap-2 bg-pink-50 rounded-xl px-3 py-2"><span class="w-24 text-xs font-bold text-gray-500">${PERS[i]}</span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" class="cjt-in flex-1 min-w-0 bg-white border-2 border-pink-100 rounded-lg px-2 py-1.5 font-bold focus:outline-none focus:border-pink-400"></label>`).join('');
+            cjFocus = null;
+        }
+    }
+    function judge(given, right) {
+        const g = given.trim().toLowerCase();
+        if (g === right) return 'ok';
+        if (g && plain(g) === plain(right)) return 'accent';
+        return 'no';
+    }
+    function cjCheck() {
+        if (cjDone) return cjNext();
+        const { vb, tense, p } = cjItem, forms = conj(vb, tense);
+        const fb = $g('cj-feedback');
+        if (cjM === 'one') {
+            const inp = $g('cj-input'); if (!inp.value.trim()) return;
+            const r = judge(inp.value, forms[p]);
+            if (r === 'ok') {
+                if (!cjTried) updateScoreboard(true);
+                fb.className = 'text-center font-bold min-h-[28px] mt-3 text-green-500'; fb.textContent = '¡Excelente! ✅ ' + forms[p];
+                inp.className = inp.className.replace(/border-(pink|red)-\d+/g, 'border-green-400');
+                cjDone = true; $g('cj-next').classList.remove('hidden');
+            } else {
+                if (!cjTried) updateScoreboard(false); cjTried = true;
+                inp.className = inp.className.replace(/border-(pink|green)-\d+/g, 'border-red-300');
+                fb.className = 'text-center font-bold min-h-[28px] mt-3 ' + (r === 'accent' ? 'text-amber-500' : 'text-red-500');
+                fb.textContent = r === 'accent' ? '¡Casi! Check your accents ✍️ and try again.' : '¡Casi! Try again, or tap "Ver respuesta".';
+            }
+        } else {
+            const ins = [...document.querySelectorAll('.cjt-in')];
+            let right = 0, accentOnly = 0;
+            ins.forEach(el => {
+                const r = judge(el.value, forms[+el.dataset.i]);
+                el.classList.remove('border-pink-100', 'border-green-400', 'border-red-300', 'border-amber-400');
+                el.classList.add(r === 'ok' ? 'border-green-400' : r === 'accent' ? 'border-amber-400' : 'border-red-300');
+                if (r === 'ok') right++; if (r === 'accent') accentOnly++;
+            });
+            const all = right === ins.length;
+            if (!cjTried) updateScoreboard(all); else if (all) triggerConfetti();
+            cjTried = true;
+            if (all) { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-green-500'; fb.textContent = '¡Perfecto! The whole chart is correct 🎉'; cjDone = true; $g('cj-next').classList.remove('hidden'); }
+            else { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-red-500'; fb.textContent = `${right}/${ins.length} correct` + (accentOnly ? ` · ${accentOnly} just need an accent (yellow)` : '') + '. Fix the red ones!'; }
+        }
+    }
+    function cjReveal() {
+        const { vb, tense, p } = cjItem, forms = conj(vb, tense);
+        if (!cjTried && !cjDone) updateScoreboard(false);
+        cjTried = true; cjDone = true;
+        if (cjM === 'one') { $g('cj-input').value = forms[p]; $g('cj-feedback').className = 'text-center font-bold min-h-[28px] mt-3 text-purple-500'; $g('cj-feedback').textContent = '👀 ' + forms[p] + '. You\'ll get it next time!'; }
+        else document.querySelectorAll('.cjt-in').forEach(el => { if (judge(el.value, forms[+el.dataset.i]) !== 'ok') { el.value = forms[+el.dataset.i]; el.classList.remove('border-pink-100', 'border-red-300', 'border-amber-400'); el.classList.add('border-purple-300'); } });
+        $g('cj-next').classList.remove('hidden');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$g('view-conj').classList.contains('hidden')) { e.preventDefault(); cjCheck(); } });
+
+    // cheat sheet
+    $g('cj-endings').innerHTML = ['imp', 'pres', 'pret'].map(t => `<div><b class="${TENSE[t][1]} px-2 py-0.5 rounded-full text-xs">${TENSE[t][0]}</b>${tbl(['', '-ar', '-er', '-ir'], PERS.map((p, i) => [p, '-' + END[t].ar[i], '-' + END[t].er[i], '-' + END[t].ir[i]]))}</div>`).join('')
+        + '<p class="text-xs text-gray-500">⭐ Irregular in the imperfect: only <b>ser, ir, ver</b>. Present irregulars: soy, voy, tengo, hago, estoy, juego, puedo, envío. Preterite irregulars: fui, vi, tuve, estuve, hice, pude, leyó, jugué.</p>';
+
+    gqStart(); cjNext();
     </script>
 </body>
 </html>
