@@ -158,7 +158,7 @@
             </div>
         </div>
 
-        <!-- ===== CONJUGACIÓN (drill + full chart) ===== -->
+        <!-- ===== CONJUGACIÓN (full chart) ===== -->
         <div id="view-conj" class="view-panel hidden max-w-xl mx-auto bg-white p-6 rounded-3xl shadow-md border border-pink-100">
             <div class="text-center mb-4">
                 <span class="text-xs uppercase tracking-wider text-pink-500 font-bold">Gramática</span>
@@ -167,30 +167,16 @@
             <div class="space-y-2 mb-4">
                 <div class="flex flex-wrap justify-center gap-2" id="cj-tense"></div>
                 <div class="flex flex-wrap justify-center gap-2" id="cj-group"></div>
-                <div class="flex flex-wrap justify-center gap-2" id="cj-mode"></div>
-                <div class="flex justify-center">
-                    <label class="flex items-center gap-2 text-xs font-bold text-gray-500 cursor-pointer"><input type="checkbox" id="cj-vos" class="accent-pink-500"> Include vosotros</label>
-                </div>
             </div>
 
-            <!-- single-form drill -->
-            <div id="cj-drill">
-                <div class="text-center mb-3">
-                    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" id="cj-tensetag"></span>
-                    <p class="text-3xl font-bold text-gray-800"><span class="text-pink-500" id="cj-person"></span> · <span id="cj-verb"></span></p>
-                    <p class="text-xs text-gray-400 font-semibold" id="cj-meaning"></p>
-                </div>
-                <input type="text" id="cj-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la forma..." class="w-full text-center py-3 border-2 border-pink-200 rounded-xl font-bold focus:outline-none focus:border-pink-500 text-xl">
-            </div>
-
-            <!-- full chart -->
-            <div id="cj-table" class="hidden">
+            <!-- full chart: all six pronouns, singular | plural like the class worksheets -->
+            <div id="cj-table">
                 <div class="text-center mb-3">
                     <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" id="cjt-tensetag"></span>
                     <p class="text-3xl font-bold text-gray-800" id="cjt-verb"></p>
                     <p class="text-xs text-gray-400 font-semibold" id="cjt-meaning"></p>
                 </div>
-                <div id="cjt-rows" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <table class="w-full border-separate" style="border-spacing:6px"><thead><tr><th class="text-xs uppercase tracking-wider text-pink-400 font-bold">Singular</th><th class="text-xs uppercase tracking-wider text-pink-400 font-bold">Plural</th></tr></thead><tbody id="cjt-rows"></tbody></table>
             </div>
 
             <div class="flex justify-center gap-1.5 mt-3" id="cj-accents"></div>
@@ -1011,7 +997,7 @@
     }
 
     /* ---------- Conjugation engine ---------- */
-    const PERS = ['yo', 'tú', 'él / ella', 'nosotros', 'vosotros', 'ellos / ellas'];
+    const PERS = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
     const END = {
         pres: { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] },
         imp:  { ar: ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'], ir: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'] },
@@ -1062,7 +1048,7 @@
     const isIrr = (vb, t) => !!vb[t] && vb.sp !== t; // spelling-only changes (llegué, busqué) count as regular
     const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('ñ', 'n');
 
-    let cjT = 'pret', cjG = 'all', cjM = 'one', cjItem = null, cjDone = false, cjTried = false;
+    let cjT = 'pret', cjG = 'all', cjM = 'table', cjItem = null, cjDone = false, cjTried = false;
     const TENSE_OPTS = [['pret', 'Pretérito'], ['imp', 'Imperfecto'], ['pres', 'Presente'], ['mix', '🎲 Mezcla']];
     const TENSE_CB = v => { cjT = v; cjNext(); };
     chipRow($g('cj-tense'), TENSE_OPTS, 'pret', TENSE_CB);
@@ -1074,17 +1060,15 @@
         cjNext();
     };
     chipRow($g('cj-group'), GROUP_OPTS, 'all', GROUP_CB);
-    chipRow($g('cj-mode'), [['one', 'Una forma'], ['table', 'Tabla completa']], 'one', v => { cjM = v; $g('cj-drill').classList.toggle('hidden', v !== 'one'); $g('cj-table').classList.toggle('hidden', v !== 'table'); cjNext(); });
-    $g('cj-vos').onchange = cjNext;
     $g('cj-accents').innerHTML = ['á', 'é', 'í', 'ó', 'ú', 'ñ'].map(c => `<button onmousedown="event.preventDefault()" onclick="cjAccent('${c}')" class="bg-gray-100 hover:bg-pink-100 px-3 py-1 rounded font-bold">${c}</button>`).join('');
     let cjFocus = null;
-    document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('#cj-input, .cjt-in')) cjFocus = e.target; });
-    function cjAccent(c) { const el = cjFocus || $g('cj-input'); const p = el.selectionStart ?? el.value.length; el.value = el.value.slice(0, p) + c + el.value.slice(el.selectionEnd ?? p); el.focus(); el.setSelectionRange(p + 1, p + 1); }
+    document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.cjt-in')) cjFocus = e.target; });
+    function cjAccent(c) { const el = cjFocus || document.querySelector('.cjt-in'); const p = el.selectionStart ?? el.value.length; el.value = el.value.slice(0, p) + c + el.value.slice(el.selectionEnd ?? p); el.focus(); el.setSelectionRange(p + 1, p + 1); }
 
     function cjPick() {
         const tense = PGRP[cjG] ? 'pret' : cjT === 'mix' ? shuf(['pres', 'imp', 'pret'])[0] : cjT;
         const pool = VERBS.filter(vb => PGRP[cjG] ? vb.g === cjG : cjG === 'all' || (cjG === 'irr') === isIrr(vb, tense));
-        const persons = [0, 1, 2, 3, 4, 5].filter(i => i !== 4 || $g('cj-vos').checked);
+        const persons = [0, 1, 2, 3, 4, 5];
         const vb = (pool.length ? shuf(pool) : shuf(VERBS))[0];
         return { vb, tense, p: shuf(persons)[0], persons };
     }
@@ -1092,68 +1076,47 @@
     function cjNext() {
         cjItem = cjPick(); cjDone = false; cjTried = false;
         $g('cj-feedback').textContent = ''; $g('cj-next').classList.add('hidden');
-        const { vb, tense, p, persons } = cjItem;
-        if (cjM === 'one') {
-            tag($g('cj-tensetag'), tense);
-            $g('cj-person').textContent = PERS[p]; $g('cj-verb').textContent = vb.v; $g('cj-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ ' + (tense === 'pret' && PGRP[vb.g] ? PGRP[vb.g] : 'irregular') : '');
-            const inp = $g('cj-input'); inp.value = ''; inp.className = inp.className.replace(/border-(green|red)-\d+/g, 'border-pink-200');
-            if (window.innerWidth > 640) inp.focus();
-        } else {
-            tag($g('cjt-tensetag'), tense);
-            $g('cjt-verb').textContent = vb.v; $g('cjt-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ ' + (tense === 'pret' && PGRP[vb.g] ? PGRP[vb.g] : 'irregular') : '');
-            $g('cjt-rows').innerHTML = persons.map(i => `<label class="flex items-center gap-2 bg-pink-50 rounded-xl px-3 py-2"><span class="w-24 text-xs font-bold text-gray-500">${PERS[i]}</span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" class="cjt-in flex-1 min-w-0 bg-white border-2 border-pink-100 rounded-lg px-2 py-1.5 font-bold focus:outline-none focus:border-pink-400"></label>`).join('');
-            cjFocus = null;
-        }
+        const { vb, tense } = cjItem;
+        tag($g('cjt-tensetag'), tense);
+        $g('cjt-verb').textContent = vb.v;
+        $g('cjt-meaning').textContent = vb.en + (isIrr(vb, tense) ? ' · ⭐ ' + (tense === 'pret' && PGRP[vb.g] ? PGRP[vb.g] : 'irregular') : '');
+        const cell = i => `<td class="bg-pink-50 rounded-xl px-2.5 py-2 align-top w-1/2"><div class="text-[11px] font-bold text-gray-500 mb-1">${PERS[i]}</div><input data-i="${i}" tabindex="${i + 1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="cjt-in w-full min-w-0 bg-white border-2 border-pink-100 rounded-lg px-2 py-1.5 font-bold focus:outline-none focus:border-pink-400"></td>`;
+        $g('cjt-rows').innerHTML = [[0, 3], [1, 4], [2, 5]].map(([a, b]) => `<tr>${cell(a)}${cell(b)}</tr>`).join('');
+        cjFocus = null;
     }
-    function judge(given, right) {
-        const g = given.trim().toLowerCase();
-        if (g === right) return 'ok';
-        if (g && plain(g) === plain(right)) return 'accent';
-        return 'no';
-    }
+    // accents are not graded: "estabamos" counts the same as "estábamos"
+    const judge = (given, right) => { const g = given.trim().toLowerCase(); return g && plain(g) === plain(right) ? 'ok' : 'no'; };
     function cjCheck() {
         if (cjDone) return cjNext();
-        const { vb, tense, p } = cjItem, forms = conj(vb, tense);
-        const fb = $g('cj-feedback');
-        if (cjM === 'one') {
-            const inp = $g('cj-input'); if (!inp.value.trim()) return;
-            const r = judge(inp.value, forms[p]);
-            if (r === 'ok') {
-                if (!cjTried) updateScoreboard(true);
-                fb.className = 'text-center font-bold min-h-[28px] mt-3 text-green-500'; fb.textContent = '¡Excelente! ✅ ' + forms[p];
-                inp.className = inp.className.replace(/border-(pink|red)-\d+/g, 'border-green-400');
-                cjDone = true; $g('cj-next').classList.remove('hidden');
-            } else {
-                if (!cjTried) updateScoreboard(false); cjTried = true;
-                inp.className = inp.className.replace(/border-(pink|green)-\d+/g, 'border-red-300');
-                fb.className = 'text-center font-bold min-h-[28px] mt-3 ' + (r === 'accent' ? 'text-amber-500' : 'text-red-500');
-                fb.textContent = r === 'accent' ? '¡Casi! Check your accents ✍️ and try again.' : '¡Casi! Try again, or tap "Ver respuesta".';
-            }
-        } else {
-            const ins = [...document.querySelectorAll('.cjt-in')];
-            let right = 0, accentOnly = 0;
-            ins.forEach(el => {
-                const r = judge(el.value, forms[+el.dataset.i]);
-                el.classList.remove('border-pink-100', 'border-green-400', 'border-red-300', 'border-amber-400');
-                el.classList.add(r === 'ok' ? 'border-green-400' : r === 'accent' ? 'border-amber-400' : 'border-red-300');
-                if (r === 'ok') right++; if (r === 'accent') accentOnly++;
-            });
-            const all = right === ins.length;
-            if (!cjTried) updateScoreboard(all); else if (all) triggerConfetti();
-            cjTried = true;
-            if (all) { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-green-500'; fb.textContent = '¡Perfecto! The whole chart is correct 🎉'; cjDone = true; $g('cj-next').classList.remove('hidden'); }
-            else { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-red-500'; fb.textContent = `${right}/${ins.length} correct` + (accentOnly ? ` · ${accentOnly} just need an accent (yellow)` : '') + '. Fix the red ones!'; }
-        }
+        const { vb, tense } = cjItem, forms = conj(vb, tense), fb = $g('cj-feedback');
+        const ins = [...document.querySelectorAll('.cjt-in')];
+        let right = 0;
+        ins.forEach(el => {
+            const ok = judge(el.value, forms[+el.dataset.i]) === 'ok';
+            el.classList.remove('border-pink-100', 'border-green-400', 'border-red-300');
+            el.classList.add(ok ? 'border-green-400' : 'border-red-300');
+            if (ok) right++;
+        });
+        const all = right === ins.length;
+        if (!cjTried) updateScoreboard(all); else if (all) triggerConfetti();
+        cjTried = true;
+        if (all) { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-green-500'; fb.textContent = '¡Perfecto! The whole chart is correct 🎉'; cjDone = true; $g('cj-next').classList.remove('hidden'); }
+        else { fb.className = 'text-center font-bold min-h-[28px] mt-3 text-red-500'; fb.textContent = `${right}/${ins.length} correct. Fix the red ones!`; }
     }
     function cjReveal() {
-        const { vb, tense, p } = cjItem, forms = conj(vb, tense);
+        const { vb, tense } = cjItem, forms = conj(vb, tense);
         if (!cjTried && !cjDone) updateScoreboard(false);
         cjTried = true; cjDone = true;
-        if (cjM === 'one') { $g('cj-input').value = forms[p]; $g('cj-feedback').className = 'text-center font-bold min-h-[28px] mt-3 text-purple-500'; $g('cj-feedback').textContent = '👀 ' + forms[p] + '. You\'ll get it next time!'; }
-        else document.querySelectorAll('.cjt-in').forEach(el => { if (judge(el.value, forms[+el.dataset.i]) !== 'ok') { el.value = forms[+el.dataset.i]; el.classList.remove('border-pink-100', 'border-red-300', 'border-amber-400'); el.classList.add('border-purple-300'); } });
+        document.querySelectorAll('.cjt-in').forEach(el => { if (judge(el.value, forms[+el.dataset.i]) !== 'ok') { el.value = forms[+el.dataset.i]; el.classList.remove('border-pink-100', 'border-red-300'); el.classList.add('border-purple-300'); } });
         $g('cj-next').classList.remove('hidden');
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$g('view-conj').classList.contains('hidden')) { e.preventDefault(); cjCheck(); } });
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || $g('view-conj').classList.contains('hidden')) return;
+        e.preventDefault();
+        const i = e.target.classList && e.target.classList.contains('cjt-in') ? +e.target.dataset.i : -1;
+        const nxt = !cjDone && i >= 0 && i < 5 && document.querySelector(`.cjt-in[data-i="${i + 1}"]`);
+        if (nxt) nxt.focus(); else cjCheck();
+    });
 
     // cheat sheet
     $g('cj-endings').innerHTML = ['pret', 'imp', 'pres'].map(t => `<div><b class="${TENSE[t][1]} px-2 py-0.5 rounded-full text-xs">${TENSE[t][0]}</b>${tbl(['', '-ar', '-er', '-ir'], PERS.map((p, i) => [p, '-' + END[t].ar[i], '-' + END[t].er[i], '-' + END[t].ir[i]]))}</div>`).join('')
