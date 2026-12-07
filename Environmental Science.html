@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Science</title>
+<meta name="description" content="Unit-by-unit review: cycles (Unit 4) and energy flow & matter cycling (Unit 5), with an all-units mode for finals">
+<meta name="marka-icon" content="🌍">
+<meta name="marka-subject" content="Env Science">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#24394a; --muted:#6f8592; --leaf:#2fb38a; --leaf-d:#1f8a69; --sky:#5fa8f5; --pink:#ff7eb6; --sun:#ffc94d;
+    --c:#5c6b7a; --n:#7b6cf0; --p:#f0894f; --card:#ffffffd9; --good:#27a06f; --bad:#e2566a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;font-family:Quicksand,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(60% 45% at 0% 0%,#d6f5e9 0%,transparent 70%),
+               radial-gradient(50% 45% at 100% 10%,#dcebff 0%,transparent 70%),
+               radial-gradient(60% 50% at 50% 100%,#ffe3ef 0%,transparent 70%),#f7fcfa;
+    padding:0 14px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;padding:26px 0 10px}
+  .back{position:absolute;left:16px;top:16px;font:600 14px Fredoka,sans-serif;color:var(--leaf-d);text-decoration:none;background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px #0001}
+  h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(28px,6vw,44px);margin:6px 0 4px;line-height:1.05;
+     background:linear-gradient(90deg,var(--leaf),var(--sky) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:0;color:var(--muted);font-weight:600}
+  .chips{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .chip{font:600 12px Fredoka,sans-serif;padding:4px 10px;border-radius:999px;color:#fff}
+  .chip.c{background:var(--c)} .chip.n{background:var(--n)} .chip.p{background:var(--p)} .chip.b{background:var(--leaf)}
+  nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin:8px 0 14px;background:linear-gradient(#f7fcfaee 70%,#f7fcfa00);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:2px solid #fff;background:var(--card);padding:9px 14px;border-radius:999px;font:600 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 4px 14px #2fb38a1f}
+  nav button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+  section{display:none} section.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel{background:var(--card);border:2px solid #fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px #2fb38a1a;margin-bottom:16px}
+  h2{font-family:Fredoka,sans-serif;font-weight:600;margin:0 0 10px;font-size:22px}
+  h3{font-family:Fredoka,sans-serif;font-weight:600;margin:18px 0 8px;font-size:18px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{border:2px solid #e3efe9;background:#fff;padding:7px 12px;border-radius:999px;font:600 14px Fredoka,sans-serif;color:var(--ink)}
+  .pill.on{border-color:var(--leaf);background:#e6f8f1;color:var(--leaf-d)}
+  .btn{border:none;background:var(--leaf);color:#fff;padding:12px 18px;border-radius:14px;font:600 16px Fredoka,sans-serif;box-shadow:0 4px 0 var(--leaf-d)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-d)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d9e6e0}
+  .btn.pink{background:var(--pink);box-shadow:0 4px 0 #d9568f}
+  .muted{color:var(--muted)}
+  .tag{display:inline-block;font:700 11px Fredoka,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff}
+  .tag.c{background:var(--c)} .tag.n{background:var(--n)} .tag.p{background:var(--p)} .tag.b{background:var(--leaf)}
+  .tag.org{background:#4c8bf5} .tag.web{background:#2e9e6a} .tag.en{background:#e0a100} .tag.mx{background:#8e5cd9} .tag.int{background:#e05297} .tag.fun{background:linear-gradient(90deg,#ff7eb6,#ffc94d)}
+  .units{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .unit{border:2px solid #fff;background:var(--card);padding:10px 16px;border-radius:16px;font:600 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 4px 14px #24394a14}
+  .unit.on{background:linear-gradient(90deg,var(--leaf),var(--sky));color:#fff;border-color:transparent;box-shadow:0 6px 18px #2fb38a55}
+  .unit-h{font-family:Fredoka,sans-serif;font-size:26px;margin:26px 0 12px;text-align:center}
+  .bar{height:10px;background:#e7f1ed;border-radius:99px;overflow:hidden;margin:10px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sky));width:0;transition:width .3s}
+
+  /* flashcards */
+  .flip{perspective:1200px;height:270px;margin:12px 0;cursor:pointer;user-select:none}
+  .flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.flipped .in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fff;box-shadow:0 10px 30px #24394a1a}
+  .face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#f0fbf6,#fff 60%)}
+  .face .term{font:700 clamp(24px,5vw,34px) Fredoka,sans-serif}
+  .face .def{font-size:17px;line-height:1.45;font-weight:600}
+  .face .hint{position:absolute;bottom:12px;font-size:12px;color:#a6b6bf}
+  .face .tag{position:absolute;top:14px;left:14px}
+
+  #fcBtns{flex-wrap:nowrap}
+  @media(max-width:480px){#fcBtns .btn{padding:12px 11px;font-size:15px}}
+  /* quiz */
+  .q{font:600 19px/1.35 Fredoka,sans-serif;margin:10px 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;border:2px solid #e3efe9;background:#fff;padding:13px 15px;border-radius:16px;font:600 16px Quicksand,sans-serif;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--leaf)}
+  .opt.right{border-color:var(--good);background:#e5f7ee}
+  .opt.wrong{border-color:var(--bad);background:#fdebee}
+  .opt:disabled{cursor:default}
+  .why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#f3f8ff;border-left:5px solid var(--sky);font-weight:600;line-height:1.45;display:none}
+  .why.show{display:block}
+  .big{font:700 52px Fredoka,sans-serif;margin:4px 0}
+
+  /* sort */
+  .sortitem{font:700 22px Fredoka,sans-serif;text-align:center;padding:22px 14px;background:#fff;border-radius:20px;box-shadow:0 8px 24px #24394a14;margin:12px 0}
+  .bins{display:grid;gap:8px}
+  .bin{border:2px dashed #cfe3da;background:#fff;padding:14px;border-radius:16px;font:600 15px Fredoka,sans-serif;color:var(--ink)}
+  .bin.right{border-style:solid;border-color:var(--good);background:#e5f7ee}
+  .bin.wrong{border-style:solid;border-color:var(--bad);background:#fdebee}
+
+  /* math */
+  .diagram{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;font-weight:600}
+  .diagram div{background:#fff;border-radius:12px;padding:8px 10px}
+  .diagram .new{border:2px dashed var(--pink)}
+  .ans{display:flex;gap:8px;margin-top:10px}
+  .ans input{flex:1;min-width:0;border:2px solid #e3efe9;border-radius:14px;padding:12px 14px;font:600 18px Quicksand,sans-serif;color:var(--ink);outline:none}
+  .ans input:focus{border-color:var(--leaf)}
+
+  /* cheat sheet */
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border-radius:16px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #eef4f1}
+  th{font:600 14px Fredoka,sans-serif;background:#f2faf6}
+  th.c{color:var(--c)} th.n{color:var(--n)} th.p{color:var(--p)}
+  td:first-child{font-weight:700;color:var(--muted);width:22%}
+  .scroll{overflow-x:auto;border-radius:16px}
+  .eq{font:600 16px Fredoka,sans-serif;background:#fff;border-radius:14px;padding:10px 14px;margin:6px 0}
+  .warn{background:#fff7e6;border:2px solid #ffe1a1;border-radius:18px;padding:12px 16px}
+  .warn li{margin:7px 0;line-height:1.4}
+  .spheres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+  .spheres div{background:#fff;border-radius:14px;padding:10px 12px;font-weight:600}
+  .spheres b{font-family:Fredoka,sans-serif;display:block;font-size:16px}
+  .cyc{font-weight:600;line-height:1.7}
+  .cyc span{white-space:nowrap}
+  .pop{position:fixed;pointer-events:none;font-size:26px;animation:pop 1s ease-out forwards;z-index:50}
+  @keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← hub</a>
+<div class="wrap">
+  <header>
+    <div style="font-size:40px">🌍🌱⚡</div>
+    <h1>Environmental Science</h1>
+    <p class="sub" id="unitSub"></p>
+    <div class="units" id="unitBar"></div>
+  </header>
+
+  <nav id="nav">
+    <button data-s="cards" class="on">🃏 Flashcards</button>
+    <button data-s="quiz">✅ Quiz</button>
+    <button data-s="sort">🗂️ Sort It</button>
+    <button data-s="math">🧮 Math</button>
+    <button data-s="sheet">📋 Cheat Sheet</button>
+  </nav>
+
+  <!-- FLASHCARDS -->
+  <section id="cards" class="on">
+    <div class="panel">
+      <div class="row" id="fcFilter"></div>
+      <div class="bar"><i id="fcBar"></i></div>
+      <div class="row muted" style="justify-content:space-between;font-weight:600;font-size:14px"><span id="fcCount"></span><span id="fcKnown"></span></div>
+      <div class="flip" id="flip">
+        <div class="in">
+          <div class="face front"><span class="tag" id="fcTag"></span><div class="term" id="fcTerm"></div><div class="hint">tap to flip 🔄</div></div>
+          <div class="face back"><div class="def" id="fcDef"></div><div class="hint">tap to flip back</div></div>
+        </div>
+      </div>
+      <div class="row" id="fcBtns" style="justify-content:center">
+        <button class="btn ghost" id="fcPrev">←</button>
+        <button class="btn pink" id="fcAgain">Still learning</button>
+        <button class="btn" id="fcGot">Got it ✓</button>
+        <button class="btn ghost" id="fcNext">→</button>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="pill" id="fcShuffle">🔀 Shuffle</button>
+        <button class="pill" id="fcOnlyNew">Only ones I'm still learning</button>
+        <button class="pill" id="fcReset">Reset progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="panel" id="quizStart">
+      <h2>Practice quiz</h2>
+      <p class="muted" style="font-weight:600;margin-top:0">Pick a topic and a length. Every answer comes with an explanation.</p>
+      <div class="row" id="qzTopic"></div>
+      <h3>How many?</h3>
+      <div class="row" id="qzLen"></div>
+      <p style="margin-top:18px"><button class="btn" id="qzGo">Start quiz →</button></p>
+      <p class="muted" id="qzBest" style="font-weight:600"></p>
+    </div>
+    <div class="panel" id="quizRun" style="display:none">
+      <div class="row" style="justify-content:space-between"><span class="tag" id="qzTag"></span><span class="muted" style="font-weight:700" id="qzProg"></span></div>
+      <div class="bar"><i id="qzBar"></i></div>
+      <div class="q" id="qzQ"></div>
+      <div class="opts" id="qzOpts"></div>
+      <div class="why" id="qzWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="qzNext" style="display:none">Next →</button></p>
+    </div>
+    <div class="panel" id="quizEnd" style="display:none;text-align:center">
+      <div style="font-size:42px" id="qzEmoji"></div>
+      <div class="big" id="qzScore"></div>
+      <p style="font-weight:600" id="qzMsg"></p>
+      <div id="qzMissed" style="text-align:left"></div>
+      <p><button class="btn" id="qzAgain">Go again</button> <button class="btn pink" id="qzRetryMissed">Redo the ones I missed</button></p>
+    </div>
+  </section>
+
+  <!-- SORT -->
+  <section id="sort">
+    <div class="panel">
+      <h2>Sort It!</h2>
+      <div class="row" id="srtRound"></div>
+      <p class="muted" style="font-weight:600" id="srtPrompt"></p>
+      <div class="bar"><i id="srtBar"></i></div>
+      <div class="sortitem" id="srtItem"></div>
+      <div class="bins" id="srtBins"></div>
+      <div class="why" id="srtWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="srtNext" style="display:none">Next →</button></p>
+    </div>
+  </section>
+
+  <!-- MATH -->
+  <section id="math">
+    <div class="panel" data-unit="u4">
+      <h2>Carbon budget math <span class="tag c" style="vertical-align:middle">Unit 4</span></h2>
+      <p class="muted" style="font-weight:600;margin-top:0">All numbers are billions of tons of carbon (gigatons, Gt) per year. Same models as the worksheet.</p>
+      <div class="row" style="gap:16px;align-items:flex-start">
+        <div style="flex:1;min-width:240px">
+          <h3 style="margin-top:0">Before humans (~1750)</h3>
+          <div class="diagram">
+            <div>⬇️ Photosynthesis 110</div><div>⬆️ Respiration + decomposition 110</div>
+            <div>⬇️ Dissolves in ocean 60</div><div>⬆️ Released from ocean 60</div>
+            <div>⬇️ Rock weathering 0.1</div><div>⬆️ Volcanoes 0.1</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:240px">
+          <h3 style="margin-top:0">After humans (2015–2024)</h3>
+          <div class="diagram">
+            <div>⬇️ Photosynthesis 112.4</div><div>⬆️ Respiration + decomposition 110</div>
+            <div>⬇️ Dissolves in ocean 63.2</div><div>⬆️ Released from ocean 60</div>
+            <div>⬇️ Rock weathering 0.1</div><div>⬆️ Volcanoes 0.1</div>
+            <div class="new">⬆️ Burning fossil fuels 9.8</div><div class="new">⬆️ Cutting forests 1.4</div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px;font-weight:600">⬆️ = INTO the atmosphere · ⬇️ = OUT of the atmosphere · dashed pink = human arrows</p>
+    </div>
+    <div class="panel" data-unit="u5">
+      <h2>Energy math <span class="tag en" style="vertical-align:middle">Unit 5</span></h2>
+      <p class="muted" style="font-weight:600;margin-top:0">Silver Springs, Florida (Howard Odum). Energy in kcal/m²/yr.</p>
+      <div class="diagram">
+        <div>🌿 Producers: <b>20,810</b></div><div>🐟 Primary consumers: <b>3,368</b></div>
+        <div>🐢 Secondary consumers: <b>383</b></div><div>🦅 Tertiary consumers: <b>21</b></div>
+      </div>
+      <p class="muted" style="font-size:13px;font-weight:600">10% rule: multiply by 0.10 for each step up · % passed = higher ÷ lower × 100</p>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><b style="font-family:Fredoka" id="mtProg"></b><span class="muted" style="font-weight:700" id="mtScore"></span></div>
+      <div class="bar"><i id="mtBar"></i></div>
+      <div class="q" id="mtQ"></div>
+      <div class="ans"><input id="mtIn" inputmode="decimal" placeholder="your answer" autocomplete="off"><button class="btn" id="mtCheck">Check</button></div>
+      <p class="row" style="margin-top:10px"><button class="pill" id="mtHint">💡 Hint</button><button class="pill" id="mtShow">Show me how</button></p>
+      <div class="why" id="mtWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="mtNext" style="display:none">Next →</button></p>
+    </div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="sheet">
+    <div data-unit="u5">
+    <h2 class="unit-h">⚡ Unit 5 · Energy Flow & Matter Cycling</h2>
+    <div class="panel warn">
+      <h2>⚠️ Easy-to-miss stuff</h2>
+      <ul style="padding-left:20px;margin:0;font-weight:600">
+        <li>Arrows point <b>to the eater</b>, the direction energy moves. Grass → grasshopper means the grasshopper eats grass.</li>
+        <li>"List <b>every</b> path" usually means more than one. Grass → red fox has <b>2</b>: grass → grasshopper → fox, and grass → grasshopper → chipmunk → fox.</li>
+        <li>Leave the <b>fungi</b> out of the food web drawing. They're decomposers that feed on dead things from every level.</li>
+        <li>An organism's trophic level depends on the chain. <b>Count from the producer</b>: producer → 1° → 2° → 3° → 4°.</li>
+        <li>Plants can't use heat. Photosynthesis needs <b>light</b>, and heat spreads out and leaves. That's why energy flows in a <b>line</b> while matter cycles in a <b>loop</b>.</li>
+        <li><b>Symbiosis</b> = mutualism + commensalism + <b>parasitism</b>. Not competition.</li>
+        <li>A parasite like the blacklegged tick <b>does</b> get a food web arrow: <b>white-tailed deer → tick</b>, because energy goes from the deer to the tick.</li>
+        <li>In the carbon path from a fox to an oak leaf, the decomposers' <b>cellular respiration</b> is the step that puts CO₂ back in the air.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>🪜 Levels of organization</h2>
+      <div class="spheres">
+        <div><b>1. Organism</b>one fox</div>
+        <div><b>2. Population</b>all the foxes (one species)</div>
+        <div><b>3. Community</b>all the living things</div>
+        <div><b>4. Ecosystem</b>community + soil, water, air, sunlight</div>
+        <div><b>5. Biome</b>large climate region (PA forest)</div>
+        <div><b>6. Biosphere</b>all life on Earth</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🕸️ The Pennsylvania forest food web</h2>
+      <p class="muted" style="font-weight:600;margin-top:0">Arrows point to the eater. Fungi are left out (they decompose everything).</p>
+      <div id="webSvg" style="max-width:480px;margin:0 auto"></div>
+      <div class="scroll" style="margin-top:10px"><table>
+        <tr><th>Organism</th><th>Eats</th><th>Level</th></tr>
+        <tr><td>Oak tree, grass</td><td>Sunlight</td><td>Producers</td></tr>
+        <tr><td>Grasshopper</td><td>Grass</td><td>Primary</td></tr>
+        <tr><td>White-tailed deer</td><td>Grass, oak leaves</td><td>Primary</td></tr>
+        <tr><td>Gray squirrel</td><td>Acorns</td><td>Primary</td></tr>
+        <tr><td>Eastern chipmunk</td><td>Acorns, grasshoppers</td><td>Primary AND secondary (omnivore)</td></tr>
+        <tr><td>Black rat snake</td><td>Chipmunks</td><td>Secondary or tertiary</td></tr>
+        <tr><td>Red fox</td><td>Grasshoppers, chipmunks, squirrels</td><td>Secondary or tertiary</td></tr>
+        <tr><td>Red-tailed hawk</td><td>Squirrels, snakes</td><td>Secondary, tertiary or quaternary</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>🔺 Energy pyramid & the 10% rule</h2>
+      <p style="font-weight:600;margin-top:0">About <b>10%</b> of the energy passes up to the next level. The other ~90% is used for cellular respiration and lost as heat, never eaten, or lost as waste.</p>
+      <div class="scroll"><table>
+        <tr><th>Silver Springs level</th><th>Real (kcal/m²/yr)</th><th>10% prediction</th><th>Compared</th><th>Real % passed up</th></tr>
+        <tr><td>Producers</td><td>20,810</td><td>(start)</td><td></td><td></td></tr>
+        <tr><td>Primary</td><td>3,368</td><td>2,081</td><td>MORE</td><td>16%</td></tr>
+        <tr><td>Secondary</td><td>383</td><td>208</td><td>MORE</td><td>11%</td></tr>
+        <tr><td>Tertiary</td><td>21</td><td>21</td><td>ABOUT THE SAME</td><td>5%</td></tr>
+      </table></div>
+      <p style="font-weight:600">So does the data match? <b>Roughly.</b> Energy drops a lot at every level, but the real transfers ranged from 5% to 16%. The 10% rule is an <b>average estimate</b>, not an exact law.</p>
+      <p class="muted" style="font-weight:600;margin-bottom:0">Percent passed up = (higher level ÷ lower level) × 100. Example: 383 ÷ 3,368 × 100 ≈ 11%.</p>
+    </div>
+    <div class="panel">
+      <h2>🐛 Where the other 90% goes</h2>
+      <ul style="padding-left:20px;font-weight:600;line-height:1.5">
+        <li><b>Caterpillar model:</b> of the leaf energy a caterpillar eats, most leaves as <b>droppings</b> (not digested) and <b>heat</b> (cellular respiration). Only a small part becomes <b>caterpillar body</b>, which is the only part a bird can get.</li>
+        <li><b>Peat:</b> in cold, waterlogged bogs with little oxygen, decomposers work very slowly. Dead plants pile up as peat and keep their carbon (and energy) locked up for thousands of years.</li>
+        <li><b>Loop vs. line:</b> matter <b>loops</b> (it's reused); energy goes in a <b>line</b> (sun → living things → heat).</li>
+        <li><b>Why chains are short:</b> after 4–5 levels there's too little energy left. That's why there are fewer hawks than grasshoppers.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>🔁 Matter vs. ⚡ energy</h2>
+      <div class="scroll"><table>
+        <tr><th>Statement</th><th>Matter, Energy or Both?</th></tr>
+        <tr><td>Enters the ecosystem as sunlight</td><td><b>E</b></td></tr>
+        <tr><td>Leaves as heat and can't be reused by producers</td><td><b>E</b></td></tr>
+        <tr><td>Is never created or destroyed</td><td><b>B</b></td></tr>
+        <tr><td>Returns to producers after decomposers break down waste</td><td><b>M</b></td></tr>
+        <tr><td>Moves from a chipmunk to a fox when the fox eats it</td><td><b>B</b></td></tr>
+        <tr><td>Is taken in by plants as CO₂ from the air</td><td><b>M</b></td></tr>
+      </table></div>
+      <h3>A carbon atom: fox muscle → new oak leaf</h3>
+      <p class="cyc">🦊 fox dies / makes waste → 🍄 <b>decomposers</b> break it down → their <b>cellular respiration</b> releases CO₂ → ☁️ <b>CO₂ in the air</b> → 🌞 <b>photosynthesis</b> (the step that needs sunlight) → 🍃 new oak leaf</p>
+    </div>
+    <div class="panel">
+      <h2>🤝 Species interactions (+ / 0 / −)</h2>
+      <div class="scroll"><table>
+        <tr><th>Interaction</th><th>Code</th><th>Example</th></tr>
+        <tr><td>Mutualism</td><td><b>+ / +</b></td><td>Bees & flowers · lichen (fungus + algae)</td></tr>
+        <tr><td>Commensalism</td><td><b>+ / 0</b></td><td>A bird nesting in an oak tree</td></tr>
+        <tr><td>Parasitism</td><td><b>+ / −</b></td><td>A tick on a deer (lives on its host)</td></tr>
+        <tr><td>Predation</td><td><b>+ / −</b></td><td>A hawk eating a squirrel (kills its prey)</td></tr>
+        <tr><td>Competition</td><td><b>− / −</b></td><td>Squirrels & blue jays eating scarce acorns · garlic mustard vs. wildflowers</td></tr>
+      </table></div>
+      <p style="font-weight:600"><b>Symbiosis</b> = two species living closely together: <b>mutualism, commensalism and parasitism</b>. Competition and predation are not symbiosis.</p>
+      <p style="font-weight:600;margin-bottom:0"><b>Worksheet examples:</b> bees + apple blossoms (mutualism) · rhizobia in soybean roots (mutualism) · tick on deer (parasitism) · cowbird egg in a sparrow nest (parasitism) · burdock burs on a fox (commensalism) · lichens on a maple (commensalism) · hawk eats vole, bluegill eats dragonfly larva (predation)</p>
+    </div>
+    </div>
+    <div data-unit="u4">
+    <h2 class="unit-h">🔁 Unit 4 · Biogeochemical Cycles</h2>
+    <div class="panel warn">
+      <h2>⚠️ Easy-to-mix-up stuff</h2>
+      <ul style="padding-left:20px;margin:0;font-weight:600">
+        <li>Nitrogen in the air is <b>N₂</b> (two nitrogens, triple bond). Not NO₂.</li>
+        <li>Plants get nitrogen as <b>nitrates (NO₃⁻) from the soil</b>, made by bacteria, lightning or fertilizer. They get phosphorus as <b>phosphates from the soil</b>, released when rock weathers.</li>
+        <li>Decomposers send <b>carbon to the air</b> (as CO₂), but send <b>nitrogen (ammonium) and phosphorus (phosphates) back to the soil and water</b>.</li>
+        <li>Fertilizer runoff changes <b>both</b> the nitrogen and phosphorus cycles in a pond. Fertilizer has nitrates <i>and</i> phosphates → algae bloom.</li>
+        <li>Cellular respiration is <b>not breathing</b>. It's a reaction inside cells, and <b>plants do it too</b>.</li>
+        <li>Human carbon = fossil fuels + cutting forests = 9.8 + 1.4 = <b>11.2</b>. The air keeps 5.6 of it, so <b>about half</b> stays in the atmosphere.</li>
+        <li>Carbon's biomolecules: <b>all four</b> (carbs, lipids, proteins, nucleic acids). Nitrogen: <b>proteins (amino acids) + DNA/RNA</b>. Phosphorus: <b>DNA/RNA, phospholipids, bones</b>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>🌐 Earth's four spheres</h2>
+      <div class="spheres">
+        <div><b>☁️ Atmosphere</b>air</div>
+        <div><b>🌿 Biosphere</b>living things</div>
+        <div><b>🌊 Hydrosphere</b>water, especially the ocean</div>
+        <div><b>🪨 Geosphere</b>rocks, soil, fossil fuels</div>
+      </div>
+      <p style="font-weight:600;margin-bottom:0">Atoms are <b>never created or destroyed</b>, only moved and rearranged (conservation of matter). That's why there was a C or an N in every row of the game.</p>
+    </div>
+    <div class="panel">
+      <h2>⚗️ The two equations</h2>
+      <div class="eq">🌞 Photosynthesis: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</div>
+      <div class="eq">🔥 Cellular respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy</div>
+      <div class="scroll" style="margin-top:10px"><table>
+        <tr><th></th><th>Photosynthesis</th><th>Cellular respiration</th></tr>
+        <tr><td>Who</td><td>Plants & algae (incl. phytoplankton)</td><td>All living things (plants too!)</td></tr>
+        <tr><td>Takes in</td><td>CO₂, H₂O, sunlight</td><td>Glucose, O₂</td></tr>
+        <tr><td>Gives off</td><td>Glucose, O₂</td><td>CO₂, H₂O, energy</td></tr>
+        <tr><td>Energy</td><td>Stored</td><td>Released</td></tr>
+        <tr><td>Carbon moves</td><td>Atmosphere → biosphere</td><td>Biosphere → atmosphere</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>🔁 Comparing the cycles</h2>
+      <div class="scroll"><table>
+        <tr><th></th><th class="c">Carbon</th><th class="n">Nitrogen</th><th class="p">Phosphorus</th></tr>
+        <tr><td>Gas in air?</td><td>Yes: CO₂ (~0.04% of air)</td><td>Yes: N₂ (78% of air)</td><td><b>No</b>. No gas form, so no atmosphere step</td></tr>
+        <tr><td>How plants get it</td><td>Photosynthesis takes CO₂ from the air</td><td>Roots absorb nitrates/ammonium from soil (assimilation)</td><td>Roots absorb phosphates from soil</td></tr>
+        <tr><td>How animals get it</td><td colspan="3">By eating plants (or eating animals that ate plants)</td></tr>
+        <tr><td>Used to build</td><td>All 4 macromolecules: carbs, lipids, proteins, nucleic acids</td><td>Proteins (amino acids), DNA & RNA</td><td>DNA, RNA, phospholipids, bones (with calcium)</td></tr>
+        <tr><td>Decomposers</td><td>Release CO₂ into the air</td><td>Turn waste & dead stuff into ammonium (ammonification)</td><td>Release phosphates to soil & water</td></tr>
+        <tr><td>Fast or slow?</td><td>Fast part (days–years) + slow part (rocks, fossil fuels: millions of yrs)</td><td>Faster: bacteria do the work</td><td><b>Slowest</b>: no gas, depends on rock weathering & uplift (millions of yrs)</td></tr>
+        <tr><td>How humans change it</td><td>Burning fossil fuels + cutting forests → more CO₂ in air</td><td>Factory-made fertilizer → runoff → algae blooms</td><td>Fertilizer & sewage → runoff → algae blooms</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2><span class="tag c">Carbon</span> path</h2>
+      <p class="cyc"><span>☁️ CO₂ in air</span> → photosynthesis → <span>🌿 plants</span> → eating → <span>🐄 animals</span> → respiration / decomposition → <span>☁️ air</span><br>
+      Slow side: <span>☁️ air</span> → dissolves (esp. cold water) → <span>🌊 ocean</span> → shells of CaCO₃ → <span>🪨 limestone</span> → volcanoes / erosion → back<br>
+      Buried remains + heat + pressure → <span>🛢️ fossil fuels</span> → combustion (humans) → <span>☁️ air</span></p>
+      <p class="muted" style="font-weight:600;margin:0">Rocks like limestone hold the most carbon overall. The ocean holds the most <i>active</i> carbon (38,000 Gt vs 900 in air ≈ 42×).</p>
+    </div>
+    <div class="panel">
+      <h2><span class="tag n">Nitrogen</span> path</h2>
+      <p class="cyc"><span>☁️ N₂ gas</span> → <b>nitrogen fixation</b> (bacteria in soil & root nodules of beans/peas, lightning, factories) → <span>NH₄⁺ ammonium</span> → <b>nitrification</b> (soil bacteria) → <span>NO₃⁻ nitrates</span> → <b>assimilation</b> (roots) → <span>🌿 plants</span> → eating → <span>🐇 animals</span> → waste/death → <b>ammonification</b> (decomposers: fungi & bacteria) → <span>NH₄⁺</span><br>
+      Nitrates → <b>denitrification</b> (denitrifying bacteria) → <span>☁️ N₂ gas</span></p>
+    </div>
+    <div class="panel">
+      <h2><span class="tag p">Phosphorus</span> path</h2>
+      <p class="cyc"><span>🪨 sedimentary rock</span> → <b>weathering</b> → <span>PO₄³⁻ phosphates in soil</span> → roots → <span>🌿 plants</span> → eating → <span>🐭 animals</span> → decomposers → <span>soil & water</span><br>
+      Soil/fertilizer → <b>surface runoff</b> → <span>🌊 lakes & ocean</span> → algae → marine food chain → remains settle → <b>sedimentation</b> → <span>🪨 new rock</span> → <b>uplift</b> (millions of yrs) → land</p>
+      <p class="muted" style="font-weight:600;margin:0">Phosphorus is often a <b>limiting nutrient</b>: it's in short supply, so it limits how much living things can grow (especially in lakes & ponds).</p>
+    </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- tiny helpers ---------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('envsci_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('envsci_'+k,JSON.stringify(v))}catch(e){}}};
+function burst(x,y){const em=['🌱','✨','💚','🌍','⭐'];for(let i=0;i<10;i++){const s=document.createElement('span');s.className='pop';s.textContent=em[i%em.length];
+  s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.setProperty('--y',(-Math.random()*160-40)+'px');s.style.setProperty('--r',(Math.random()*90-45)+'deg');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function pills(el,opts,cur,cb){el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.className='pill'+(v===cur?' on':'');b.textContent=l;
+  b.onclick=()=>{[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');cb(v)};el.appendChild(b)})}
+
+/* ---------- nav ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ===================== UNIT 4: BIOGEOCHEMICAL CYCLES ===================== */
+const CARDS4=[
+ ['b','The 4 spheres','Atmosphere (air), biosphere (living things), hydrosphere (water, especially the ocean), geosphere (rocks, soil, fossil fuels).'],
+ ['b','Conservation of matter','Atoms are never created or destroyed. In a cycle they just move between spheres and get rearranged into new molecules.'],
+ ['b','Biogeochemical cycle','The path an element (like carbon, nitrogen or phosphorus) takes as it moves between living things and Earth’s spheres.'],
+ ['b','Macromolecules','The big biological molecules: carbohydrates, lipids, proteins and nucleic acids. Carbon is the backbone of all of them.'],
+ ['b','Carbon sink (reservoir)','A place that stores carbon for a long time, like the ocean, rocks, forests and fossil fuels.'],
+ ['b','Limiting nutrient','A nutrient in short supply that limits how much plants and animals can grow. Phosphorus often is, especially in lakes and ponds.'],
+ ['b','Algae bloom','Too many nitrates and phosphates (from fertilizer or sewage runoff) get into water, and algae grow out of control.'],
+ ['c','Photosynthesis','Plants and algae use CO₂ + water + sunlight to make glucose and O₂.\n6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂\nMoves carbon atmosphere → biosphere. Stores energy.'],
+ ['c','Cellular respiration','ALL living things (plants too) break down glucose with O₂ to release energy.\nC₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy\nHappens in cells. Not the same as breathing! Biosphere → atmosphere.'],
+ ['c','Phytoplankton','Tiny drifting algae in the ocean that do photosynthesis using CO₂ dissolved in water.'],
+ ['c','Decomposition (carbon)','Decomposers break down dead organisms and release CO₂ into the atmosphere, recycling carbon.'],
+ ['c','Fast carbon cycle','Carbon moving between the atmosphere and living things (photosynthesis, eating, respiration, decomposition). Takes days to years.'],
+ ['c','Slow carbon cycle','Carbon locked away in the ocean, rocks and fossil fuels for thousands to millions of years.'],
+ ['c','CO₂ dissolving in the ocean','CO₂ dissolves into ocean water, especially cold water. It makes the water slightly more acidic. The ocean absorbs about ¼ of the CO₂ humans release each year.'],
+ ['c','Calcium carbonate (CaCO₃)','What clams, corals and plankton build shells from (dissolved carbon + calcium). Shells pile up on the sea floor and become limestone.'],
+ ['c','Limestone','Rock made from pressed shells over millions of years. Rocks like this hold more carbon than any other sphere, but it moves very slowly.'],
+ ['c','Fossil fuels','Coal, oil and natural gas. Remains buried before decomposers break them down + heat + pressure over millions of years.'],
+ ['c','Combustion','Burning fossil fuels (power plants, cars). Moves carbon stored for millions of years back into the air in decades: geosphere → atmosphere.'],
+ ['c','Volcanoes & erosion','How carbon in rocks slowly returns. Volcanoes release CO₂ from deep rock, and erosion wears away limestone into water.'],
+ ['c','CO₂ in the air','About 0.04% of the air. Before 1750 the atmosphere held ~590 Gt of carbon. Today it holds ~900 Gt.'],
+ ['n','N₂ (nitrogen gas)','78% of the air. Two N atoms held by a strong triple bond. Plants and animals can’t use it in this form!'],
+ ['n','Nitrogen fixation','Nitrogen-fixing bacteria in soil and in root bumps (nodules) of beans and peas turn N₂ gas into ammonium (NH₄⁺).'],
+ ['n','Nitrification','Soil bacteria turn ammonium (NH₄⁺) into nitrates (NO₃⁻).'],
+ ['n','Assimilation','Plant roots absorb nitrates and use the nitrogen to build amino acids → proteins, plus DNA.'],
+ ['n','Ammonification','Decomposers (fungi and bacteria) break down waste (like urea) and dead organisms into ammonium ions.'],
+ ['n','Denitrification','Denitrifying bacteria use nitrates to respire and turn them back into N₂ gas → back to the atmosphere.'],
+ ['n','Lightning (nitrogen)','Fixes nitrogen from the atmosphere without bacteria, creating nitrates.'],
+ ['n','Industrial fixation','Factories turn N₂ from the air into ammonia to make artificial fertilizer. This is how humans change the nitrogen cycle.'],
+ ['n','Amino acids','Building blocks of proteins. Plants make them from nitrogen + C, H, O from glucose. Example: glycine C₂H₅NO₂.'],
+ ['p','Phosphorus uses','DNA, RNA, phospholipids (cell membranes), and bones (phosphate + calcium).'],
+ ['p','Phosphate ion (PO₄³⁻)','The usual form of phosphorus in nature: one phosphorus, four oxygens. Combines with things like calcium.'],
+ ['p','No gas form!','The phosphorus cycle is the only one with no gas form, so it skips the atmosphere completely.'],
+ ['p','Weathering','Rocks break down and release phosphates into the soil. A slow, gradual process.'],
+ ['p','Surface runoff','Rain washes phosphates (and fertilizer) from land into streams, rivers, lakes and oceans.'],
+ ['p','Sedimentation','Remains of marine organisms settle on the bottom and become new sedimentary rock. That phosphorus is locked away from living things.'],
+ ['p','Uplift','A very slow geological process (millions of years) that moves sedimentary rock from the ocean floor up to land.'],
+ ['p','Why phosphorus is the slowest','No gas form, and it depends on rock weathering and uplift, which take millions of years.'],
+];
+const QS4=[
+ ['c','Which process takes CO₂ OUT of the atmosphere and stores the carbon in glucose?',['Photosynthesis','Cellular respiration','Decomposition','Combustion'],'Photosynthesis uses CO₂ + water + light to make glucose. It moves carbon from the atmosphere into the biosphere.'],
+ ['c','Which living things do cellular respiration?',['All living things, including plants','Only animals','Only plants','Only decomposers'],'Every living thing releases energy from food through cellular respiration, and that includes plants. It happens inside cells.'],
+ ['c','Cellular respiration is…',['A chemical reaction in cells that releases energy from glucose','The same thing as breathing','Only done at night by plants','How plants make glucose'],'The notes say it straight up: respiration is NOT the same as breathing. It’s a reaction inside cells.'],
+ ['c','What are the PRODUCTS of photosynthesis?',['Glucose (C₆H₁₂O₆) and oxygen (O₂)','CO₂ and water','Glucose and CO₂','Water and energy'],'6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂'],
+ ['c','What are the REACTANTS (what goes in) of cellular respiration?',['Glucose and oxygen','CO₂ and water','Sunlight and CO₂','Nitrogen and oxygen'],'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy. Respiration uses up what photosynthesis makes.'],
+ ['c','In photosynthesis energy is ___; in cellular respiration energy is ___.',['stored; released','released; stored','destroyed; created','stored; stored'],'Photosynthesis stores light energy in glucose. Respiration releases it for the cell.'],
+ ['c','Cellular respiration moves carbon from…',['the biosphere to the atmosphere','the atmosphere to the biosphere','the geosphere to the hydrosphere','the hydrosphere to the geosphere'],'Living things release CO₂ back into the air.'],
+ ['c','Which sphere stores the most ACTIVE carbon?',['Hydrosphere (the ocean)','Atmosphere','Biosphere (land plants)','Soils'],'The ocean holds about 38,000 Gt, way more than soils (1,700), fossil fuels (1,000), air (900) or land plants (450).'],
+ ['c','What holds even MORE carbon than everything on the “active carbon” chart combined?',['Rocks like limestone','The atmosphere','Rainforests','Animals'],'Rocks like limestone hold the most carbon of all, but it moves very slowly (slow carbon cycle).'],
+ ['c','How do clams, corals and plankton help lock carbon into rock?',['They build calcium carbonate shells that become limestone','They breathe out CO₂','They eat fossil fuels','They turn carbon into nitrogen'],'Dissolved carbon + calcium → CaCO₃ shells → sink and pile up → pressed into limestone over millions of years.'],
+ ['c','How are fossil fuels formed?',['Remains get buried before decomposers break them down, then heat + pressure over millions of years','Volcanoes make them each year','Plants make them in photosynthesis','Bacteria make them from nitrogen'],'Coal, oil and natural gas store carbon underground. That’s part of the slow carbon cycle.'],
+ ['c','Burning fossil fuels (combustion) moves carbon from…',['the geosphere to the atmosphere','the atmosphere to the geosphere','the biosphere to the hydrosphere','the atmosphere to the biosphere'],'Fossil fuels are in the geosphere. Burning them releases CO₂ into the air.'],
+ ['c','Why is burning fossil fuels such a big deal for the carbon cycle?',['It puts carbon that took millions of years to store back into the air in decades, faster than the slow cycle can remove it','It creates brand-new carbon atoms','It destroys carbon','It stops photosynthesis'],'Carbon is never created or destroyed. The problem is speed: it moves carbon out of storage much faster than nature can put it back.'],
+ ['c','When CO₂ dissolves in the ocean, the water becomes…',['slightly more acidic','saltier','warmer','less acidic'],'Also: cold water dissolves more CO₂, and the ocean absorbs about ¼ of human CO₂ each year.'],
+ ['c','About what percent of the air is CO₂?',['About 0.04%','About 21%','About 78%','About 50%'],'Tiny amount! 78% is nitrogen (N₂), 21% is oxygen.'],
+ ['c','The FAST carbon cycle moves carbon between…',['the atmosphere and living things, in days to years','rocks and the deep ocean, over millions of years','fossil fuels and volcanoes','limestone and shells'],'Photosynthesis, eating, respiration and decomposition: that’s the fast cycle.'],
+ ['c','Before 1750, carbon IN to the air was 170.1 and carbon OUT was 170.1. The atmosphere was…',['staying steady','gaining carbon','losing carbon','running out of carbon'],'IN = OUT means balanced. Nothing piles up.'],
+ ['c','Which two arrows are NEW in the “after humans” model?',['Burning fossil fuels and cutting forests','Volcanoes and rock weathering','Photosynthesis and respiration','Dissolving and releasing from the ocean'],'They’re the dashed arrows: fossil fuels 9.8 + cutting forests 1.4 = 11.2 Gt of human carbon per year.'],
+ ['c','Humans add 11.2 Gt of carbon per year and the atmosphere gains 5.6. About what fraction of human carbon STAYS in the air?',['About ½ (50%)','About ¼ (25%)','About ¾ (75%)','All of it'],'5.6 ÷ 11.2 = 0.5 → about half.'],
+ ['c','Where does more of the leftover human carbon go: plants or ocean?',['Ocean (3.2 extra vs 2.4 for plants)','Plants (2.4 extra vs 3.2 for ocean)','Volcanoes','It disappears'],'Ocean: 63.2 − 60 = 3.2 extra. Plants: 112.4 − 110 = 2.4 extra. The ocean takes about 28.6% of human carbon.'],
+ ['b','Plants extra (2.4) + ocean extra (3.2) + atmosphere gain (5.6) = 11.2, exactly what humans add. WHY must it be equal?',['Conservation of matter: carbon can’t disappear','Because of photosynthesis','Because fossil fuels make new carbon','It’s a coincidence'],'Atoms are never created or destroyed, so every bit of human carbon has to end up somewhere.'],
+ ['c','Clearing a Pennsylvania forest for houses belongs to which arrow in the model?',['Cutting forests','Volcanoes','Dissolves in ocean','Photosynthesis'],'Clearing releases the stored carbon as CO₂ (about 50 tons per acre).'],
+ ['c','When fossil fuels are burned, carbon enters the atmosphere. Where could it go NEXT?',['Into the ocean (dissolving) or into plants (photosynthesis)','Nowhere, it gets destroyed','Straight back into coal','Into the nitrogen cycle'],'Carbon keeps cycling: air → hydrosphere or biosphere.'],
+ ['c','Planting a trillion trees vs. cutting fossil fuels: which is the most important way to stop CO₂ from rising?',['Cutting fossil fuel burning','Planting trees alone','Building more volcanoes','Making the ocean absorb less'],'Trees help, but the biggest arrow humans control is burning fossil fuels. Cutting it is what stops the rise.'],
+ ['n','What form is nitrogen in the atmosphere?',['N₂ gas (two N atoms, triple bond)','NO₂','NH₄⁺ (ammonium)','NO₃⁻ (nitrate)'],'N₂ makes up 78% of the air. Heads up: it’s N₂, not NO₂!'],
+ ['n','Nitrogen is 78% of the air. Why do plants still depend on bacteria?',['Plants can’t use N₂ gas. Bacteria convert it into ammonium/nitrates plants CAN use','There isn’t enough nitrogen in the air','Plants only take in nitrogen through leaves','Nitrogen is poisonous to plants'],'N₂’s triple bond is super strong. Nitrogen-fixing bacteria break it and make usable forms.'],
+ ['n','Where do nitrogen-fixing bacteria live?',['In the soil and in root bumps (nodules) of plants like beans and peas','In the clouds','Inside animal lungs','On the ocean floor only'],'Beans and peas (legumes) have little bumps on their roots full of these bacteria.'],
+ ['n','Nitrogen fixation turns ___ into ___.',['N₂ gas → ammonium (NH₄⁺)','nitrates → N₂ gas','ammonium → nitrates','proteins → ammonium'],'Fixation = pulling N₂ out of the air into a usable form.'],
+ ['n','Nitrification turns ___ into ___.',['ammonium (NH₄⁺) → nitrates (NO₃⁻)','N₂ → ammonium','nitrates → N₂','nitrates → proteins'],'Done by other bacteria in the soil.'],
+ ['n','What is assimilation?',['Plant roots absorbing nitrates and using them to build molecules','Bacteria turning nitrates into N₂','Decomposers breaking down waste','Lightning fixing nitrogen'],'Inside the plant, nitrogen + C, H, O from glucose → amino acids → proteins (and DNA).'],
+ ['n','Decomposers break down waste and dead organisms into ammonium. What is this called?',['Ammonification','Denitrification','Assimilation','Nitrogen fixation'],'Waste & dead organisms → ammonium. The ammonium can then be nitrified again.'],
+ ['n','Denitrifying bacteria…',['use nitrates to respire and turn them back into N₂ gas','turn N₂ into ammonium','make glucose','turn ammonium into nitrates'],'Denitrification is how nitrogen gets back to the atmosphere.'],
+ ['n','Besides bacteria, what two things can fix nitrogen?',['Lightning and factories that make fertilizer','Volcanoes and weathering','Photosynthesis and respiration','Uplift and sedimentation'],'Lightning makes nitrates naturally. Factories turn N₂ into ammonia for fertilizer.'],
+ ['n','Plants use nitrogen to build…',['amino acids/proteins and DNA','glucose','limestone','starch'],'Nitrogen is in proteins and nucleic acids (DNA, RNA). Glucose has no nitrogen (C₆H₁₂O₆).'],
+ ['n','Field B got nitrate fertilizer and grew way better than Field A. Both have 78% N₂ above them. Why?',['Most plants can’t use N₂ gas, so they need nitrogen compounds like nitrate from the soil','Corn in Field A takes in N₂ through its leaves too slowly','Fertilizer adds carbon','Animals near Field A used up the nitrogen'],'Plants get nitrogen through their roots as nitrates, not from the air.'],
+ ['n','How does nitrogen leave the atmosphere differently from carbon?',['Carbon leaves through photosynthesis; nitrogen needs bacteria (or lightning/factories) to fix it','They leave the same way','Nitrogen leaves through photosynthesis too','Nitrogen never leaves the atmosphere'],'Plants grab CO₂ directly. They can’t grab N₂, so fixation is needed.'],
+ ['b','A pond gets lots of runoff with nitrates and phosphates. What happens?',['An algae bloom: algae grow out of control','The pond freezes','Fish grow bigger and healthier','Nothing changes'],'Too many nutrients make the algae explode in growth.'],
+ ['b','Claim: fertilizer runoff changes BOTH the nitrogen and phosphorus cycles in a nearby pond. Agree or disagree?',['Agree: fertilizer contains nitrates AND phosphates, and runoff carries both into the water','Disagree: runoff only affects phosphorus','Disagree: runoff only affects nitrogen','Disagree: runoff affects neither'],'The notes say fertilizer adds nitrogen (factory fertilizer) and phosphates, and rain washes them into the water.'],
+ ['p','Which sphere is MISSING from the phosphorus cycle?',['Atmosphere','Biosphere','Hydrosphere','Geosphere'],'Phosphorus has no gas form, so it never goes into the air.'],
+ ['p','Why is the phosphorus cycle the SLOWEST?',['It has no gas form and depends on rock weathering and uplift, which take millions of years','Bacteria are slow','It stays in the atmosphere a long time','Animals store it forever'],'Two pieces of evidence: no gas form + slow geological steps (weathering, uplift).'],
+ ['p','How do plants get phosphorus?',['Roots absorb phosphates from the soil','From the air','From sunlight','From nitrogen-fixing bacteria'],'Phosphates get into soil when rocks weather. Then plant roots absorb them.'],
+ ['p','Living things use phosphorus to build…',['DNA, RNA, phospholipids and bones','Glucose and starch','Only proteins','Oxygen gas'],'Phosphate + calcium also help form animal bones.'],
+ ['p','Phosphorus is often a “limiting nutrient.” That means…',['It’s in short supply, so it limits how much plants and animals can grow','It’s poisonous','It’s the most common element','It’s only found in rocks'],'Especially true in freshwater like lakes and ponds.'],
+ ['p','Phosphorus is usually found in nature as…',['Phosphate ions (PO₄³⁻)','P₂ gas','Phosphorus dioxide','Pure phosphorus metal'],'One phosphorus + four oxygens. It combines with things like calcium.'],
+ ['p','What does WEATHERING do in the phosphorus cycle?',['Breaks down rocks and releases phosphates into the soil','Moves rock from the ocean floor to land','Turns remains into new rock','Releases phosphorus gas'],'Weathering = the main way new phosphorus enters soil.'],
+ ['p','Remains of marine organisms settle and slowly become new rock. This is…',['Sedimentation','Uplift','Weathering','Nitrification'],'That phosphorus is locked away from living things deep on the ocean or lake bottom.'],
+ ['p','Uplift is…',['A very slow geological process that moves sedimentary rock from the ocean up to land','Plants pulling up phosphates','Rain washing phosphates into rivers','Algae absorbing phosphates'],'It takes millions of years, one reason phosphorus is so slow.'],
+ ['b','What do decomposers return in each cycle?',['Carbon → CO₂ to the air; nitrogen → ammonium to the soil; phosphorus → phosphates to soil & water','All three go into the atmosphere','All three go into rocks','Decomposers don’t return anything'],'Only carbon goes into the air from decomposers. Nitrogen and phosphorus go back to soil/water.'],
+ ['b','There was an N in every row of the nitrogen game. What does that show?',['Atoms aren’t created or destroyed, only rearranged (conservation of matter)','Nitrogen is the most common element','Nitrogen never moves','The game was broken'],'Same atom, different molecules: N₂, NH₄⁺, NO₃⁻, proteins…'],
+ ['b','Which macromolecules have a carbon backbone?',['All four: carbohydrates, lipids, proteins and nucleic acids','Only carbohydrates','Only proteins','Only lipids'],'Carbon is the backbone of ALL the important biological molecules.'],
+ ['b','Which of the three cycles is the slowest?',['Phosphorus','Carbon','Nitrogen','They’re all the same speed'],'No gas form + rock steps = super slow.'],
+ ['b','How do animals get carbon, nitrogen and phosphorus?',['By eating plants (or animals that ate plants)','Breathing them in','Absorbing them through skin','From sunlight'],'Same answer for all three cycles!'],
+];
+const ROUNDS4={
+ carbon:{label:'Carbon: air in or out?',prompt:'Does this process ADD CO₂ to the atmosphere, REMOVE it, or neither (moves carbon but doesn’t change the air)?',
+   bins:['➕ Adds CO₂ to the air','➖ Removes CO₂ from the air','↔️ Neither'],
+   items:[['Photosynthesis',1,'Plants pull CO₂ out of the air.'],['Cellular respiration',0,'Living things release CO₂.'],['Decomposition',0,'Decomposers release CO₂ as they break things down.'],
+     ['Burning fossil fuels',0,'Combustion releases stored carbon as CO₂.'],['Volcanoes',0,'Release CO₂ from rocks deep underground.'],['Cutting down forests',0,'Clearing releases the stored carbon as CO₂.'],
+     ['CO₂ dissolving into the ocean',1,'Air → ocean.'],['Ocean releasing CO₂',0,'Ocean → air.'],['An animal eats a plant',2,'Carbon moves plant → animal. The air isn’t involved.'],
+     ['Shells turning into limestone',2,'Carbon moves ocean → rock.'],['Fossilization (buried remains → fossil fuels)',2,'Carbon moves biosphere → geosphere.']]},
+ nitrogen:{label:'Nitrogen: what does it do?',prompt:'Sort each process like the worksheet chart.',
+   bins:['🔓 Turns N₂ gas into a usable form','🔒 Turns usable nitrogen back into N₂','🚚 Moves nitrogen that’s already usable'],
+   items:[['Nitrogen fixation by bacteria',0,'N₂ → ammonium.'],['Lightning',0,'Fixes N₂ into nitrates.'],['Factories making fertilizer',0,'Industrial fixation: N₂ → ammonia.'],
+     ['Denitrification',1,'Nitrates → N₂ gas, back to the air.'],['Nitrification',2,'Ammonium → nitrates. Both already usable.'],['Assimilation (roots absorb nitrates)',2,'Moves usable nitrate into the plant.'],
+     ['Ammonification (decomposers)',2,'Waste/dead stuff → ammonium.'],['A rabbit eats a plant',2,'Passes nitrogen compounds up the food chain.'],['Fertilizer runoff into a pond',2,'Moves nitrates into water. Hello, algae bloom.']]},
+ which:{label:'Which cycle?',prompt:'Which cycle does this belong to?',
+   bins:['⚫ Carbon','🟣 Nitrogen','🟠 Phosphorus'],
+   items:[['Has NO gas form',2,'Phosphorus skips the atmosphere.'],['Root nodules on beans and peas',1,'Home of nitrogen-fixing bacteria.'],['Limestone & calcium carbonate shells',0,'Carbon locked in rock.'],
+     ['Uplift of sedimentary rock',2,'Slow phosphorus step.'],['Lightning',1,'Fixes nitrogen.'],['Phospholipids & bones',2,'Built with phosphates.'],['Makes up 78% of the air',1,'N₂ gas.'],
+     ['About 0.04% of the air',0,'CO₂.'],['Denitrifying bacteria',1,'Nitrates → N₂.'],['Burning coal, oil & gas',0,'Combustion of fossil fuels.'],['Weathering releases it into soil',2,'Phosphates from rock.'],['Photosynthesis pulls it from the air',0,'CO₂ → glucose.']]},
+ spheres:{label:'Which sphere?',prompt:'Which of Earth’s four spheres is this in?',
+   bins:['☁️ Atmosphere','🌿 Biosphere','🌊 Hydrosphere','🪨 Geosphere'],
+   items:[['CO₂ in the air',0,'Air = atmosphere.'],['N₂ gas',0,'78% of the atmosphere.'],['Glucose inside a plant',1,'Living things.'],['Phytoplankton',1,'They’re alive, even though they live in the ocean!'],
+     ['CO₂ dissolved in the ocean',2,'Water.'],['Coal, oil & natural gas',3,'Fossil fuels = geosphere.'],['Limestone',3,'Rock.'],['Nitrates in soil',3,'Soil is part of the geosphere.'],['Proteins in a cow',1,'Living things.'],['Phosphates in a lake',2,'Water.']]},
+};
+const MATH4=[
+ ['The ocean stores about 38,000 Gt of active carbon. The atmosphere stores about 900. About how many TIMES more carbon is in the ocean?',42.2,1.5,'“How many times more” means divide.','38,000 ÷ 900 ≈ <b>42</b>. The ocean has about 42× more.'],
+ ['Before 1750 the atmosphere held about 590 Gt of carbon. Today it holds about 900. How much did it GAIN?',310,0.01,'Subtract: today − before.','900 − 590 = <b>310 Gt</b>'],
+ ['BEFORE humans: add up all the carbon going INTO the atmosphere each year.',170.1,0.01,'IN arrows: respiration + decomposition, released from ocean, volcanoes.','110 + 60 + 0.1 = <b>170.1</b>'],
+ ['BEFORE humans: add up all the carbon coming OUT of the atmosphere each year.',170.1,0.01,'OUT arrows: photosynthesis, dissolves in ocean, rock weathering.','110 + 60 + 0.1 = <b>170.1</b>. Same as IN → the atmosphere was <b>steady</b>.'],
+ ['AFTER humans: add up all the carbon going INTO the atmosphere each year.',181.3,0.01,'Same IN arrows as before PLUS the two dashed human arrows.','110 + 60 + 0.1 + 9.8 + 1.4 = <b>181.3</b>'],
+ ['AFTER humans: add up all the carbon coming OUT of the atmosphere each year.',175.7,0.01,'OUT: photosynthesis (new number), dissolves in ocean (new number), rock weathering.','112.4 + 63.2 + 0.1 = <b>175.7</b>'],
+ ['How much carbon does the atmosphere GAIN each year now?',5.6,0.01,'IN − OUT','181.3 − 175.7 = <b>5.6 Gt per year</b>'],
+ ['How much carbon do humans add each year? (Only the two human arrows!)',11.2,0.01,'Burning fossil fuels + cutting forests. Don’t include the natural arrows.','9.8 + 1.4 = <b>11.2 Gt</b>'],
+ ['What fraction of human carbon stays in the air? Type it as a decimal.',0.5,0.02,'atmosphere gain ÷ human carbon','5.6 ÷ 11.2 = <b>0.5</b> → about ½ (50%)'],
+ ['How much EXTRA carbon do plants take in now compared to before humans?',2.4,0.01,'photosynthesis now − photosynthesis before','112.4 − 110 = <b>2.4</b>'],
+ ['How much EXTRA carbon does the ocean absorb now compared to before?',3.2,0.01,'dissolves now − dissolves before','63.2 − 60 = <b>3.2</b>. More than plants, so the ocean takes in more of the extra.'],
+ ['What PERCENT of human carbon does the ocean absorb? (round to one decimal)',28.6,0.6,'ocean extra ÷ human carbon, then × 100','3.2 ÷ 11.2 = 0.286 → × 100 = <b>28.6%</b>'],
+ ['Check that no carbon disappeared: plants extra + ocean extra + atmosphere gain = ?',11.2,0.01,'2.4 + 3.2 + 5.6','2.4 + 3.2 + 5.6 = <b>11.2</b>, exactly what humans add. Conservation of matter!'],
+ ['PREDICT: humans cut fossil fuel burning in HALF. Plants and ocean keep removing the same amount. How much would the atmosphere gain each year?',0.7,0.01,'Fossil fuels become 9.8 ÷ 2 = 4.9. Re-add the IN arrows, then subtract the same OUT (175.7).','New IN = 110 + 60 + 0.1 + <b>4.9</b> + 1.4 = 176.4<br>Gain = 176.4 − 175.7 = <b>0.7 Gt per year</b>. Way less than 5.6!'],
+ ['A cleared PA forest acre releases about 50 tons of carbon. A regrowing forest absorbs about 1 ton per acre per year. How many YEARS to absorb it back?',50,0.01,'tons released ÷ tons absorbed per year','50 ÷ 1 = <b>50 years</b>. Releasing is fast, absorbing it back is slow.'],
+ ['An old PA forest stores 78 tons of carbon per acre. If 3 acres are cleared and each releases 50 tons, how many tons of carbon are released?',150,0.01,'tons per acre × acres','50 × 3 = <b>150 tons</b>'],
+];
+
+/* ===================== UNIT 5: ENERGY FLOW & MATTER CYCLING ===================== */
+const CARDS5=[
+ ['org','Levels of organization','Smallest → largest:\norganism → population → community → ecosystem → biome → biosphere'],
+ ['org','Organism','One individual living thing. Example: one red fox.'],
+ ['org','Population','All the members of ONE species living in the same area. Example: all the gray squirrels in the forest.'],
+ ['org','Community','All the different populations (every living thing) in an area. Example: the oaks, deer, foxes, fungi… at the forest edge.'],
+ ['org','Ecosystem','A community PLUS its nonliving (abiotic) parts: soil, water, air, sunlight, temperature.'],
+ ['org','Biome','A large region with a similar climate and similar ecosystems. Example: the temperate deciduous forest of Pennsylvania.'],
+ ['org','Biosphere','Every part of Earth where life exists.'],
+ ['org','Biotic vs. abiotic','Biotic = living (or once-living) things: plants, animals, fungi.\nAbiotic = nonliving: sunlight, water, soil, air, temperature.'],
+ ['web','Producer (autotroph)','Makes its own food from sunlight by photosynthesis. Examples: oak tree, grass, algae.'],
+ ['web','Consumer (heterotroph)','Gets energy by eating other organisms.'],
+ ['web','Primary consumer','Eats producers (an herbivore). Examples: grasshopper, white-tailed deer, gray squirrel.'],
+ ['web','Secondary consumer','Eats primary consumers. Example: a chipmunk eating a grasshopper.'],
+ ['web','Tertiary & quaternary consumers','Tertiary eats secondary consumers. Quaternary eats tertiary consumers. Count from the producer: producer → 1° → 2° → 3° → 4°.'],
+ ['web','Decomposer','Breaks down dead organisms and waste and returns nutrients (matter) to the soil. Examples: fungi, bacteria. Left out of the food web drawing because they feed on every level.'],
+ ['web','Herbivore · carnivore · omnivore','Herbivore eats only plants (deer). Carnivore eats only animals (snake). Omnivore eats both (chipmunk: acorns + grasshoppers).'],
+ ['web','Food chain vs. food web','Food chain = ONE path of energy (grass → grasshopper → fox).\nFood web = ALL the connected food chains in an ecosystem.'],
+ ['web','Which way do the arrows point?','From the food TO the organism that eats it. The arrow shows the direction ENERGY moves: grass → grasshopper means "the grasshopper eats grass".'],
+ ['web','Trophic level','An organism’s feeding level. The same organism can be at more than one level: the hawk is a secondary consumer in oak → squirrel → hawk but tertiary in oak → chipmunk → snake → hawk.'],
+ ['en','Energy pyramid','Shows the energy at each trophic level. Widest at the bottom (producers have the most energy) and narrow at the top.'],
+ ['en','10% rule','Only about 10% of the energy at one level is passed to the next level. Example: 20,810 → 2,081 → 208 → 21.'],
+ ['en','Where does the other 90% go?','Mostly used for cellular respiration (living, moving, keeping warm) and lost as HEAT. Some is never eaten, and some isn’t digested and leaves as waste.'],
+ ['en','Caterpillar model','A caterpillar eats a leaf, but most of that energy leaves as droppings (waste) and heat from respiration. Only a small part becomes caterpillar body, and only that part is available to the bird that eats it.'],
+ ['en','Why are food chains short?','So little energy is left after each level that there usually isn’t enough to support more than 4–5 levels. That’s also why there are fewer hawks than grasshoppers.'],
+ ['en','Silver Springs (Howard Odum)','Real energy data from a Florida river (kcal/m²/yr): producers 20,810 · primary 3,368 · secondary 383 · tertiary 21. Real transfers were about 16%, 11% and 5%. The 10% rule is an average, not exact.'],
+ ['en','kcal/m²/yr','Kilocalories per square meter per year. A kilocalorie is a unit of energy, like a kJ.'],
+ ['en','Peat','Partly decayed plant material that builds up in cold, waterlogged bogs. With little oxygen, decomposers work very slowly, so carbon (and the energy stored in it) stays locked up for thousands of years.'],
+ ['mx','Energy flows in a LINE','Sun → producers → consumers → lost as heat. Energy moves one way and is never recycled.'],
+ ['mx','Matter cycles in a LOOP','Atoms like carbon and nitrogen are used again and again. Decomposers return them to the soil and air for producers to reuse.'],
+ ['mx','Never created or destroyed','True of BOTH matter and energy. Matter gets rearranged into new molecules. Energy changes form (light → chemical → heat).'],
+ ['mx','Why can’t plants use heat?','Photosynthesis needs LIGHT energy. Heat is spread-out energy that leaves the ecosystem and can’t be captured by producers. That’s why energy can’t cycle.'],
+ ['mx','Carbon path: fox → new oak leaf','Fox dies (or makes waste) → decomposers break it down → their cellular respiration releases CO₂ → CO₂ in the air → photosynthesis builds a new oak leaf.'],
+ ['int','+ / 0 / − code','+ = helped · 0 = not affected · − = harmed. Each interaction gets one sign for each species.'],
+ ['int','Mutualism (+/+)','Both species benefit. Examples: bees and flowers, lichen (fungus + algae).'],
+ ['int','Commensalism (+/0)','One benefits, the other isn’t affected. Example: a bird nesting in an oak tree.'],
+ ['int','Parasitism (+/−)','The parasite benefits by living on or in a host and harms it, usually without killing it right away. Example: a tick on a deer.'],
+ ['int','Predation (+/−)','A predator kills and eats its prey. Example: a red-tailed hawk eating a gray squirrel. (Herbivory, an animal eating a plant, is also +/−.)'],
+ ['int','Competition (−/−)','Both are harmed because they need the same limited resource. Example: gray squirrels and blue jays eating acorns from the same oaks in a year with few acorns.'],
+ ['int','Symbiosis','Two species living closely together. The 3 types: mutualism (+/+), commensalism (+/0) and parasitism (+/−). Competition and predation are NOT symbiosis.'],
+ ['int','Ticks in the food web?','Yes, a tick gets energy by drinking a deer’s blood, so the arrow goes white-tailed deer → blacklegged tick (the arrow always points to the one getting the energy).'],
+];
+const QS5=[
+ ['org','Which order goes from SMALLEST to LARGEST?',['organism → population → community → ecosystem → biome → biosphere','population → organism → ecosystem → community → biome → biosphere','organism → community → population → ecosystem → biosphere → biome','ecosystem → community → population → organism → biome → biosphere'],'Each level contains the one before it.'],
+ ['org','All the white-tailed deer in a Pennsylvania forest are a…',['population','community','ecosystem','organism'],'One species in one area = a population.'],
+ ['org','All the living things at the forest edge (oaks, deer, foxes, fungi…) make up a…',['community','population','ecosystem','biome'],'Many species living together = a community. Add the nonliving parts and it becomes an ecosystem.'],
+ ['org','A forest community PLUS its soil, water, air and sunlight is a(n)…',['ecosystem','community','population','biosphere'],'Ecosystem = living + nonliving parts.'],
+ ['org','What is the difference between a population and a community?',['A population is one species; a community is all the species in an area','A population is bigger than a community','A community includes the nonliving parts','There is no difference'],'Population = one species. Community = all of them.'],
+ ['org','Which of these is ABIOTIC?',['Sunlight','Fungi','A grasshopper','An oak tree'],'Abiotic = nonliving.'],
+ ['org','The temperate deciduous forest that covers much of the eastern U.S. is an example of a…',['biome','population','community','organism'],'A biome is a large region with a similar climate.'],
+ ['web','In a food web, which way does the arrow point?',['To the organism that does the eating (the direction energy moves)','To the organism that gets eaten','From big animals to small animals','From the top of the page to the bottom'],'Grass → grasshopper means energy moves from the grass into the grasshopper.'],
+ ['web','A grasshopper eats grass. Which arrow is correct?',['Grass → Grasshopper','Grasshopper → Grass','Grass ↔ Grasshopper','Sun → Grasshopper'],'Arrow points to the eater.'],
+ ['web','A classmate drew Eastern chipmunk → Grasshopper. Why is it wrong?',['The chipmunk eats the grasshopper, so the arrow should point to the chipmunk','Grasshoppers are producers','Chipmunks don’t eat anything','The arrow should be two-headed'],'The table says chipmunks eat grasshoppers: Grasshopper → Chipmunk.'],
+ ['web','A classmate drew Red fox → Gray squirrel. Why is it wrong?',['The fox eats the squirrel, so the arrow must point to the fox','Squirrels eat foxes','Foxes are producers','Foxes and squirrels never interact'],'Gray squirrel → Red fox. Energy moves from the squirrel into the fox.'],
+ ['web','In the Pennsylvania forest web, how many paths go from grass to the red fox?',['2','1','3','4'],'Grass → grasshopper → red fox AND grass → grasshopper → chipmunk → red fox. Questions that say "list every path" usually have more than one!'],
+ ['web','In oak tree → chipmunk → black rat snake → red-tailed hawk, the hawk is a…',['tertiary consumer','secondary consumer','primary consumer','quaternary consumer'],'Oak = producer, chipmunk = primary, snake = secondary, hawk = tertiary.'],
+ ['web','In grass → grasshopper → chipmunk → black rat snake → red-tailed hawk, the hawk is a…',['quaternary consumer','tertiary consumer','secondary consumer','producer'],'Count from the producer: grasshopper 1°, chipmunk 2°, snake 3°, hawk 4°.'],
+ ['web','In oak tree → gray squirrel → red-tailed hawk, the hawk is a…',['secondary consumer','primary consumer','tertiary consumer','quaternary consumer'],'Squirrel = primary, hawk = secondary.'],
+ ['web','The eastern chipmunk eats acorns AND grasshoppers. That makes it…',['an omnivore that is both a primary and a secondary consumer','only a producer','only a primary consumer','a decomposer'],'Eating acorns = primary consumer. Eating grasshoppers = secondary consumer.'],
+ ['web','If acorns became scarce, which two would compete most directly?',['Gray squirrel and eastern chipmunk','White-tailed deer and gray squirrel','Grasshopper and deer','Red fox and red-tailed hawk'],'Both have arrows coming from the oak tree for acorns. The deer eats oak LEAVES, not acorns.'],
+ ['web','A drought kills most of the grass. What happens to the grasshoppers?',['They decrease','They increase','They stay the same','They become producers'],'Less food → fewer grasshoppers. Then animals that eat grasshoppers (chipmunks, foxes) have less food too.'],
+ ['web','Which organisms in the forest web are producers?',['Oak tree and grass','Grass and grasshopper','Oak tree and fungi','Deer and squirrel'],'Producers make their own food from sunlight.'],
+ ['web','Why are fungi left out of the food web drawing even though they’re important?',['They’re decomposers that feed on dead things and waste from EVERY level','They don’t need energy','They are producers','They only eat hawks'],'Decomposers return nutrients (matter) to the soil for producers to reuse.'],
+ ['web','What does the white-tailed deer eat, and what level is it?',['Grass and oak leaves, primary consumer','Grasshoppers, secondary consumer','Squirrels, tertiary consumer','Nothing, producer'],'It only eats producers.'],
+ ['en','The 10% rule says…',['About 10% of the energy at one level passes to the next level','10% of energy is lost at each level','Each level has 10 times MORE energy','Only 10% of organisms are producers'],'About 90% is used or lost at each step.'],
+ ['en','Producers have 20,810 kcal/m²/yr. Using the 10% rule, what do you predict for primary consumers?',['2,081','208','20,810','2,810'],'20,810 × 0.10 = 2,081.'],
+ ['en','Where does most of the "other 90%" of energy go?',['It’s used for cellular respiration and lost as heat (plus waste and parts not eaten)','It’s recycled back to producers','It’s stored in the soil forever','It’s destroyed'],'Energy can’t be destroyed. It changes into heat that leaves the ecosystem.'],
+ ['en','Why are there far fewer red-tailed hawks than grasshoppers?',['Less energy is available at higher trophic levels','Hawks don’t need energy','Grasshoppers eat hawks','Hawks are producers'],'Each step up keeps only about 10% of the energy.'],
+ ['en','Why do food chains rarely have more than 4–5 levels?',['There isn’t enough energy left at the top to support another level','Animals can’t count that high','Decomposers eat the top level','Producers stop making food'],'After 4–5 transfers, only a tiny fraction of the original energy is left.'],
+ ['en','Silver Springs: primary consumers measured 3,368 but the 10% rule predicted 2,081. That is…',['MORE than predicted','LESS than predicted','About the same','Impossible'],'3,368 > 2,081.'],
+ ['en','Silver Springs: secondary consumers measured 383 but the prediction was 208. That is…',['MORE than predicted','LESS than predicted','About the same','Impossible'],'383 > 208.'],
+ ['en','Silver Springs: tertiary consumers measured 21 and the prediction was 21. That is…',['About the same','MORE than predicted','LESS than predicted','Impossible'],'21 ≈ 21.'],
+ ['en','What percent of the primary consumers’ energy reached the secondary consumers at Silver Springs?',['About 11%','About 1%','About 50%','Exactly 10%'],'383 ÷ 3,368 × 100 ≈ 11%.'],
+ ['en','Does the real Silver Springs data match the 10% rule?',['Roughly: real transfers were about 16%, 11% and 5%, so 10% is an average estimate, not an exact law','Exactly: every level was 10%','Not at all: energy increased up the pyramid','Yes, because energy is recycled'],'Use the data as evidence: some levels were more than 10%, one was less, but energy always dropped a LOT at each level.'],
+ ['en','A caterpillar eats a leaf. Where does MOST of the leaf’s energy end up?',['In its droppings (waste) and as heat from respiration','Stored in the caterpillar’s body','Back in the leaf','In the bird that eats it'],'Only the small part that becomes caterpillar body can pass on.'],
+ ['en','A bird eats the caterpillar. Which energy can the bird get?',['Only the energy stored in the caterpillar’s body','All the energy in the leaves the caterpillar ate','The heat the caterpillar gave off','The energy in the caterpillar’s droppings'],'Heat and waste don’t move up the food chain.'],
+ ['en','Why does peat build up in bogs?',['Cold, waterlogged soil has little oxygen, so decomposers work very slowly','There are too many decomposers','Plants grow faster in bogs','Peat is made by animals'],'Dead plants pile up instead of being broken down, locking away their carbon.'],
+ ['en','Why is an energy pyramid widest at the bottom?',['Producers have the most energy','Hawks are the biggest animals','Decomposers live at the bottom','Energy increases up the pyramid'],'Each level up has less energy.'],
+ ['mx','Which statement is correct?',['Energy flows in a line; matter cycles in a loop','Matter flows in a line; energy cycles in a loop','Both energy and matter cycle in loops','Both flow in a line and disappear'],'Energy enters as sunlight and leaves as heat. Matter is reused.'],
+ ['mx','"Enters the ecosystem as sunlight" is true of…',['Energy only','Matter only','Both','Neither'],'Sunlight is energy.'],
+ ['mx','"Leaves as heat and cannot be used again by producers" is true of…',['Energy only','Matter only','Both','Neither'],'Heat is energy that leaves the ecosystem.'],
+ ['mx','"Is never created or destroyed" is true of…',['Both matter and energy','Matter only','Energy only','Neither'],'Matter is rearranged; energy changes form.'],
+ ['mx','"Returns to producers after decomposers break down waste" is true of…',['Matter only','Energy only','Both','Neither'],'Nutrients and carbon are reused. Energy is not.'],
+ ['mx','"Moves from a chipmunk to a fox when the fox eats it" is true of…',['Both matter and energy','Matter only','Energy only','Neither'],'The fox gets the chipmunk’s atoms AND the energy stored in them.'],
+ ['mx','"Is taken in by plants as CO₂ from the air" is true of…',['Matter only','Energy only','Both','Neither'],'CO₂ is matter (carbon atoms).'],
+ ['mx','Why can’t an oak tree use a fox’s body heat for photosynthesis?',['Photosynthesis needs LIGHT energy; heat is spread out and can’t be captured, so energy doesn’t cycle','Heat is matter, not energy','The fox is too far away','Oak trees only photosynthesize at night'],'This is why energy flows one way while matter loops.'],
+ ['mx','A carbon atom in a fox’s muscle gets into a new oak leaf. Which order is right?',['Fox dies → decomposers → their respiration releases CO₂ → CO₂ in air → photosynthesis','Fox dies → photosynthesis → CO₂ in air → decomposers','Photosynthesis → fox dies → decomposers → CO₂ in air','CO₂ in air → fox dies → decomposers → photosynthesis'],'Decomposers’ cellular respiration is the step that puts the carbon back into the air.'],
+ ['mx','In that carbon path, which step needs energy from sunlight?',['Photosynthesis','Decomposition','Cellular respiration','The fox dying'],'Photosynthesis uses light energy to build sugar from CO₂.'],
+ ['mx','Which organisms do cellular respiration?',['All of them: plants, animals and decomposers','Only animals','Only plants','Only decomposers'],'Every living thing releases energy from food this way and gives off CO₂ and heat.'],
+ ['int','In the +/0/− code, what is +/+?',['Mutualism','Commensalism','Parasitism','Competition'],'Both species benefit.'],
+ ['int','A tick feeds on a deer’s blood. Which interaction is it?',['Parasitism (+/−)','Mutualism (+/+)','Commensalism (+/0)','Competition (−/−)'],'The tick benefits and the deer is harmed but not killed right away.'],
+ ['int','A red-tailed hawk eats a gray squirrel. Which interaction is it?',['Predation (+/−)','Parasitism (+/−)','Competition (−/−)','Mutualism (+/+)'],'The predator kills and eats its prey.'],
+ ['int','Gray squirrels and chipmunks both need acorns. Which interaction is it?',['Competition (−/−)','Mutualism (+/+)','Predation (+/−)','Commensalism (+/0)'],'Both are harmed by having to share a limited resource.'],
+ ['int','A bird builds a nest in an oak tree; the tree isn’t affected. Which interaction is it?',['Commensalism (+/0)','Mutualism (+/+)','Parasitism (+/−)','Predation (+/−)'],'One benefits, the other gets 0.'],
+ ['int','Bees get nectar and pollinate the flowers. Which interaction is it?',['Mutualism (+/+)','Commensalism (+/0)','Parasitism (+/−)','Competition (−/−)'],'Both win.'],
+ ['int','What is the sign code for commensalism?',['+/0','+/+','+/−','−/−'],'One helped, one unaffected.'],
+ ['int','Honeybees collect nectar from apple blossoms in an Adams County orchard and carry pollen from flower to flower. Which interaction?',['Mutualism','Commensalism','Parasitism','Competition'],'Bees get food, apple trees get pollinated: +/+.'],
+ ['int','A blacklegged tick drinks a white-tailed deer’s blood for several days. The deer stays alive. Which interaction?',['Parasitism','Predation','Mutualism','Commensalism'],'It harms the host without killing it: +/−.'],
+ ['int','A red-tailed hawk swoops into a hayfield, catches a meadow vole and eats it. Which interaction?',['Predation','Parasitism','Competition','Commensalism'],'The predator kills and eats its prey: +/−.'],
+ ['int','Garlic mustard and native wildflowers grow on the same forest floor. Both need the limited sunlight and water there. Which interaction?',['Competition','Mutualism','Commensalism','Predation'],'Plants compete too! Both lose some resources: −/−.'],
+ ['int','Rhizobia bacteria live in soybean root nodules. The bacteria get sugar, and the soybean gets nitrogen it can use. Which interaction?',['Mutualism','Parasitism','Commensalism','Competition'],'Both benefit: +/+. (Those are the nitrogen-fixing bacteria from Unit 4!)'],
+ ['int','Burdock burs stick to a red fox’s fur and get carried to a new field. The fox is not helped or harmed. Which interaction?',['Commensalism','Mutualism','Parasitism','Predation'],'The burdock benefits, the fox is unaffected: +/0.'],
+ ['int','A brown-headed cowbird lays its egg in a song sparrow’s nest. The sparrows feed the cowbird chick, and their own chicks get less food. Which interaction?',['Parasitism','Commensalism','Mutualism','Competition'],'The cowbird benefits and the sparrows are harmed: +/−. (It’s called a brood parasite.)'],
+ ['int','In a year with few acorns, gray squirrels and blue jays both eat acorns from the same oak trees. Which interaction?',['Competition','Predation','Mutualism','Commensalism'],'Same limited resource: −/−.'],
+ ['int','Lichens grow on the bark of a sugar maple. The lichens get a place to live; the tree is not helped or harmed. Which interaction?',['Commensalism','Mutualism','Parasitism','Competition'],'+/0. (Inside, a lichen itself is a fungus + algae mutualism.)'],
+ ['int','A bluegill in the school pond catches and eats a dragonfly larva. Which interaction?',['Predation','Parasitism','Competition','Mutualism'],'+/−, and the larva is killed.'],
+ ['int','Symbiosis means two species living closely together. Which THREE interactions are types of symbiosis?',['Mutualism, commensalism and parasitism','Mutualism, commensalism and competition','Predation, parasitism and competition','Mutualism, predation and competition'],'C, D and E. Competition and predation don’t involve living closely together.'],
+ ['int','Should the blacklegged tick get an arrow in the forest food web?',['Yes: white-tailed deer → tick, because the tick gets energy from the deer’s blood','No, parasites never get arrows','Yes: tick → deer','Yes: tick → red-tailed hawk'],'Food web arrows follow energy. The tick takes in energy from the deer, so the arrow points to the tick.'],
+ ['int','In the sign code for parasitism (parasite, host), what are the signs?',['+ / −','+ / +','+ / 0','− / −'],'Parasite helped, host harmed.'],
+ ['int','In the sign code for commensalism, what does the 0 mean?',['The second species is not affected','The second species is harmed','Both are helped','Nobody benefits'],'+ = helped, 0 = not affected, − = harmed.'],
+ ['int','How is a parasite different from a predator?',['A parasite usually lives on or in its host and feeds over time without killing it right away','A parasite always kills its host immediately','A parasite helps its host','There is no difference'],'Both are +/−, but predators kill and eat their prey.'],
+];
+const ROUNDS5={
+ me:{label:'Matter, energy or both?',prompt:'Is this true of MATTER only, ENERGY only, or BOTH?',
+   bins:['🔁 Matter only','⚡ Energy only','🤝 Both'],
+   items:[['Enters the ecosystem as sunlight',1,'Sunlight is energy.'],['Leaves as heat that producers can’t reuse',1,'Heat is energy leaving the ecosystem.'],['Is never created or destroyed',2,'Matter is rearranged, energy changes form.'],
+     ['Returns to producers after decomposers break down waste',0,'Atoms get reused; energy doesn’t.'],['Moves from a chipmunk to a fox when the fox eats it',2,'The fox gets the atoms AND the stored energy.'],['Is taken in by plants as CO₂ from the air',0,'CO₂ is matter.'],
+     ['Cycles round and round (a loop)',0,'Matter cycles.'],['Flows one way (a line)',1,'Energy flows.'],['Only about 10% passes to the next trophic level',1,'The 10% rule is about energy.'],['Carbon atoms in a dead leaf',0,'Atoms = matter.']]},
+ levels:{label:'Levels of organization',prompt:'Which level of organization is this?',
+   bins:['🦊 Organism','🐿️🐿️ Population','🌳🦌🦊 Community','🌍 Ecosystem','🗺️ Biome','🌐 Biosphere'],
+   items:[['One red fox',0,'One individual.'],['One oak tree',0,'One individual.'],['All the gray squirrels in the forest',1,'One species.'],['All the white-tailed deer in a state park',1,'One species.'],
+     ['All the plants, animals and fungi at the forest edge',2,'All the living things.'],['The forest’s living things PLUS soil, water, air and sunlight',3,'Living + nonliving.'],['A pond and everything living and nonliving in it',3,'Living + nonliving.'],
+     ['The temperate deciduous forest of the eastern U.S.',4,'A large climate region.'],['Every place on Earth where life exists',5,'The whole biosphere.']]},
+ role:{label:'Producer, consumer or decomposer?',prompt:'What role does this organism play?',
+   bins:['🌱 Producer','🐇 Consumer','🍄 Decomposer'],
+   items:[['Oak tree',0,'Makes its own food from sunlight.'],['Grass',0,'Makes its own food from sunlight.'],['Algae',0,'Photosynthesis.'],['Red-tailed hawk',1,'Eats other animals.'],['White-tailed deer',1,'Eats plants.'],
+     ['Grasshopper',1,'Eats grass.'],['Eastern chipmunk',1,'Eats acorns and grasshoppers.'],['Mushrooms (fungi)',2,'Break down dead things.'],['Bacteria breaking down dead leaves',2,'Decomposers recycle matter.'],['Black rat snake',1,'Eats chipmunks.']]},
+ troph:{label:'Trophic level in the chain',prompt:'What trophic level is the organism in CAPITALS, in this chain?',
+   bins:['Producer','Primary consumer','Secondary consumer','Tertiary consumer','Quaternary consumer'],
+   items:[['GRASS → grasshopper → fox',0,'Makes its own food.'],['grass → GRASSHOPPER → fox',1,'Eats the producer.'],['grass → grasshopper → FOX',2,'Eats a primary consumer.'],['grass → grasshopper → chipmunk → FOX',3,'Count: grasshopper 1°, chipmunk 2°, fox 3°.'],
+     ['oak → SQUIRREL → hawk',1,'Eats acorns.'],['oak → squirrel → HAWK',2,'Eats a primary consumer.'],['oak → chipmunk → SNAKE → hawk',2,'Chipmunk 1°, snake 2°.'],['oak → chipmunk → snake → HAWK',3,'Chipmunk 1°, snake 2°, hawk 3°.'],
+     ['grass → grasshopper → CHIPMUNK → snake → hawk',2,'Here the chipmunk eats a grasshopper.'],['grass → grasshopper → chipmunk → snake → HAWK',4,'Five links: the hawk is quaternary.']]},
+ inter:{label:'Species interactions (+/0/−)',prompt:'Which interaction is this?',
+   bins:['🦅 Predation (+/−)','🦠 Parasitism (+/−)','🤝 Mutualism (+/+)','🏠 Commensalism (+/0)','⚔️ Competition (−/−)'],
+   items:[['A hawk catches and eats a meadow vole',0,'Predator kills prey.'],['A bluegill eats a dragonfly larva',0,'Predator kills prey.'],['A tick drinks a deer’s blood for days',1,'Lives on its host and harms it.'],['A cowbird lays its egg in a sparrow’s nest',1,'Brood parasite: sparrow chicks get less food.'],['Honeybees and apple blossoms',2,'Food for bees, pollination for trees.'],['Rhizobia bacteria in soybean root nodules',2,'Sugar for bacteria, nitrogen for soybeans.'],['Burdock burs ride on a red fox’s fur',3,'Burs get carried, fox unaffected.'],['Lichens on a sugar maple’s bark',3,'Lichens get a home, tree unaffected.'],['Garlic mustard and wildflowers need the same sunlight',4,'Both lose resources.'],['Gray squirrels and blue jays eat the same scarce acorns',4,'Both have less food.'],['A tapeworm lives in a fox’s intestine',1,'Lives in its host and harms it.'],
+     ['A bird nests in an oak tree',3,'Bird +, tree not affected.']]},
+};
+const MATH5=[
+ ['Use the 10% rule: producers have 20,810 kcal/m²/yr. Predict the PRIMARY consumers.',2081,1,'Multiply by 0.10 (or divide by 10).','20,810 × 0.10 = <b>2,081</b>'],
+ ['Now predict the SECONDARY consumers (round to the nearest whole number).',208,1,'Take 10% of your primary prediction.','2,081 × 0.10 = 208.1 → <b>208</b>'],
+ ['Now predict the TERTIARY consumers (round to the nearest whole number).',21,1,'Take 10% of your secondary prediction.','208 × 0.10 = 20.8 → <b>21</b>'],
+ ['What percent of the primary consumers’ REAL energy (3,368) reached the secondary consumers (383)? Round to the nearest whole percent.',11,0.6,'secondary ÷ primary × 100','383 ÷ 3,368 = 0.1137 → × 100 → <b>11%</b>. Close to 10%!'],
+ ['What percent of the producers’ energy (20,810) reached the primary consumers (3,368)? Round to the nearest whole percent.',16,0.6,'primary ÷ producers × 100','3,368 ÷ 20,810 = 0.162 → <b>16%</b>. More than 10%.'],
+ ['What percent of the secondary consumers’ energy (383) reached the tertiary consumers (21)? Round to the nearest whole percent.',5,0.6,'tertiary ÷ secondary × 100','21 ÷ 383 = 0.055 → <b>5%</b>. Less than 10%. So 10% is an average!'],
+ ['How much energy did NOT make it from the producers (20,810) to the primary consumers (3,368)?',17442,1,'producers − primary','20,810 − 3,368 = <b>17,442 kcal/m²/yr</b>, mostly used for respiration and lost as heat.'],
+ ['Grass has 5,000 kcal. Using the 10% rule, how much reaches the hawk in grass → grasshopper → chipmunk → snake → hawk?',0.5,0.01,'Four arrows = multiply by 0.10 four times.','5,000 → 500 → 50 → 5 → <b>0.5 kcal</b>. That’s why top predators are rare!'],
+ ['A hawk needs 10 kcal in oak → squirrel → hawk. Using the 10% rule, how much energy must the oak trees have?',1000,1,'Work backwards: ×10 for each arrow.','Hawk 10 ← squirrel 100 ← oak <b>1,000 kcal</b>'],
+ ['Example caterpillar model: a caterpillar eats leaves with 200 J. 100 J leave as droppings and 70 J are used in respiration (heat). How many J go into growth?',30,0.5,'Total − waste − heat','200 − 100 − 70 = <b>30 J</b> becomes caterpillar body.'],
+ ['In that caterpillar model, what PERCENT of the leaf energy became caterpillar body?',15,0.6,'growth ÷ total × 100','30 ÷ 200 × 100 = <b>15%</b>. Only this part can pass to a bird that eats the caterpillar.'],
+ ['In that caterpillar model, what PERCENT of the leaf energy was lost as waste + heat?',85,0.6,'(100 + 70) ÷ 200 × 100','170 ÷ 200 × 100 = <b>85%</b>. That’s the "other 90%" idea.'],
+];
+
+/* ===================== UNITS ===================== */
+const UNITS={
+ u4:{icon:'🔁',short:'Unit 4: Cycles',name:'Unit 4 · Biogeochemical Cycles',sub:'Carbon, nitrogen & phosphorus cycles + carbon budget math',topics:{b:'Big ideas',c:'Carbon',n:'Nitrogen',p:'Phosphorus'},cards:CARDS4,qs:QS4,rounds:ROUNDS4,math:MATH4},
+ u5:{icon:'⚡',short:'Unit 5: Energy Flow',name:'Unit 5 · Energy Flow & Matter Cycling',sub:'Levels of organization, food webs, the 10% rule, matter vs. energy, species interactions',topics:{org:'Levels of organization',web:'Food webs',en:'Energy & 10% rule',mx:'Matter vs. energy',int:'Species interactions'},cards:CARDS5,qs:QS5,rounds:ROUNDS5,math:MATH5},
+};
+/* joke questions: in every unit, one shows up in each "Everything" quiz */
+const JOKES=[
+ ['fun','Who was the funniest chicken ever?',['Splotchy','Jumper','Corona','Wordle'],'Splotchy, obviously. No other chicken comes close. 🐔'],
+ ['fun','How is Marka happiest?',['Upside down','Doing homework','Putting away dishes'],'Upside down, of course. 🙃'],
+ ['fun','How do you know if Zoey is home?',['It smells like lavender','It is quiet','You can’t see any Reismans','You can see the floor'],'Just follow your nose. 💜'],
+];
+const TOPIC=Object.assign({fun:'😄 Just for fun'},...Object.values(UNITS).map(u=>u.topics));
+let UNIT=store.get('unit','u5'); if(UNIT!=='all'&&!UNITS[UNIT])UNIT='u5';
+const unitIds=()=>UNIT==='all'?Object.keys(UNITS):[UNIT];
+let D={};
+function buildData(){
+  D={cards:[],qs:[],rounds:{},math:[],topics:{}};
+  unitIds().forEach(u=>{const U=UNITS[u];
+    U.cards.forEach(([t,term,def])=>D.cards.push({u,t,term,def,key:u+':'+term}));
+    U.qs.forEach(q=>D.qs.push({u,t:q[0],q:q[1],ch:q[2],why:q[3]}));
+    Object.entries(U.rounds).forEach(([k,r])=>D.rounds[u+'_'+k]=Object.assign({u},r));
+    U.math.forEach(m=>D.math.push({u,m}));
+    Object.assign(D.topics,U.topics);
+  });
+  JOKES.forEach(q=>D.qs.push({u:'fun',t:q[0],q:q[1],ch:q[2],why:q[3]}));
+}
+function renderUnitBar(){
+  const bar=$('unitBar');bar.innerHTML='';
+  [...Object.entries(UNITS).map(([k,u])=>[k,u.icon+' '+u.short]),['all','🎓 All units (finals)']].forEach(([k,l])=>{
+    const b=document.createElement('button');b.className='unit'+(k===UNIT?' on':'');b.textContent=l;b.onclick=()=>setUnit(k);bar.appendChild(b)});
+  $('unitSub').textContent=UNIT==='all'?'Final exam review · every unit mixed together':UNITS[UNIT].name+' · '+UNITS[UNIT].sub;
+}
+function setUnit(u){
+  UNIT=u;store.set('unit',u);buildData();renderUnitBar();
+  document.querySelectorAll('[data-unit]').forEach(el=>el.style.display=(UNIT==='all'||el.dataset.unit===UNIT)?'':'none');
+  document.querySelectorAll('.unit-h').forEach(el=>el.style.display=UNIT==='all'?'':'none');
+  fcFilter='all';fcOnlyNew=false;$('fcOnlyNew').classList.remove('on');
+  pills($('fcFilter'),[['all','All'],...Object.entries(D.topics)],'all',v=>{fcFilter=v;fcBuild()});fcBuild();
+  qzTopic='all';pills($('qzTopic'),[['all','Everything'],...Object.entries(D.topics),['fun',TOPIC.fun]],'all',v=>qzTopic=v);
+  $('quizRun').style.display='none';$('quizEnd').style.display='none';$('quizStart').style.display='block';qzBestTxt();
+  srKey=Object.keys(D.rounds)[0];pills($('srtRound'),Object.entries(D.rounds).map(([k,r])=>[k,(UNIT==='all'?UNITS[r.u].icon+' ':'')+r.label]),srKey,v=>{srKey=v;srStart()});srStart();
+  mtI=0;mtRight=0;mtTried=false;mtShow();
+  if(UNIT==='u5'||UNIT==='all')drawWeb();
+}
+
+/* ---------- FLASHCARDS ---------- */
+let fcFilter='all', fcOrder=[], fcI=0, fcOnlyNew=false;
+let fcKnown=new Set(store.get('known2',[]));
+const fcPool=()=>D.cards.filter(c=>fcFilter==='all'||c.t===fcFilter);
+function fcBuild(){fcOrder=fcPool().filter(c=>!fcOnlyNew||!fcKnown.has(c.key));fcI=0;fcShow()}
+function fcShow(){
+  $('flip').classList.remove('flipped');
+  const pool=fcPool(),k=pool.filter(c=>fcKnown.has(c.key)).length;
+  $('fcKnown').textContent=`✓ ${k}/${pool.length} known`;
+  $('fcBar').style.width=(pool.length?k/pool.length*100:0)+'%';
+  if(!fcOrder.length){$('fcTerm').textContent='🎉 You know them all!';$('fcTag').textContent='';$('fcTag').className='tag';$('fcDef').textContent='Turn off “only still learning” to review everything.';$('fcCount').textContent='';return}
+  const c=fcOrder[fcI];
+  setTimeout(()=>{$('fcTerm').textContent=c.term;$('fcDef').innerHTML=c.def.replace(/\n/g,'<br>');},150);
+  $('fcTag').textContent=TOPIC[c.t];$('fcTag').className='tag '+c.t;
+  $('fcCount').textContent=`Card ${fcI+1} of ${fcOrder.length}`;
+}
+$('flip').onclick=()=>$('flip').classList.toggle('flipped');
+$('fcNext').onclick=()=>{if(fcOrder.length){fcI=(fcI+1)%fcOrder.length;fcShow()}};
+$('fcPrev').onclick=()=>{if(fcOrder.length){fcI=(fcI-1+fcOrder.length)%fcOrder.length;fcShow()}};
+$('fcGot').onclick=e=>{if(!fcOrder.length)return;fcKnown.add(fcOrder[fcI].key);store.set('known2',[...fcKnown]);burst(e.clientX,e.clientY);
+  if(fcOnlyNew){fcOrder.splice(fcI,1);if(fcI>=fcOrder.length)fcI=0;fcShow()}else $('fcNext').onclick()};
+$('fcAgain').onclick=()=>{if(!fcOrder.length)return;fcKnown.delete(fcOrder[fcI].key);store.set('known2',[...fcKnown]);$('fcNext').onclick()};
+$('fcShuffle').onclick=()=>{fcOrder=shuffle(fcOrder);fcI=0;fcShow()};
+$('fcOnlyNew').onclick=()=>{fcOnlyNew=!fcOnlyNew;$('fcOnlyNew').classList.toggle('on',fcOnlyNew);fcBuild()};
+$('fcReset').onclick=()=>{fcPool().forEach(c=>fcKnown.delete(c.key));store.set('known2',[...fcKnown]);fcBuild()};
+document.addEventListener('keydown',e=>{if(!$('cards').classList.contains('on'))return;
+  if(e.key==='ArrowRight')$('fcNext').onclick();if(e.key==='ArrowLeft')$('fcPrev').onclick();if(e.key===' '){e.preventDefault();$('flip').onclick()}});
+
+/* ---------- QUIZ ---------- first choice is the correct one; they get shuffled */
+let qzTopic='all', qzLen=10, qzList=[], qzI=0, qzRight=0, qzMissed=[];
+pills($('qzLen'),[[10,'Quick 10'],[20,'20'],[999,'All of them']],10,v=>qzLen=v);
+function qzBestTxt(){const b=store.get('best_'+UNIT,null);$('qzBest').textContent=b?`Best so far (this unit): ${b}% 🏆`:''}
+function qzStart(list){qzList=list;qzI=0;qzRight=0;qzMissed=[];
+  $('quizStart').style.display='none';$('quizEnd').style.display='none';$('quizRun').style.display='block';qzShow()}
+$('qzGo').onclick=()=>{
+  if(qzTopic==='fun')return qzStart(shuffle(D.qs.filter(q=>q.t==='fun')));
+  const pool=D.qs.filter(q=>q.t!=='fun'&&(qzTopic==='all'||q.t===qzTopic));
+  let list=shuffle(pool).slice(0,qzLen);
+  if(qzTopic==='all'){const j=shuffle(D.qs.filter(q=>q.t==='fun'))[0];list.splice(Math.floor(Math.random()*(list.length+1)),0,j)}
+  qzStart(list)};
+function qzShow(){
+  const {t,q,ch,why}=qzList[qzI];
+  $('qzTag').textContent=TOPIC[t];$('qzTag').className='tag '+t;
+  $('qzProg').textContent=`${qzI+1} / ${qzList.length}`;$('qzBar').style.width=(qzI/qzList.length*100)+'%';
+  $('qzQ').textContent=q;$('qzWhy').className='why';$('qzNext').style.display='none';
+  const o=$('qzOpts');o.innerHTML='';
+  shuffle(ch.map((c,i)=>[c,i===0])).forEach(([c,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=c;b.dataset.ok=ok;
+    b.onclick=e=>{[...o.children].forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('right')});
+      if(ok){qzRight++;burst(e.clientX,e.clientY);$('qzWhy').innerHTML='✅ <b>Yes!</b> '+why}else{b.classList.add('wrong');qzMissed.push(qzList[qzI]);$('qzWhy').innerHTML='💡 <b>Not quite.</b> '+why}
+      $('qzWhy').classList.add('show');$('qzNext').style.display='inline-block';$('qzNext').focus()};
+    o.appendChild(b)});
+}
+$('qzNext').onclick=()=>{qzI++;if(qzI<qzList.length)qzShow();else qzEnd()};
+function qzEnd(){
+  $('quizRun').style.display='none';$('quizEnd').style.display='block';
+  const pct=Math.round(qzRight/qzList.length*100);
+  if(pct>(store.get('best_'+UNIT,0)))store.set('best_'+UNIT,pct);qzBestTxt();
+  $('qzScore').textContent=`${qzRight}/${qzList.length}`;
+  $('qzEmoji').textContent=pct>=90?'🏆':pct>=75?'🌟':pct>=50?'💪':'🌱';
+  $('qzMsg').textContent=pct>=90?'You’re SO ready.':pct>=75?'Really solid! Clean up the few below.':pct>=50?'Getting there. Go over the misses and try again.':'Good start. Flashcards first, then try again!';
+  $('qzMissed').innerHTML=qzMissed.length?'<h3>Review these:</h3>'+qzMissed.map(({t,q,ch})=>`<div class="why show" style="margin:8px 0"><span class="tag ${t}">${TOPIC[t]}</span> ${q}<br><b>→ ${ch[0]}</b></div>`).join(''):'';
+  $('qzRetryMissed').style.display=qzMissed.length?'inline-block':'none';
+  if(pct>=75){const r=$('qzScore').getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>burst(r.left+r.width/2,r.top+30),i*250)}
+}
+$('qzAgain').onclick=()=>{$('quizEnd').style.display='none';$('quizStart').style.display='block'};
+$('qzRetryMissed').onclick=()=>qzStart(shuffle(qzMissed));
+
+/* ---------- SORT IT ---------- */
+let srKey=null,srList=[],srI=0,srRight=0;
+function srStart(){srList=shuffle(D.rounds[srKey].items);srI=0;srRight=0;$('srtPrompt').textContent=D.rounds[srKey].prompt;srShow()}
+function srShow(){
+  const R=D.rounds[srKey];$('srtWhy').className='why';$('srtNext').style.display='none';$('srtBar').style.width=(srI/srList.length*100)+'%';
+  const bins=$('srtBins');bins.innerHTML='';
+  if(srI>=srList.length){$('srtItem').innerHTML=`🎉 ${srRight}/${srList.length} sorted right!`;
+    const b=document.createElement('button');b.className='btn';b.textContent='Play again';b.onclick=srStart;bins.appendChild(b);return}
+  const [txt,ans,why]=srList[srI];$('srtItem').textContent=txt;
+  R.bins.forEach((l,i)=>{const b=document.createElement('button');b.className='bin';b.textContent=l;
+    b.onclick=e=>{[...bins.children].forEach((x,j)=>{x.disabled=true;if(j===ans)x.classList.add('right')});
+      if(i===ans){srRight++;burst(e.clientX,e.clientY);$('srtWhy').innerHTML='✅ '+why}else{b.classList.add('wrong');$('srtWhy').innerHTML='💡 It’s <b>'+R.bins[ans]+'</b>. '+why}
+      $('srtWhy').classList.add('show');$('srtNext').style.display='inline-block'};bins.appendChild(b)});
+}
+$('srtNext').onclick=()=>{srI++;srShow()};
+
+/* ---------- MATH ---------- [question, answer, tolerance, hint, solution] */
+let mtI=0,mtRight=0,mtDone=false,mtTried=false;
+function mtShow(){
+  const M=D.math;
+  if(mtI>=M.length){$('mtQ').innerHTML=`🎉 Done! ${mtRight}/${M.length} on the first try.`;$('mtProg').textContent='All done';$('mtBar').style.width='100%';
+    $('mtWhy').className='why';$('mtNext').textContent='Start over';$('mtNext').style.display='inline-block';return}
+  const {u,m:[q]}=M[mtI];mtDone=false;
+  // in "All units" show only the data box that goes with this problem
+  if(UNIT==='all')document.querySelectorAll('#math [data-unit]').forEach(el=>el.style.display=el.dataset.unit===u?'':'none');
+  $('mtProg').textContent=`Problem ${mtI+1} of ${M.length}`;$('mtScore').textContent=`✓ ${mtRight}`;$('mtBar').style.width=(mtI/M.length*100)+'%';
+  $('mtQ').textContent=q;$('mtIn').value='';$('mtIn').style.borderColor='';$('mtWhy').className='why';$('mtNext').style.display='none';$('mtNext').textContent='Next →';
+}
+$('mtCheck').onclick=e=>{
+  if(mtI>=D.math.length||mtDone)return;
+  const v=parseFloat($('mtIn').value.replace(/[, %]/g,''));if(isNaN(v))return;
+  const [,a,tol,,sol]=D.math[mtI].m;
+  if(Math.abs(v-a)<=tol){if(!mtTried)mtRight++;mtDone=true;mtTried=false;$('mtIn').style.borderColor='var(--good)';burst(e.clientX,e.clientY);
+    $('mtWhy').innerHTML='✅ <b>Nailed it.</b> '+sol;$('mtWhy').classList.add('show');$('mtNext').style.display='inline-block';$('mtScore').textContent=`✓ ${mtRight}`}
+  else{mtTried=true;$('mtIn').style.borderColor='var(--bad)';$('mtWhy').innerHTML='🤔 Not quite. Try again, or tap 💡 Hint.';$('mtWhy').classList.add('show')}
+};
+$('mtIn').addEventListener('keydown',e=>{if(e.key==='Enter'){mtDone?$('mtNext').onclick():$('mtCheck').onclick(e)}});
+$('mtHint').onclick=()=>{if(mtI<D.math.length){mtTried=true;$('mtWhy').innerHTML='💡 '+D.math[mtI].m[3];$('mtWhy').classList.add('show')}};
+$('mtShow').onclick=()=>{if(mtI<D.math.length){mtTried=true;mtDone=true;$('mtWhy').innerHTML='📝 '+D.math[mtI].m[4];$('mtWhy').classList.add('show');$('mtNext').style.display='inline-block'}};
+$('mtNext').onclick=()=>{if(mtI>=D.math.length){mtI=0;mtRight=0}else mtI++;mtTried=false;mtShow()};
+
+/* ---------- Unit 5 food web diagram ---------- */
+function drawWeb(){
+  const el=$('webSvg');if(!el||el.dataset.done)return;el.dataset.done=1;
+  const W=104,H=26;
+  const N={hawk:[245,22,'Red-tailed hawk'],fox:[295,94,'Red fox'],snake:[140,94,'Black rat snake'],chip:[70,172,'Eastern chipmunk'],
+    squir:[215,239,'Gray squirrel'],deer:[315,245,'White-tailed deer'],hopper:[50,257,'Grasshopper'],oak:[230,320,'Oak tree'],grass:[80,320,'Grass']};
+  const E=[['grass','hopper'],['grass','deer'],['oak','deer'],['oak','squir'],['oak','chip'],['hopper','chip'],['hopper','fox'],['chip','snake'],['chip','fox'],['squir','fox'],['squir','hawk'],['snake','hawk']];
+  const clip=(x1,y1,x2,y2,pad)=>{const dx=x2-x1,dy=y2-y1;const t=Math.min((W/2+pad)/Math.abs(dx||1e-9),(H/2+pad)/Math.abs(dy||1e-9));return[x1+dx*t,y1+dy*t]};
+  let s=`<svg viewBox="-6 0 384 340" style="width:100%;height:auto;font-family:Fredoka,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2fb38a"/></marker></defs>`;
+  E.forEach(([a,b])=>{const [x1,y1]=N[a],[x2,y2]=N[b];const [sx,sy]=clip(x1,y1,x2,y2,2),[ex,ey]=clip(x2,y2,x1,y1,4);
+    s+=`<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#2fb38a" stroke-width="2" marker-end="url(#ah)"/>`});
+  Object.entries(N).forEach(([k,[x,y,l]])=>{const prod=k==='oak'||k==='grass';
+    s+=`<rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="9" fill="${prod?'#e6f8f1':'#fff'}" stroke="${prod?'#2fb38a':'#cfe3da'}" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#24394a">${l}</text>`});
+  el.innerHTML=s+'</svg>';
+}
+
+setUnit(UNIT);
+</script>
+</body>
+</html>
