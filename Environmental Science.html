@@ -91,6 +91,19 @@
   .bin.right{border-style:solid;border-color:var(--good);background:#e5f7ee}
   .bin.wrong{border-style:solid;border-color:var(--bad);background:#fdebee}
 
+  .olist{display:grid;gap:8px;position:relative}
+  .oitem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e3efe9;border-radius:16px;padding:10px 10px 10px 12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+  .oitem.drag{cursor:grabbing;z-index:3;border-color:var(--leaf);box-shadow:0 12px 28px #24394a33;background:#f6fffb}
+  .oitem.right{border-color:var(--good);background:#e5f7ee}
+  .oitem.wrong{border-color:var(--bad);background:#fdebee}
+  .oitem .grip{color:#a9bcc5;font-size:22px;line-height:1}
+  .oitem .otext{flex:1;min-width:0}
+  .oitem .ol{font:600 17px Fredoka,sans-serif;display:block}
+  .oitem small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+  .obtns{display:flex;flex-direction:column;gap:4px}
+  .ob{border:none;background:#eef5f2;color:var(--ink);border-radius:8px;width:32px;height:26px;font-size:12px}
+  .sortitem.slim{padding:6px;background:none;box-shadow:none;margin:6px 0}
+  .oend{font:600 14px Fredoka,sans-serif;color:var(--muted)}
   /* math */
   .diagram{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;font-weight:600}
   .diagram div{background:#fff;border-radius:12px;padding:8px 10px}
@@ -683,16 +696,15 @@ const QS5=[
  ['int','How is a parasite different from a predator?',['A parasite usually lives on or in its host and feeds over time without killing it right away','A parasite always kills its host immediately','A parasite helps its host','There is no difference'],'Both are +/−, but predators kill and eat their prey.'],
 ];
 const ROUNDS5={
+ order:{label:'🪜 Levels of organization: drag in order',prompt:'Drag the levels into order: SMALLEST at the top, LARGEST at the bottom.',
+   order:[['Organism','one red fox'],['Population','all the red foxes in the forest'],['Community','all the living things in the forest'],['Ecosystem','the community + soil, water, air and sunlight'],['Biome','the temperate deciduous forest'],['Biosphere','every place on Earth with life']]},
+ order2:{label:'🪜 Levels: order the examples',prompt:'No names this time! Drag the examples into order from SMALLEST (top) to LARGEST (bottom).',
+   order:[['One white-tailed deer',''],['All the white-tailed deer in a state park',''],['The deer, oaks, foxes, fungi and every other living thing in the park',''],['All those living things plus the park’s soil, streams, air and sunlight',''],['The temperate deciduous forest across the eastern U.S.',''],['All life on planet Earth','']]},
  me:{label:'Matter, energy or both?',prompt:'Is this true of MATTER only, ENERGY only, or BOTH?',
    bins:['🔁 Matter only','⚡ Energy only','🤝 Both'],
    items:[['Enters the ecosystem as sunlight',1,'Sunlight is energy.'],['Leaves as heat that producers can’t reuse',1,'Heat is energy leaving the ecosystem.'],['Is never created or destroyed',2,'Matter is rearranged, energy changes form.'],
      ['Returns to producers after decomposers break down waste',0,'Atoms get reused; energy doesn’t.'],['Moves from a chipmunk to a fox when the fox eats it',2,'The fox gets the atoms AND the stored energy.'],['Is taken in by plants as CO₂ from the air',0,'CO₂ is matter.'],
      ['Cycles round and round (a loop)',0,'Matter cycles.'],['Flows one way (a line)',1,'Energy flows.'],['Only about 10% passes to the next trophic level',1,'The 10% rule is about energy.'],['Carbon atoms in a dead leaf',0,'Atoms = matter.']]},
- levels:{label:'Levels of organization',prompt:'Which level of organization is this?',
-   bins:['🦊 Organism','🐿️🐿️ Population','🌳🦌🦊 Community','🌍 Ecosystem','🗺️ Biome','🌐 Biosphere'],
-   items:[['One red fox',0,'One individual.'],['One oak tree',0,'One individual.'],['All the gray squirrels in the forest',1,'One species.'],['All the white-tailed deer in a state park',1,'One species.'],
-     ['All the plants, animals and fungi at the forest edge',2,'All the living things.'],['The forest’s living things PLUS soil, water, air and sunlight',3,'Living + nonliving.'],['A pond and everything living and nonliving in it',3,'Living + nonliving.'],
-     ['The temperate deciduous forest of the eastern U.S.',4,'A large climate region.'],['Every place on Earth where life exists',5,'The whole biosphere.']]},
  role:{label:'Producer, consumer or decomposer?',prompt:'What role does this organism play?',
    bins:['🌱 Producer','🐇 Consumer','🍄 Decomposer'],
    items:[['Oak tree',0,'Makes its own food from sunlight.'],['Grass',0,'Makes its own food from sunlight.'],['Algae',0,'Photosynthesis.'],['Red-tailed hawk',1,'Eats other animals.'],['White-tailed deer',1,'Eats plants.'],
@@ -836,7 +848,7 @@ $('qzRetryMissed').onclick=()=>qzStart(shuffle(qzMissed));
 
 /* ---------- SORT IT ---------- */
 let srKey=null,srList=[],srI=0,srRight=0;
-function srStart(){srList=shuffle(D.rounds[srKey].items);srI=0;srRight=0;$('srtPrompt').textContent=D.rounds[srKey].prompt;srShow()}
+function srStart(){$('srtItem').classList.remove('slim');if(D.rounds[srKey].order)return orderStart();srList=shuffle(D.rounds[srKey].items);srI=0;srRight=0;$('srtPrompt').textContent=D.rounds[srKey].prompt;srShow()}
 function srShow(){
   const R=D.rounds[srKey];$('srtWhy').className='why';$('srtNext').style.display='none';$('srtBar').style.width=(srI/srList.length*100)+'%';
   const bins=$('srtBins');bins.innerHTML='';
@@ -849,6 +861,46 @@ function srShow(){
       $('srtWhy').classList.add('show');$('srtNext').style.display='inline-block'};bins.appendChild(b)});
 }
 $('srtNext').onclick=()=>{srI++;srShow()};
+
+/* ---------- drag-to-order rounds (touch + mouse, with ▲▼ buttons as a backup) ---------- */
+let odTried=false;
+function orderStart(){
+  const R=D.rounds[srKey];odTried=false;
+  $('srtPrompt').textContent=R.prompt;$('srtBar').style.width='0%';$('srtWhy').className='why';$('srtNext').style.display='none';
+  $('srtItem').classList.add('slim');$('srtItem').innerHTML='<span class="oend">⬆️ smallest</span>';
+  let idx;do{idx=shuffle(R.order.map((_,i)=>i))}while(idx.every((v,i)=>v===i));
+  const bins=$('srtBins');
+  bins.innerHTML='<div class="olist" id="olist">'+idx.map(i=>{const [l,s]=R.order[i];
+    return `<div class="oitem" data-i="${i}"><span class="grip">⠿</span><span class="otext"><span class="ol">${l}</span>${s?`<small>${s}</small>`:''}</span><span class="obtns"><button class="ob" data-d="-1" aria-label="move up">▲</button><button class="ob" data-d="1" aria-label="move down">▼</button></span></div>`}).join('')+
+    '</div><div class="oend" style="text-align:center;margin:8px 0 4px">⬇️ largest</div><div class="row" style="justify-content:center;margin-top:6px"><button class="btn" id="odCheck">Check my order ✓</button><button class="btn ghost" id="odShow">Show me</button></div>';
+  const list=$('olist');
+  list.querySelectorAll('.ob').forEach(b=>b.onclick=e=>{e.stopPropagation();const it=b.closest('.oitem');
+    if(b.dataset.d==='-1'&&it.previousElementSibling)list.insertBefore(it,it.previousElementSibling);
+    if(b.dataset.d==='1'&&it.nextElementSibling)list.insertBefore(it.nextElementSibling,it);odClear()});
+  list.querySelectorAll('.oitem').forEach(it=>it.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.ob'))return;e.preventDefault();
+    const lr=()=>list.getBoundingClientRect().top, grab=e.clientY-it.getBoundingClientRect().top;
+    it.classList.add('drag');try{it.setPointerCapture(e.pointerId)}catch(_){}odClear();
+    const move=ev=>{const y=ev.clientY-lr();
+      const prev=it.previousElementSibling,next=it.nextElementSibling;
+      if(prev&&y-grab<prev.offsetTop+prev.offsetHeight/2)list.insertBefore(prev,it.nextSibling); // move the neighbor, not the dragged item
+      else if(next&&y-grab+it.offsetHeight>next.offsetTop+next.offsetHeight/2)list.insertBefore(next,it);
+      it.style.transform=`translateY(${y-grab-it.offsetTop}px)`};
+    const up=()=>{it.classList.remove('drag');it.style.transform='';it.removeEventListener('pointermove',move);it.removeEventListener('pointerup',up);it.removeEventListener('pointercancel',up)};
+    it.addEventListener('pointermove',move);it.addEventListener('pointerup',up);it.addEventListener('pointercancel',up);
+  }));
+  $('odCheck').onclick=e=>{const its=[...list.children];let ok=0;
+    its.forEach((it,pos)=>{const r=+it.dataset.i===pos;it.classList.toggle('right',r);it.classList.toggle('wrong',!r);if(r)ok++});
+    $('srtBar').style.width=(ok/its.length*100)+'%';
+    if(ok===its.length){burst(e.clientX,e.clientY);setTimeout(()=>burst(e.clientX,e.clientY-80),200);
+      $('srtWhy').innerHTML=(odTried?'✅ <b>Got it!</b> ':'🏆 <b>Perfect on the first try!</b> ')+'Organism → population → community → ecosystem → biome → biosphere. Each level contains the one before it.';
+      $('srtNext').textContent='Play again 🔀';$('srtNext').style.display='inline-block'}
+    else $('srtWhy').innerHTML=`🤔 <b>${ok} of ${its.length}</b> are in the right spot (green). Move the red ones and check again.`;
+    odTried=true;$('srtWhy').classList.add('show')};
+  $('odShow').onclick=()=>{[...list.children].sort((a,b)=>a.dataset.i-b.dataset.i).forEach(it=>list.appendChild(it));odTried=true;$('odCheck').click()};
+}
+function odClear(){document.querySelectorAll('#olist .oitem').forEach(it=>it.classList.remove('right','wrong'));$('srtWhy').className='why'}
+const _srtNext=$('srtNext').onclick;$('srtNext').onclick=()=>{if(D.rounds[srKey].order){$('srtNext').textContent='Next →';return orderStart()}_srtNext()};
 
 /* ---------- MATH ---------- [question, answer, tolerance, hint, solution] */
 let mtI=0,mtRight=0,mtDone=false,mtTried=false;
