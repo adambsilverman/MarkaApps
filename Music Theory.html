@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Theory</title>
+<meta name="description" content="Bass clef note reading, meter & beat values, complete-the-bar, rhythm tapping, and major/minor key signatures">
+<meta name="marka-icon" content="🎵">
+<meta name="marka-subject" content="Music">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#24394a; --muted:#6f8592; --leaf:#2fb38a; --leaf-d:#1f8a69; --sky:#5fa8f5; --pink:#ff7eb6; --sun:#ffc94d;
+    --c:#5c6b7a; --n:#7b6cf0; --p:#f0894f; --card:#ffffffd9; --good:#27a06f; --bad:#e2566a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;font-family:Quicksand,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(60% 45% at 0% 0%,#d6f5e9 0%,transparent 70%),
+               radial-gradient(50% 45% at 100% 10%,#dcebff 0%,transparent 70%),
+               radial-gradient(60% 50% at 50% 100%,#ffe3ef 0%,transparent 70%),#f7fcfa;
+    padding:0 14px 60px}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;padding:26px 0 10px}
+  .back{position:absolute;left:16px;top:16px;font:600 14px Fredoka,sans-serif;color:var(--leaf-d);text-decoration:none;background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px #0001}
+  h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(28px,6vw,44px);margin:6px 0 4px;line-height:1.05;
+     background:linear-gradient(90deg,var(--leaf),var(--sky) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:0;color:var(--muted);font-weight:600}
+  .chips{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .chip{font:600 12px Fredoka,sans-serif;padding:4px 10px;border-radius:999px;color:#fff}
+  .chip.c{background:var(--c)} .chip.n{background:var(--n)} .chip.p{background:var(--p)} .chip.b{background:var(--leaf)}
+  nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin:8px 0 14px;background:linear-gradient(#f7fcfaee 70%,#f7fcfa00);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:2px solid #fff;background:var(--card);padding:9px 14px;border-radius:999px;font:600 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 4px 14px #2fb38a1f}
+  nav button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+  section{display:none} section.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel{background:var(--card);border:2px solid #fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px #2fb38a1a;margin-bottom:16px}
+  h2{font-family:Fredoka,sans-serif;font-weight:600;margin:0 0 10px;font-size:22px}
+  h3{font-family:Fredoka,sans-serif;font-weight:600;margin:18px 0 8px;font-size:18px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{border:2px solid #e3efe9;background:#fff;padding:7px 12px;border-radius:999px;font:600 14px Fredoka,sans-serif;color:var(--ink)}
+  .pill.on{border-color:var(--leaf);background:#e6f8f1;color:var(--leaf-d)}
+  .btn{border:none;background:var(--leaf);color:#fff;padding:12px 18px;border-radius:14px;font:600 16px Fredoka,sans-serif;box-shadow:0 4px 0 var(--leaf-d)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-d)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d9e6e0}
+  .btn.pink{background:var(--pink);box-shadow:0 4px 0 #d9568f}
+  .muted{color:var(--muted)}
+  .tag{display:inline-block;font:700 11px Fredoka,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff}
+  .tag.c{background:var(--c)} .tag.n{background:var(--n)} .tag.p{background:var(--p)} .tag.b{background:var(--leaf)}
+  .tag.org{background:#4c8bf5} .tag.web{background:#2e9e6a} .tag.en{background:#e0a100} .tag.mx{background:#8e5cd9} .tag.int{background:#e05297} .tag.fun{background:linear-gradient(90deg,#ff7eb6,#ffc94d)}
+  .units{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .unit{border:2px solid #fff;background:var(--card);padding:10px 16px;border-radius:16px;font:600 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 4px 14px #24394a14}
+  .unit.on{background:linear-gradient(90deg,var(--leaf),var(--sky));color:#fff;border-color:transparent;box-shadow:0 6px 18px #2fb38a55}
+  .unit-h{font-family:Fredoka,sans-serif;font-size:26px;margin:26px 0 12px;text-align:center}
+  .bar{height:10px;background:#e7f1ed;border-radius:99px;overflow:hidden;margin:10px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sky));width:0;transition:width .3s}
+
+  /* flashcards */
+  .flip{perspective:1200px;height:270px;margin:12px 0;cursor:pointer;user-select:none}
+  .flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.flipped .in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fff;box-shadow:0 10px 30px #24394a1a}
+  .face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#f0fbf6,#fff 60%)}
+  .face .term{font:700 clamp(24px,5vw,34px) Fredoka,sans-serif}
+  .face .def{font-size:17px;line-height:1.45;font-weight:600}
+  .face .hint{position:absolute;bottom:12px;font-size:12px;color:#a6b6bf}
+  .face .tag{position:absolute;top:14px;left:14px}
+
+  #fcBtns{flex-wrap:nowrap}
+  @media(max-width:480px){#fcBtns .btn{padding:12px 11px;font-size:15px}}
+  /* quiz */
+  .q{font:600 19px/1.35 Fredoka,sans-serif;margin:10px 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;border:2px solid #e3efe9;background:#fff;padding:13px 15px;border-radius:16px;font:600 16px Quicksand,sans-serif;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--leaf)}
+  .opt.right{border-color:var(--good);background:#e5f7ee}
+  .opt.wrong{border-color:var(--bad);background:#fdebee}
+  .opt:disabled{cursor:default}
+  .why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#f3f8ff;border-left:5px solid var(--sky);font-weight:600;line-height:1.45;display:none}
+  .why.show{display:block}
+  .big{font:700 52px Fredoka,sans-serif;margin:4px 0}
+
+  /* sort */
+  .sortitem{font:700 22px Fredoka,sans-serif;text-align:center;padding:22px 14px;background:#fff;border-radius:20px;box-shadow:0 8px 24px #24394a14;margin:12px 0}
+  .bins{display:grid;gap:8px}
+  .bin{border:2px dashed #cfe3da;background:#fff;padding:14px;border-radius:16px;font:600 15px Fredoka,sans-serif;color:var(--ink)}
+  .bin.right{border-style:solid;border-color:var(--good);background:#e5f7ee}
+  .bin.wrong{border-style:solid;border-color:var(--bad);background:#fdebee}
+
+  .olist{display:grid;gap:8px;position:relative}
+  .oitem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e3efe9;border-radius:16px;padding:10px 10px 10px 12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+  .oitem.drag{cursor:grabbing;z-index:3;border-color:var(--leaf);box-shadow:0 12px 28px #24394a33;background:#f6fffb}
+  .oitem.right{border-color:var(--good);background:#e5f7ee}
+  .oitem.wrong{border-color:var(--bad);background:#fdebee}
+  .oitem .grip{color:#a9bcc5;font-size:22px;line-height:1}
+  .oitem .otext{flex:1;min-width:0}
+  .oitem .ol{font:600 17px Fredoka,sans-serif;display:block}
+  .oitem small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+  .obtns{display:flex;flex-direction:column;gap:4px}
+  .ob{border:none;background:#eef5f2;color:var(--ink);border-radius:8px;width:32px;height:26px;font-size:12px}
+  .sortitem.slim{padding:6px;background:none;box-shadow:none;margin:6px 0}
+  .oend{font:600 14px Fredoka,sans-serif;color:var(--muted)}
+  /* math */
+  .diagram{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;font-weight:600}
+  .diagram div{background:#fff;border-radius:12px;padding:8px 10px}
+  .diagram .new{border:2px dashed var(--pink)}
+  .ans{display:flex;gap:8px;margin-top:10px}
+  .ans input{flex:1;min-width:0;border:2px solid #e3efe9;border-radius:14px;padding:12px 14px;font:600 18px Quicksand,sans-serif;color:var(--ink);outline:none}
+  .ans input:focus{border-color:var(--leaf)}
+
+  /* cheat sheet */
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border-radius:16px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #eef4f1}
+  th{font:600 14px Fredoka,sans-serif;background:#f2faf6}
+  th.c{color:var(--c)} th.n{color:var(--n)} th.p{color:var(--p)}
+  td:first-child{font-weight:700;color:var(--muted);width:22%}
+  .scroll{overflow-x:auto;border-radius:16px}
+  .eq{font:600 16px Fredoka,sans-serif;background:#fff;border-radius:14px;padding:10px 14px;margin:6px 0}
+  .warn{background:#fff7e6;border:2px solid #ffe1a1;border-radius:18px;padding:12px 16px}
+  .warn li{margin:7px 0;line-height:1.4}
+  .spheres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+  .spheres div{background:#fff;border-radius:14px;padding:10px 12px;font-weight:600}
+  .spheres b{font-family:Fredoka,sans-serif;display:block;font-size:16px}
+  .cyc{font-weight:600;line-height:1.7}
+  .cyc span{white-space:nowrap}
+  .pop{position:fixed;pointer-events:none;font-size:26px;animation:pop 1s ease-out forwards;z-index:50}
+  @keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+  .tag.img{background:#e05297} .tag.skel{background:#8e5cd9} .tag.fit{background:#2e9e6a} .tag.train{background:#e0a100} .tag.bone{background:#4c8bf5} .tag.mus{background:#f0894f}
+  .bmdot circle{stroke:#fff;stroke-width:2;cursor:pointer}
+  .bmdot.bone circle{fill:#4c8bf5} .bmdot.mus circle{fill:#ff7eb6}
+  .bmdot.picked circle{stroke:#24394a;stroke-width:3}
+  .bmdot.target circle{fill:#ffc94d;stroke:#e09a00;stroke-width:3;animation:pulse 1.2s ease-in-out infinite}
+  .bmdot.target.right circle{fill:var(--good);stroke:#fff;animation:none}
+  .bmdot text{font:700 11px Fredoka,sans-serif;fill:#24394a;paint-order:stroke;stroke:#fff;stroke-width:3px}
+  @keyframes pulse{50%{r:12;opacity:.75}}
+  .rflabel{display:block;font:600 15px Fredoka,sans-serif;margin:12px 0 0}
+  .rfin{display:block;width:100%;margin-top:6px;border:2px solid #e3efe9;border-radius:14px;padding:10px 12px;font:600 15px Quicksand,sans-serif;color:var(--ink);resize:vertical;outline:none}
+  .rfin:focus{border-color:var(--leaf)}
+
+  .staff,.rhythm{display:block;margin:0 auto}
+  .ts{display:inline-flex;flex-direction:column;line-height:.95;vertical-align:middle;font:700 17px Fredoka,sans-serif;background:#f2f7f5;border-radius:8px;padding:2px 7px;margin:0 2px;text-align:center}
+  .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .key{border:2px solid #e3efe9;background:#fff;border-radius:14px;padding:14px 0;font:700 22px Fredoka,sans-serif;color:var(--ink)}
+  .key.right{border-color:var(--good);background:#e5f7ee}.key.wrong{border-color:var(--bad);background:#fdebee;opacity:.6}
+  .opt{display:flex;align-items:center;gap:8px}
+  .opt .glyph{flex:none}
+  .scoreline{font:600 14px Fredoka,sans-serif;color:var(--muted)}
+  .pad{display:block;width:100%;height:120px;margin-top:12px;border:none;border-radius:24px;font:700 26px Fredoka,sans-serif;color:#fff;
+       background:linear-gradient(135deg,var(--pink),#b79cff);box-shadow:0 8px 0 #c45d97;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .pad.hit{animation:hit .15s}
+  @keyframes hit{50%{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 #c45d97}}
+  .rn.now ellipse,.rn.now path,.rn.now rect{stroke:#ff7eb6!important}
+  .rn.now ellipse{fill:#ff7eb6}
+  .count{font:700 30px Fredoka,sans-serif;text-align:center;min-height:38px;color:var(--leaf-d)}
+  input[type=range]{width:100%;accent-color:var(--leaf)}
+  .lt td{vertical-align:middle}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← hub</a>
+<div class="wrap">
+  <header>
+    <div style="font-size:40px">🎵🥁🎹</div>
+    <h1>Music Theory</h1>
+    <p class="sub">Bass clef · meter & beats · rhythm · key signatures</p>
+    <p style="margin:10px 0 0"><button class="pill" id="soundBtn"></button></p>
+  </header>
+
+  <nav id="nav">
+    <button data-s="learn" class="on">📘 Learn</button>
+    <button data-s="bass">🎼 Bass Clef</button>
+    <button data-s="meter">⏱️ Meter & Beats</button>
+    <button data-s="bar">🧱 Complete the Bar</button>
+    <button data-s="tap">🥁 Rhythm Tap</button>
+    <button data-s="keysig">🔑 Key Signatures</button>
+  </nav>
+
+  <!-- LEARN -->
+  <section id="learn" class="on">
+    <div class="panel">
+      <h2>🎼 Reading bass clef</h2>
+      <p style="font-weight:600;margin-top:0">The bass clef is also called the <b>F clef</b>: its two dots sit around the <b>F line</b> (4th line from the bottom). It’s used for low notes: cello, bass, trombone, tuba, bassoon and the piano’s left hand.</p>
+      <h3>Lines: <span style="color:#e05297">G B D F A</span> = "Good Boys Do Fine Always"</h3><div id="lnLines"></div>
+      <h3>Spaces: <span style="color:#e05297">A C E G</span> = "All Cows Eat Grass"</h3><div id="lnSpaces"></div>
+      <h3>Middle C sits on one ledger line <i>above</i> the bass staff</h3><div id="lnMidC"></div>
+      <p class="muted" style="font-weight:600;margin-bottom:0">Notes go up the alphabet A→G and then start over. Past the staff, keep counting one letter per line and space, using short <b>ledger lines</b>.</p>
+    </div>
+    <div class="panel">
+      <h2>⏱️ Note & rest values</h2>
+      <div class="scroll"><table class="lt"><tr><th>Note</th><th>Rest</th><th>Name</th><th>Beats in 4/4</th></tr><tbody id="lnValues"></tbody></table></div>
+      <p style="font-weight:600">A <b>dot</b> adds half the note’s value: dotted half = 2 + 1 = <b>3</b>; dotted quarter = 1 + ½ = <b>1½</b>.</p>
+      <p style="font-weight:600;margin-bottom:0">Counting: quarters "1 2 3 4" · eighths "1 & 2 & 3 & 4 &" · sixteenths "1 e & a 2 e & a…"</p>
+    </div>
+    <div class="panel">
+      <h2>📐 Time signatures (meter)</h2>
+      <ul style="padding-left:20px;font-weight:600;line-height:1.55;margin-top:0">
+        <li><b>Top number</b> = how many beats in each measure (in simple meter).</li>
+        <li><b>Bottom number</b> = which note gets one beat: 4 = quarter, 2 = half, 8 = eighth.</li>
+        <li><b>Simple meter</b>: each beat divides into <b>2</b>. <b>Compound meter</b> (6/8, 9/8, 12/8): each beat is a <b>dotted quarter</b> that divides into <b>3</b> eighths, so divide the top number by 3 to get the beats.</li>
+        <li><b>Duple</b> = 2 beats, <b>triple</b> = 3, <b>quadruple</b> = 4. 4/4 = "common time"; 2/2 = "cut time".</li>
+      </ul>
+      <div class="scroll"><table>
+        <tr><th>Meter</th><th>Type</th><th>Beats</th><th>Beat note</th><th>Division</th></tr>
+        <tr><td><b>2/4</b></td><td>simple duple</td><td>2</td><td>quarter</td><td>2 eighths</td></tr>
+        <tr><td><b>3/4</b></td><td>simple triple</td><td>3</td><td>quarter</td><td>2 eighths</td></tr>
+        <tr><td><b>4/4</b></td><td>simple quadruple</td><td>4</td><td>quarter</td><td>2 eighths</td></tr>
+        <tr><td><b>2/2</b></td><td>simple duple (cut time)</td><td>2</td><td>half</td><td>2 quarters</td></tr>
+        <tr><td><b>3/8</b></td><td>simple triple</td><td>3</td><td>eighth</td><td>2 sixteenths</td></tr>
+        <tr><td><b>6/8</b></td><td>compound duple</td><td>2</td><td>dotted quarter</td><td>3 eighths</td></tr>
+        <tr><td><b>9/8</b></td><td>compound triple</td><td>3</td><td>dotted quarter</td><td>3 eighths</td></tr>
+        <tr><td><b>12/8</b></td><td>compound quadruple</td><td>4</td><td>dotted quarter</td><td>3 eighths</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>🧱 Completing a bar</h2>
+      <ol style="font-weight:600;line-height:1.55;margin:0;padding-left:20px">
+        <li>Read the time signature: how many beats does the bar hold?</li>
+        <li>Add up the notes and rests already there.</li>
+        <li>Subtract. The difference is the value you need: 1 = quarter, 2 = half, 3 = dotted half, ½ = eighth…</li>
+      </ol>
+      <p class="muted" style="font-weight:600;margin-bottom:0">In 6/8, count in eighth notes: the bar holds 6 eighths (quarter = 2, dotted quarter = 3, dotted half = 6).</p>
+    </div>
+    <div class="panel">
+      <h2>🔑 Key signatures</h2>
+      <p style="font-weight:600;margin-top:0">Order of sharps: <b>F C G D A E B</b> ("Father Charles Goes Down And Ends Battle")<br>Order of flats: <b>B E A D G C F</b> (the same order backwards: "Battle Ends And Down Goes Charles’ Father")</p>
+      <div class="row" style="gap:12px"><div style="flex:1;min-width:200px"><b>All 7 sharps</b><div id="lnSharpEx"></div></div><div style="flex:1;min-width:200px"><b>All 7 flats</b><div id="lnFlatEx"></div></div></div>
+      <ul style="padding-left:20px;font-weight:600;line-height:1.55">
+        <li><b>Sharp keys:</b> last sharp + a half step up = the major key (last sharp C♯ → D major).</li>
+        <li><b>Flat keys:</b> the second-to-last flat is the major key (B♭ E♭ A♭ → E♭ major). One flat = F major.</li>
+        <li><b>Relative minor:</b> same key signature, 3 half steps DOWN from the major (the 6th note of the major scale). C major ↔ A minor.</li>
+      </ul>
+      <div class="scroll"><table><tr><th>♯/♭</th><th>Major</th><th>Relative minor</th><th>Accidentals</th></tr><tbody id="lnKeys"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- BASS CLEF -->
+  <section id="bass">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Name the note 🎼</h2><span class="scoreline" id="bcScore">✓ 0/0</span></div>
+      <div class="row" id="bcRanges" style="margin-top:10px"></div>
+      <div id="bcStaff" style="margin-top:6px"></div>
+      <div class="keys" id="bcKeys"></div>
+      <div class="why" id="bcWhy"></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><button class="pill" id="bcAuto">⚡ Auto-next when right</button><button class="btn" id="bcNextBtn" style="display:none">Next →</button></div>
+    </div>
+  </section>
+
+  <!-- METER -->
+  <section id="meter">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Meter, beat & division values ⏱️</h2><span class="scoreline" id="mqScore">✓ 0/0</span></div>
+      <div id="mqVis" style="text-align:center;margin-top:10px"></div>
+      <div class="q" id="mqQ"></div>
+      <div class="opts" id="mqOpts"></div>
+      <div class="why" id="mqWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="mqNextBtn" style="display:none">Next →</button></p>
+    </div>
+  </section>
+
+  <!-- COMPLETE THE BAR -->
+  <section id="bar">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Complete the bar 🧱</h2><span class="scoreline" id="cbScore">✓ 0/0</span></div>
+      <div class="row" id="cbMeters" style="margin-top:10px"></div>
+      <div class="row" id="cbKinds" style="margin-top:8px"></div>
+      <div class="q" id="cbQ" style="margin-top:14px"></div>
+      <div id="cbBar"></div>
+      <div class="opts" id="cbOpts" style="grid-template-columns:1fr 1fr;margin-top:10px"></div>
+      <div class="why" id="cbWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="cbNextBtn" style="display:none">Next →</button></p>
+    </div>
+  </section>
+
+  <!-- RHYTHM TAP -->
+  <section id="tap">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Rhythm tapping 🥁</h2><span class="scoreline" id="rtScore">✓ 0/0 perfect</span></div>
+      <div class="row" id="rtLevels" style="margin-top:10px"></div>
+      <div class="row" id="rtMeters" style="margin-top:8px"></div>
+      <label style="display:block;font:600 14px Fredoka,sans-serif;margin-top:10px">Tempo: <span id="rtBpmVal"></span> beats per minute<input type="range" id="rtBpm" min="50" max="120" step="2"></label>
+      <div id="rtStaff" style="margin-top:8px"></div>
+      <div class="count" id="rtCount"></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="rtListen">▶ Listen</button><button class="btn pink" id="rtGo">🥁 Tap it!</button><button class="btn ghost" id="rtNew">🔀 New rhythm</button></div>
+      <button class="pad" id="rtPad">TAP</button>
+      <p class="muted" id="rtMsg" style="font-weight:600"></p>
+      <button class="pill on" id="rtMetroBtn">🔔 Metronome: on</button>
+      <p class="muted" style="font-size:13px;font-weight:600;margin-bottom:0">Tip: headphones help. On a computer you can tap the space bar. You hear one bar of count-in clicks first.</p>
+    </div>
+  </section>
+
+  <!-- KEY SIGNATURES -->
+  <section id="keysig">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Key signatures 🔑</h2><span class="scoreline" id="ksScore">✓ 0/0</span></div>
+      <div class="row" id="ksModes" style="margin-top:10px"></div>
+      <div class="row" id="ksRanges" style="margin-top:8px"></div>
+      <div class="row" id="ksClefs" style="margin-top:8px"></div>
+      <div id="ksStaff" style="margin-top:8px"></div>
+      <div class="q" id="ksQ"></div>
+      <div class="opts" id="ksOpts" style="grid-template-columns:1fr 1fr"></div>
+      <div class="why" id="ksWhy"></div>
+      <p style="text-align:right;margin-bottom:0"><button class="btn" id="ksNextBtn" style="display:none">Next →</button></p>
+    </div>
+  </section>
+</div>
+<script>
+/* ---------- tiny helpers ---------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('music_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('music_'+k,JSON.stringify(v))}catch(e){}}};
+function burst(x,y){const em=['🎵','✨','🎶','⭐','💖'];for(let i=0;i<10;i++){const s=document.createElement('span');s.className='pop';s.textContent=em[i%em.length];
+  s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.setProperty('--y',(-Math.random()*160-40)+'px');s.style.setProperty('--r',(Math.random()*90-45)+'deg');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function pills(el,opts,cur,cb){el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.className='pill'+(v===cur?' on':'');b.textContent=l;
+  b.onclick=()=>{[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');cb(v)};el.appendChild(b)})}
+
+/* ---------- nav ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+
+/* ===================== NOTATION DRAWING (all SVG, no fonts needed) ===================== */
+const SP=12; // staff line spacing
+// staff position p: 0 = bottom line, 1 = first space, ... 8 = top line; negative/above = ledger territory
+function clefPath(clef,x,bottomY){
+  const y=p=>bottomY-p*SP/2;
+  if(clef==='bass'){const yF=y(6);
+    return `<circle cx="${x+5}" cy="${yF}" r="4.6" fill="#24394a"/>
+      <path d="M${x+2},${yF} C${x+2},${yF-15} ${x+26},${yF-17} ${x+26},${yF+1} C${x+26},${yF+16} ${x+12},${yF+31} ${x-2},${yF+39}" fill="none" stroke="#24394a" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="${x+33}" cy="${yF-6}" r="2.4" fill="#24394a"/><circle cx="${x+33}" cy="${yF+6}" r="2.4" fill="#24394a"/>`}
+  const yG=y(2),yT=y(8),yB=y(0);
+  return `<path d="M${x+13},${yB+17} C${x+16},${yB+2} ${x+16},${yT-4} ${x+16},${yT-15} C${x+16},${yT-25} ${x+4},${yT-19} ${x+6},${yT-8} C${x+8},${yT+5} ${x+28},${yG-13} ${x+24},${yG+1} C${x+21},${yG+13} ${x+2},${yG+13} ${x+3},${yG} C${x+4},${yG-11} ${x+19},${yG-11} ${x+18},${yG}" fill="none" stroke="#24394a" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="${x+9}" cy="${yB+17}" r="3.3" fill="#24394a"/>`;
+}
+// key signature positions (staff steps above bottom line)
+const KEYPOS={treble:{sharp:[8,5,9,6,3,7,4],flat:[4,7,3,6,2,5,1]},bass:{sharp:[6,3,7,4,1,5,2],flat:[2,5,1,4,0,3,-1]}};
+function accGlyph(type,x,y){
+  if(type==='sharp')return `<g stroke="#24394a" stroke-linecap="round"><line x1="${x-2}" y1="${y-9}" x2="${x-2}" y2="${y+9}" stroke-width="1.4"/><line x1="${x+2}" y1="${y-10}" x2="${x+2}" y2="${y+8}" stroke-width="1.4"/><line x1="${x-5}" y1="${y-2}" x2="${x+5}" y2="${y-4.5}" stroke-width="3"/><line x1="${x-5}" y1="${y+4.5}" x2="${x+5}" y2="${y+2}" stroke-width="3"/></g>`;
+  return `<g><line x1="${x-3}" y1="${y-14}" x2="${x-3}" y2="${y+4}" stroke="#24394a" stroke-width="1.5"/><path d="M${x-3},${y+4} C${x+7},${y-2} ${x+6},${y-8} ${x-3},${y-3}" fill="none" stroke="#24394a" stroke-width="2.4"/></g>`;
+}
+// staff with optional clef, key signature and whole notes
+function staffSVG({clef='bass',key=null,notes=[],width=260,noteColor='#24394a',noteX=null,showClef=true,labels=null,gap=44}={}){
+  const top=34,bottomY=top+4*SP,H=bottomY+40,y=p=>bottomY-p*SP/2;
+  let s=`<svg viewBox="0 0 ${width} ${H}" class="staff" style="width:100%;max-width:${width*1.6}px;height:auto">`;
+  for(let i=0;i<5;i++)s+=`<line x1="6" x2="${width-6}" y1="${y(i*2)}" y2="${y(i*2)}" stroke="#7a8b95" stroke-width="1.3"/>`;
+  s+=`<line x1="6" x2="6" y1="${y(8)}" y2="${y(0)}" stroke="#7a8b95" stroke-width="1.3"/>`;
+  if(showClef)s+=clefPath(clef,14,bottomY);
+  let kx=60;
+  if(key&&key.n){KEYPOS[clef][key.type].slice(0,key.n).forEach((p,i)=>{s+=accGlyph(key.type,kx+i*11,y(p))});kx+=key.n*11}
+  notes.forEach((p,i)=>{const x=noteX!=null?noteX:(kx+40+i*gap);
+    if(labels)s+=`<text x="${x}" y="${bottomY+30}" text-anchor="middle" font-size="15" font-weight="700" font-family="Fredoka,sans-serif" fill="#e05297">${labels[i]}</text>`;
+    for(let l=-2;l>=p;l-=2)s+=`<line x1="${x-13}" x2="${x+13}" y1="${y(l)}" y2="${y(l)}" stroke="#7a8b95" stroke-width="1.6"/>`;
+    for(let l=10;l<=p;l+=2)s+=`<line x1="${x-13}" x2="${x+13}" y1="${y(l)}" y2="${y(l)}" stroke="#7a8b95" stroke-width="1.6"/>`;
+    s+=`<ellipse cx="${x}" cy="${y(p)}" rx="8" ry="5.6" fill="none" stroke="${noteColor}" stroke-width="3" transform="rotate(-18 ${x} ${y(p)})"/>`});
+  return s+'</svg>';
+}
+// ---- rhythm glyphs: durations in 16ths: 16 whole, 12 dotted half, 8 half, 6 dotted quarter, 4 quarter, 3 dotted eighth, 2 eighth, 1 sixteenth
+const BASE={16:{v:16,dot:0},12:{v:8,dot:1},8:{v:8,dot:0},6:{v:4,dot:1},4:{v:4,dot:0},3:{v:2,dot:1},2:{v:2,dot:0},1:{v:1,dot:0}};
+const NAME={16:'whole',12:'dotted half',8:'half',6:'dotted quarter',4:'quarter',3:'dotted eighth',2:'eighth',1:'sixteenth'};
+function noteGlyph(d,x,y,{rest=false,color='#24394a',flags=true,stemTop=null}={}){
+  const {v,dot}=BASE[d];let s='';
+  if(rest){
+    if(v===16)s=`<rect x="${x-7}" y="${y}" width="14" height="5" fill="${color}"/>`;
+    else if(v===8)s=`<rect x="${x-7}" y="${y-5}" width="14" height="5" fill="${color}"/>`;
+    else if(v===4)s=`<path d="M${x-3},${y-16} l6,7 l-6,6 l6,7 c-7,-3 -8,4 -2,8" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    else{s=`<circle cx="${x-2}" cy="${y-8}" r="2.7" fill="${color}"/><path d="M${x-2},${y-6} q5,1 8,-4 L${x},${y+9}" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round"/>`;
+      if(v===1)s+=`<circle cx="${x-4}" cy="${y-1}" r="2.7" fill="${color}"/><path d="M${x-4},${y+1} q5,1 8,-4" fill="none" stroke="${color}" stroke-width="1.9"/>`}
+    if(dot)s+=`<circle cx="${x+10}" cy="${y-3}" r="2" fill="${color}"/>`;
+    return s}
+  const filled=v<=4;
+  s+=`<ellipse cx="${x}" cy="${y}" rx="6.8" ry="4.9" fill="${filled?color:'#fff'}" stroke="${color}" stroke-width="2" transform="rotate(-20 ${x} ${y})"/>`;
+  if(v<16){const st=stemTop!=null?stemTop:y-30;s+=`<line x1="${x+6}" y1="${y-1.5}" x2="${x+6}" y2="${st}" stroke="${color}" stroke-width="1.8"/>`;
+    if(flags&&v<=2){s+=`<path d="M${x+6},${st} c2,7 11,9 8,19" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+      if(v===1)s+=`<path d="M${x+6},${st+7} c2,7 11,9 8,19" fill="none" stroke="${color}" stroke-width="2.2"/>`}}
+  if(dot)s+=`<circle cx="${x+12}" cy="${y-1}" r="2" fill="${color}"/>`;
+  return s;
+}
+function glyphSVG(d,rest=false,w=44,h=50){const y=rest?h/2+2:h-14;return `<svg viewBox="0 0 ${w} ${h}" class="glyph" width="${w}" height="${h}">${rest&&BASE[d].v>=8?`<line x1="6" x2="${w-6}" y1="${y}" y2="${y}" stroke="#9fb0b9" stroke-width="1.3"/>`:''}${noteGlyph(d,w/2-3,y,{rest})}</svg>`}
+// a rhythm line: items [{d, rest}]; beat = size of one beat in 16ths (for beaming); returns {svg, xs}
+function rhythmSVG(items,{beat=4,barLen=16,width=320,colors=[],blank=null,timeSig=null}={}){
+  const H=72,y=46,left=timeSig?40:12;
+  // each slot gets a fixed minimum plus extra for longer notes, then everything is scaled to fit
+  const adv=d=>18+d*5, slots=items.map(it=>adv(it.d)), blankW=blank?Math.max(adv(blank),48):0;
+  // add room for barlines
+  let t=0;const barAfter=[];items.forEach((it,i)=>{t+=it.d;barAfter.push(t%barLen===0&&i<items.length-1&&!(blank&&false))});
+  const raw=slots.reduce((a,b)=>a+b,0)+blankW+barAfter.filter(Boolean).length*14;
+  const k=(width-left-18)/raw;const xs=[];let x=left+8;
+  let s=`<svg viewBox="0 0 ${width} ${H}" class="rhythm" style="width:100%;height:auto">`;
+  s+=`<line x1="6" x2="${width-6}" y1="${y}" y2="${y}" stroke="#7a8b95" stroke-width="1.3"/>`;
+  if(timeSig)s+=`<text x="22" y="${y-5}" text-anchor="middle" font-size="22" font-weight="700" font-family="Fredoka,sans-serif" fill="#24394a">${timeSig[0]}</text><text x="22" y="${y+19}" text-anchor="middle" font-size="22" font-weight="700" font-family="Fredoka,sans-serif" fill="#24394a">${timeSig[1]}</text>`;
+  items.forEach((it,i)=>{xs.push(x+4);x+=slots[i]*k;if(barAfter[i]){s+=`<line x1="${x}" x2="${x}" y1="${y-16}" y2="${y+16}" stroke="#24394a" stroke-width="1.6"/>`;x+=14*k}});
+  if(blank){const bw=blankW*k-6;s+=`<rect x="${x}" y="${y-34}" width="${bw}" height="46" rx="8" fill="#fff4cc" stroke="#ffc94d" stroke-width="2" stroke-dasharray="5 4"/><text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="22" font-weight="700" font-family="Fredoka,sans-serif" fill="#e09a00">?</text>`}
+  s+=`<line x1="${width-6}" x2="${width-6}" y1="${y-16}" y2="${y+16}" stroke="#24394a" stroke-width="2.4"/>`;
+  // beaming: consecutive eighths/sixteenths (not rests) inside the same beat
+  const groups=[];let cur=[],curBeat=-1;t=0;
+  items.forEach((it,i)=>{const ok=!it.rest&&BASE[it.d].v<=2&&Math.floor(t/beat)===Math.floor((t+it.d-1)/beat),b=Math.floor(t/beat);
+    if(ok&&b===curBeat)cur.push(i);else{if(cur.length>1)groups.push(cur);cur=ok?[i]:[];curBeat=ok?b:-1}t+=it.d});
+  if(cur.length>1)groups.push(cur);
+  const inG=new Set(groups.flat()),st=y-31;
+  items.forEach((it,i)=>{s+=`<g class="rn" data-i="${i}">`+noteGlyph(it.d,xs[i],y,{rest:it.rest,color:colors[i]||'#24394a',flags:!inG.has(i),stemTop:st})+'</g>'});
+  groups.forEach(g=>{const X=i=>xs[i]+6;
+    s+=`<line x1="${X(g[0])}" x2="${X(g[g.length-1])}" y1="${st+2}" y2="${st+2}" stroke="#24394a" stroke-width="4.5"/>`;
+    g.forEach((i,j)=>{if(BASE[items[i].d].v!==1)return;const nxt=g[j+1],prv=g[j-1];
+      if(nxt!==undefined&&BASE[items[nxt].d].v===1)s+=`<line x1="${X(i)}" x2="${X(nxt)}" y1="${st+9}" y2="${st+9}" stroke="#24394a" stroke-width="4.5"/>`;
+      else if(!(prv!==undefined&&BASE[items[prv].d].v===1)){const dir=nxt!==undefined?1:-1;s+=`<line x1="${X(i)}" x2="${X(i)+dir*9}" y1="${st+9}" y2="${st+9}" stroke="#24394a" stroke-width="4.5"/>`}})});
+  return {svg:s+'</svg>',xs};
+}
+
+/* ===================== AUDIO (Web Audio, no files) ===================== */
+let AC=null;
+function audio(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function click(t,accent=false){const a=audio(),o=a.createOscillator(),g=a.createGain();o.frequency.value=accent?1600:1050;o.type='square';
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(accent?0.35:0.22,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.06)}
+function wood(t,vol=0.5){const a=audio(),o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(520,t+0.08);
+  f.type='bandpass';f.frequency.value=900;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.13);o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.15)}
+function ding(ok){const a=audio(),t=a.currentTime;(ok?[660,880]:[300,240]).forEach((fr,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fr;
+  g.gain.setValueAtTime(0.0001,t+i*0.09);g.gain.exponentialRampToValueAtTime(0.18,t+i*0.09+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.09+0.22);o.connect(g);g.connect(a.destination);o.start(t+i*0.09);o.stop(t+i*0.09+0.25)})}
+let soundOn=store.get('sound',true);
+
+/* score helper used by every drill */
+function scorer(prefix){return{right:0,total:0,streak:0,
+  mark(ok){this.total++;if(ok){this.right++;this.streak++}else this.streak=0;
+    if(soundOn)try{ding(ok)}catch(e){}
+    $(prefix+'Score').textContent=`✓ ${this.right}/${this.total}`+(this.streak>=3?` · 🔥 ${this.streak} in a row`:'')}}}
+function answerButtons(box,opts,correct,onDone,{html=false}={}){
+  box.innerHTML='';let tried=false;
+  opts.forEach(o=>{const b=document.createElement('button');b.className='opt';if(html)b.innerHTML=o.html;else b.textContent=o.label;
+    b.onclick=e=>{if(b.disabled)return;const ok=o.key===correct;
+      if(ok){[...box.children].forEach(c=>c.disabled=true);b.classList.add('right');burst(e.clientX,e.clientY)}
+      else{b.classList.add('wrong');b.disabled=true}
+      onDone(ok,tried);if(!ok)tried=true};
+    box.appendChild(b)});
+}
+const FR={0.25:'¼',0.5:'½',0.75:'¾',1:'1',1.5:'1½',2:'2',2.5:'2½',3:'3',4:'4',6:'6',0.333:'⅓',0.667:'⅔'};
+const fmt=v=>{const k=Object.keys(FR).find(x=>Math.abs(x-v)<0.01);return k?FR[k]:String(+v.toFixed(2))};
+
+/* ===================== 🎼 BASS CLEF ===================== */
+const LETTERS='GABCDEF'; // bass clef bottom line = G
+const noteName=p=>LETTERS[((p%7)+7)%7];
+const BC_RANGES={lines:[0,2,4,6,8],spaces:[1,3,5,7],staff:[0,1,2,3,4,5,6,7,8],ledger:[-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12]};
+let bcRange='staff',bcPos=null,bcLast=null;const bcS=scorer('bc');
+function bcNext(){
+  const pool=BC_RANGES[bcRange];do{bcPos=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&bcPos===bcLast);bcLast=bcPos;
+  $('bcStaff').innerHTML=staffSVG({clef:'bass',notes:[bcPos],width:200,noteX:130});
+  $('bcWhy').className='why';$('bcNextBtn').style.display='none';
+  const box=$('bcKeys');box.innerHTML='';let tried=false;
+  'ABCDEFG'.split('').forEach(L=>{const b=document.createElement('button');b.className='key';b.textContent=L;
+    b.onclick=e=>{if(b.disabled)return;const ok=L===noteName(bcPos);
+      if(!tried)bcS.mark(ok);tried=true;
+      if(ok){[...box.children].forEach(c=>c.disabled=true);b.classList.add('right');burst(e.clientX,e.clientY);
+        $('bcStaff').innerHTML=staffSVG({clef:'bass',notes:[bcPos],width:200,noteX:130,noteColor:'#27a06f'});
+        $('bcWhy').innerHTML='✅ <b>'+L+'</b>. '+bcTip(bcPos);$('bcWhy').classList.add('show');
+        if($('bcAuto').classList.contains('on'))setTimeout(bcNext,700);else $('bcNextBtn').style.display='inline-block'}
+      else{b.classList.add('wrong');b.disabled=true;$('bcWhy').innerHTML='💡 Not '+L+'. '+bcHint(bcPos);$('bcWhy').classList.add('show')}};
+    box.appendChild(b)});
+}
+function bcTip(p){
+  if(p===10)return 'That’s <b>middle C</b>, one ledger line above the bass staff.';
+  if(p>=0&&p<=8&&p%2===0)return `Lines (bottom to top) G B D F A: <b>G</b>ood <b>B</b>oys <b>D</b>o <b>F</b>ine <b>A</b>lways. This is line ${p/2+1}.`;
+  if(p>0&&p<8)return `Spaces (bottom to top) A C E G: <b>A</b>ll <b>C</b>ows <b>E</b>at <b>G</b>rass. This is space ${(p+1)/2}.`;
+  return p>8?'Above the staff: keep counting up the alphabet from the top line A (A → B → C…).':'Below the staff: count DOWN the alphabet from the bottom line G (G → F → E…).'}
+function bcHint(p){
+  if(p>=0&&p<=8&&p%2===0)return 'It’s on a LINE. Lines: Good Boys Do Fine Always.';
+  if(p>0&&p<8)return 'It’s in a SPACE. Spaces: All Cows Eat Grass.';
+  return p>8?'Start at the top line (A) and count up one letter for each line and space.':'Start at the bottom line (G) and count down one letter for each line and space.'}
+pills($('bcRanges'),[['lines','Lines'],['spaces','Spaces'],['staff','Whole staff'],['ledger','+ Ledger lines']],'staff',v=>{bcRange=v;bcNext()});
+$('bcNextBtn').onclick=bcNext;$('bcAuto').onclick=()=>$('bcAuto').classList.toggle('on');
+
+/* ===================== ⏱️ METER & BEATS ===================== */
+// beat & division sizes in 16ths
+const METERS={
+ '2/4':{n:2,d:4,beats:2,beat:4,div:2,type:'simple',feel:'duple'},
+ '3/4':{n:3,d:4,beats:3,beat:4,div:2,type:'simple',feel:'triple'},
+ '4/4':{n:4,d:4,beats:4,beat:4,div:2,type:'simple',feel:'quadruple'},
+ '2/2':{n:2,d:2,beats:2,beat:8,div:4,type:'simple',feel:'duple'},
+ '3/8':{n:3,d:8,beats:3,beat:2,div:1,type:'simple',feel:'triple'},
+ '6/8':{n:6,d:8,beats:2,beat:6,div:2,type:'compound',feel:'duple'},
+ '9/8':{n:9,d:8,beats:3,beat:6,div:2,type:'compound',feel:'triple'},
+ '12/8':{n:12,d:8,beats:4,beat:6,div:2,type:'compound',feel:'quadruple'},
+};
+const SIMPLE=['2/4','3/4','4/4','2/2','3/8'],COMP=['6/8','9/8','12/8'],ALLM=Object.keys(METERS);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const tsHTML=m=>`<span class="ts"><b>${m.split('/')[0]}</b><b>${m.split('/')[1]}</b></span>`;
+const divText=M=>`${M.type==='compound'?3:2} ${NAME[M.div]} notes`;
+const MQ=[
+ // beats per measure
+ ()=>{const m=pick(ALLM),M=METERS[m];return{t:'ts',q:`How many beats are in each measure of ${tsHTML(m)}?`,a:String(M.beats),opts:['2','3','4','6','9','12'],
+   why:M.type==='simple'?`Simple meter: the top number IS the number of beats → ${M.beats}.`:`Compound meter: divide the top number by 3 → ${M.n} ÷ 3 = ${M.beats} beats (each beat is a dotted quarter).`}},
+ // which note gets the beat
+ ()=>{const m=pick(ALLM),M=METERS[m];return{t:'ts',q:`In ${tsHTML(m)}, which note gets ONE beat?`,a:NAME[M.beat],glyph:true,opts:['whole','half','dotted half','quarter','dotted quarter','eighth'],
+   why:M.type==='simple'?`The bottom number ${M.d} stands for the ${NAME[16/M.d]} note, so the <b>${NAME[M.beat]}</b> note gets one beat.`:`In compound meter the beat is a DOTTED quarter (= 3 eighth notes), so 6/8 feels like 2 big beats.`}},
+ // division of the beat
+ ()=>{const m=pick(ALLM),M=METERS[m];return{t:'div',q:`In ${tsHTML(m)}, each beat DIVIDES into…`,a:divText(M),opts:['2 eighth notes','3 eighth notes','2 quarter notes','2 sixteenth notes','3 quarter notes'],
+   why:M.type==='simple'?`Simple meter: each beat divides into 2. The ${NAME[M.beat]} note splits into 2 ${NAME[M.div]} notes.`:`Compound meter: each beat divides into 3. A dotted quarter splits into 3 eighth notes.`}},
+ // simple or compound
+ ()=>{const m=pick(ALLM),M=METERS[m];return{t:'ts',q:`Is ${tsHTML(m)} simple or compound meter?`,a:M.type==='simple'?'Simple (beat divides into 2)':'Compound (beat divides into 3)',opts:['Simple (beat divides into 2)','Compound (beat divides into 3)'],
+   why:`Top numbers 6, 9 and 12 are compound. ${m} is ${M.type}.`}},
+ // duple / triple / quadruple
+ ()=>{const m=pick(ALLM),M=METERS[m];return{t:'ts',q:`${tsHTML(m)} is ___ meter.`,a:`${M.type} ${M.feel}`,opts:[`${M.type} duple`,`${M.type} triple`,`${M.type} quadruple`,`${M.type==='simple'?'compound':'simple'} ${M.feel}`],
+   why:`${M.beats} beats per measure = ${M.feel}; beat divides into ${M.type==='simple'?2:3} = ${M.type}.`}},
+ // beat value of a note or rest in a simple meter
+ ()=>{const m=pick(['4/4','4/4','3/4','2/4','2/2','3/8']),M=METERS[m];const rest=Math.random()<0.3;
+   const ds=[16,12,8,6,4,3,2,1].filter(d=>d<=M.n*16/M.d&&[0.25,0.5,0.75,1,1.5,2,3,4].some(v=>Math.abs(d/M.beat-v)<1e-6)&&(!rest||[16,8,4,2,1,12,6].includes(d)));
+   const d=pick(ds),v=d/M.beat,others=[0.25,0.5,1,1.5,2,3,4].filter(x=>Math.abs(x-v)>1e-6);
+   return{t:'val',d,rest,q:`In ${tsHTML(m)}, how many beats does this ${NAME[d]} ${rest?'rest':'note'} get?`,a:fmt(v),opts:[fmt(v),...shuffle(others).slice(0,3).map(fmt)],
+   why:`In ${m} the ${NAME[M.beat]} note = 1 beat. A ${NAME[d]} ${rest?'rest':'note'} is ${fmt(v)} of those → <b>${fmt(v)} beat${v===1?'':'s'}</b>.`+(BASE[d].dot?' (A dot adds half the note’s value.)':'')}},
+ // equivalence
+ ()=>{const [big,small]=pick([[16,4],[16,8],[8,4],[8,2],[4,2],[4,1],[2,1],[12,4],[6,2],[6,1],[16,2],[8,1],[12,2]]);const v=big/small;
+   return{t:'eq',q:`How many ${NAME[small]} notes equal one ${NAME[big]} note?`,a:String(v),opts:[...new Set([String(v),String(v*2),String(Math.max(1,v/2)),String(v+1),String(v+2)])].slice(0,4),
+   why:`A ${NAME[big]} = ${big} sixteenths and a ${NAME[small]} = ${small} sixteenths → ${big} ÷ ${small} = <b>${v}</b>.`}},
+ // dots
+ ()=>{const [d,base]=pick([[12,8],[6,4],[3,2]]);return{t:'dot',q:`In 4/4, a dotted ${NAME[base]} note is worth how many beats?`,a:fmt(d/4),opts:[fmt(d/4),fmt(base/4),fmt(base/4*2),fmt(base/4+1)].filter((x,i,a)=>a.indexOf(x)===i),
+   why:`A dot adds half the note’s value: ${fmt(base/4)} + ${fmt(base/8)} = <b>${fmt(d/4)}</b>.`}},
+ // counting syllables
+ ()=>pick([{t:'count',q:'How do you count eighth notes in 4/4?',a:'1 & 2 & 3 & 4 &',opts:['1 & 2 & 3 & 4 &','1 e & a 2 e & a…','1 2 3 4','1 la li 2 la li'],why:'Each beat splits into 2: the number on the beat, "&" on the second half.'},
+   {t:'count',q:'How do you count sixteenth notes in one beat?',a:'1 e & a',opts:['1 e & a','1 &','1 la li','1 2 3 4'],why:'Each beat splits into 4: "1 e & a".'},
+   {t:'count',q:'What does the TOP number of a time signature tell you (in simple meter)?',a:'How many beats are in each measure',opts:['How many beats are in each measure','Which note gets one beat','How fast to play','How many measures are in the song'],why:'Top = how many; bottom = what kind of note gets the beat.'},
+   {t:'count',q:'What does the BOTTOM number of a time signature tell you?',a:'Which note value gets the beat',opts:['Which note value gets the beat','How many beats in a measure','The tempo','The key'],why:'4 = quarter note, 2 = half note, 8 = eighth note.'},
+   {t:'count',q:'Which time signature is also called "common time"?',a:'4/4',opts:['4/4','2/2','3/4','6/8'],why:'Common time (C) = 4/4. Cut time (₵) = 2/2.'}]),
+];
+let mqCur=null;const mqS=scorer('mq');
+function mqNext(){
+  mqCur=pick(MQ)();const c=mqCur;
+  $('mqQ').innerHTML=c.q;$('mqVis').innerHTML=c.t==='val'?glyphSVG(c.d,c.rest,70,70):'';
+  $('mqWhy').className='why';$('mqNextBtn').style.display='none';
+  const opts=shuffle([...new Set([c.a,...shuffle(c.opts.filter(o=>o!==c.a)).slice(0,3)])]);
+  const D={whole:16,'dotted half':12,half:8,'dotted quarter':6,quarter:4,eighth:2};
+  answerButtons($('mqOpts'),opts.map(o=>({key:o,label:o,html:c.glyph?`${glyphSVG(D[o],false,40,44)}<span>${o}</span>`:o})),c.a,(ok,tried)=>{
+    if(!tried)mqS.mark(ok);$('mqWhy').innerHTML=(ok?'✅ <b>Yes!</b> ':'💡 <b>Not quite.</b> ')+c.why;$('mqWhy').classList.add('show');if(ok)$('mqNextBtn').style.display='inline-block'},{html:true});
+}
+$('mqNextBtn').onclick=mqNext;
+
+/* ===================== 🧱 COMPLETE THE BAR ===================== */
+const CB_METERS={'4/4':{cap:16,beat:4,unit:4,unitName:'beats'},'3/4':{cap:12,beat:4,unit:4,unitName:'beats'},'2/4':{cap:8,beat:4,unit:4,unitName:'beats'},'6/8':{cap:12,beat:6,unit:2,unitName:'eighth notes'}};
+let cbMeterSel='mix',cbRestMode=false,cbCur=null;const cbS=scorer('cb');
+function cbMake(){
+  const m=cbMeterSel==='mix'?pick(Object.keys(CB_METERS)):cbMeterSel,M=CB_METERS[m];
+  const singles=[16,12,8,6,4,3,2].filter(d=>d<M.cap&&(m!=='6/8'||[12,6,4,2].includes(d)));
+  const rest=cbRestMode||Math.random()<0.2;
+  const r=pick(rest?singles.filter(d=>[8,4,2,12,6].includes(d)):singles);
+  // fill the bar up to cap - r with sensible notes, aligned so beats read clearly
+  const items=[];let t=0;const target=M.cap-r;
+  const choices=m==='6/8'?[6,4,2,2,6,12]:[4,4,8,2,2,12,6,1];
+  let guard=0;
+  while(t<target&&guard++<50){const left=target-t;
+    let opts=choices.filter(d=>d<=left);if(m!=='6/8'&&left%4===2)opts=opts.filter(d=>d===2);if(left%2===1)opts=[1];
+    let d=pick(opts);if(d===2&&left>=4&&m!=='6/8'&&t%4===0){items.push({d:2},{d:2});t+=4;continue}
+    if(d===1){items.push({d:1});t+=1;continue}
+    items.push({d});t+=d}
+  if(t!==target)return cbMake();
+  const others=shuffle([16,12,8,6,4,3,2,1].filter(d=>d!==r&&d<=M.cap)).slice(0,3);
+  return{m,M,items,r,rest,opts:shuffle([r,...others])};
+}
+function cbNext(){
+  cbCur=cbMake();const {m,M,items,r,rest}=cbCur;
+  $('cbBar').innerHTML=rhythmSVG(items,{beat:M.beat,barLen:M.cap*2,width:340,blank:r,timeSig:m.split('/')}).svg;
+  $('cbQ').innerHTML=`Which ${rest?'<b>rest</b>':'<b>note</b>'} completes this measure of ${tsHTML(m)}?`;
+  $('cbWhy').className='why';$('cbNextBtn').style.display='none';
+  answerButtons($('cbOpts'),cbCur.opts.map(d=>({key:d,html:`${glyphSVG(d,rest,44,50)}<span>${NAME[d]}${rest?' rest':''}</span>`})),r,(ok,tried)=>{
+    if(!tried)cbS.mark(ok);
+    const have=items.reduce((a,b)=>a+b.d,0),u=M.unit,f=x=>fmt(x/u);
+    const why=`${m} holds <b>${f(M.cap)} ${M.unitName}</b>. You already have ${items.map(it=>f(it.d)).join(' + ')} = ${f(have)}. You need <b>${f(r)}</b> more → a <b>${NAME[r]} ${rest?'rest':'note'}</b>.`;
+    $('cbWhy').innerHTML=(ok?'✅ <b>Yes!</b> ':'💡 <b>Not quite.</b> ')+why;$('cbWhy').classList.add('show');
+    if(ok){$('cbBar').innerHTML=rhythmSVG([...items,{d:r,rest}],{beat:M.beat,barLen:M.cap*2,width:340,timeSig:m.split('/'),colors:[...items.map(()=>null),'#27a06f']}).svg;$('cbNextBtn').style.display='inline-block'}},{html:true});
+}
+pills($('cbMeters'),[['mix','🎲 Mixed'],['4/4','4/4'],['3/4','3/4'],['2/4','2/4'],['6/8','6/8']],'mix',v=>{cbMeterSel=v;cbNext()});
+pills($('cbKinds'),[['notes','Notes (some rests)'],['rests','Rests only']],'notes',v=>{cbRestMode=v==='rests';cbNext()});
+$('cbNextBtn').onclick=cbNext;
+
+/* ===================== 🥁 RHYTHM TAP ===================== */
+const BLOCKS={
+ 1:[[{d:4}],[{d:4}],[{d:8}],[{d:4,rest:true}],[{d:16}]],
+ 2:[[{d:4}],[{d:2},{d:2}],[{d:2},{d:2}],[{d:8}],[{d:4,rest:true}],[{d:12}],[{d:2,rest:true},{d:2}]],
+ 3:[[{d:4}],[{d:2},{d:2}],[{d:6},{d:2}],[{d:1},{d:1},{d:1},{d:1}],[{d:2},{d:1},{d:1}],[{d:1},{d:1},{d:2}],[{d:8}],[{d:4,rest:true}],[{d:2,rest:true},{d:2}],[{d:3},{d:1}]],
+};
+let rtLevel=1,rtMeter='4/4',rtBpm=store.get('bpm',72),rtItems=[],rtState='idle',rtTaps=[],rtT0=0,rtRAF=0,rtRes=null,rtMetro=true;
+function rtMake(){
+  const beats=rtMeter==='3/4'?3:4,bar=beats*4;let items=[];
+  for(let b=0;b<2;b++){let t=0;while(t<bar){const left=bar-t;
+    const ok=BLOCKS[rtLevel].filter(bl=>{const len=bl.reduce((a,x)=>a+x.d,0);return len<=left&&(len!==16||t===0)&&(len!==12||t%4===0)&&(len!==8||t%8===0||rtMeter==='3/4')&&(len!==6||t%4===0)});
+    const bl=pick(ok);items.push(...bl.map(x=>({...x})));t+=bl.reduce((a,x)=>a+x.d,0)}}
+  if(items.filter(x=>!x.rest).length<3||items[0].rest)return rtMake();
+  return items;
+}
+function rtDraw(colors=[]){$('rtStaff').innerHTML=rhythmSVG(rtItems,{beat:4,barLen:(rtMeter==='3/4'?3:4)*4,width:360,colors,timeSig:rtMeter.split('/')}).svg+'';}
+function rtNew(){rtStop();rtItems=rtMake();rtRes=null;rtDraw();$('rtMsg').innerHTML='Press <b>▶ Listen</b> to hear it, then <b>🥁 Tap it!</b> Tap the big pad (or the space bar) on every note. Rests = no tap.';$('rtCount').textContent=''}
+function rtTimes(){const sec16=60/rtBpm/4;let t=0;const on=[];rtItems.forEach(it=>{if(!it.rest)on.push({t:t*sec16,i:rtItems.indexOf(it)});t+=it.d});return{on,len:t*sec16,sec16}}
+function rtStart(mode){
+  audio();rtStop();rtState=mode;rtTaps=[];rtRes=null;rtDraw();
+  const beat=60/rtBpm,beats=rtMeter==='3/4'?3:4,start=AC.currentTime+0.25,ps=start+beats*beat,{on,len}=rtTimes();
+  rtT0=ps;
+  for(let k=0;k<beats;k++)click(start+k*beat,k===0);
+  const nb=Math.round(len/beat);if(rtMetro)for(let k=0;k<nb;k++)click(ps+k*beat,k%beats===0);
+  if(mode==='listen')on.forEach(o=>wood(ps+o.t));
+  const end=ps+len+beat*0.6;
+  const tick=()=>{const now=AC.currentTime;
+    if(now<ps){const k=Math.floor((now-start)/beat);$('rtCount').textContent=k>=0?['1…','2…','3…','4…'].slice(0,beats)[k]||'':'';}
+    else $('rtCount').textContent=mode==='tap'?'🥁 Tap!':'🎧';
+    // playhead: color the note currently sounding
+    const el=now-ps;const cur=on.filter(o=>o.t<=el+0.02).pop();
+    document.querySelectorAll('#rtStaff .rn').forEach(g=>g.classList.toggle('now',cur&&+g.dataset.i===cur.i&&el<len));
+    if(now<end)rtRAF=requestAnimationFrame(tick);else{rtState==='tap'?rtJudge():null;rtState='idle';$('rtCount').textContent='';document.querySelectorAll('#rtStaff .rn').forEach(g=>g.classList.remove('now'))}};
+  rtRAF=requestAnimationFrame(tick);
+  $('rtMsg').innerHTML=mode==='tap'?'Count-in… then tap every note!':'Listen to the count-in, then the rhythm.';
+}
+function rtStop(){cancelAnimationFrame(rtRAF);rtState='idle'}
+function rtTap(){if(rtState!=='tap')return;const t=AC.currentTime-rtT0;rtTaps.push(t);wood(AC.currentTime,0.25);
+  const pad=$('rtPad');pad.classList.remove('hit');void pad.offsetWidth;pad.classList.add('hit')}
+function rtJudge(){
+  const {on}=rtTimes(),beat=60/rtBpm,tol=Math.max(0.09,Math.min(0.16,beat*0.2));
+  const taps=rtTaps.filter(t=>t>-tol),used=new Set();let hit=0,off=[];const colors=[];
+  on.forEach(o=>{let best=-1,bd=1e9;taps.forEach((t,k)=>{if(used.has(k))return;const d=Math.abs(t-o.t);if(d<bd){bd=d;best=k}});
+    if(best>=0&&bd<=tol){used.add(best);hit++;off.push(taps[best]-o.t);colors[o.i]='#27a06f'}else colors[o.i]='#e2566a'});
+  const extra=taps.length-used.size,n=on.length;rtDraw(colors);
+  const avg=off.length?off.reduce((a,b)=>a+b,0)/off.length:0;
+  const tend=Math.abs(avg)<0.03?'Your timing was centered. Nice!':avg<0?'You tended to tap a little <b>early</b>.':'You tended to tap a little <b>late</b>.';
+  const perfect=hit===n&&extra===0;
+  $('rtMsg').innerHTML=(perfect?'🏆 <b>Perfect!</b> ':hit>=n-1&&extra<=1?'🌟 <b>So close!</b> ':'💪 ')+`<b>${hit}/${n}</b> notes on time`+(extra?` · ${extra} extra tap${extra>1?'s':''}`:'')+`. ${hit?tend:''} Green = on time, red = missed.`;
+  rtS.mark(perfect);if(perfect){const r=$('rtPad').getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>burst(r.left+r.width/2,r.top),i*200)}
+}
+const rtS=scorer('rt');
+pills($('rtLevels'),[[1,'Level 1: quarter, half, whole, rests'],[2,'Level 2: + eighths & dotted half'],[3,'Level 3: + sixteenths & dotted quarter']],1,v=>{rtLevel=+v;rtNew()});
+pills($('rtMeters'),[['4/4','4/4'],['3/4','3/4']],'4/4',v=>{rtMeter=v;rtNew()});
+$('rtBpm').value=rtBpm;$('rtBpmVal').textContent=rtBpm;$('rtBpm').oninput=()=>{rtBpm=+$('rtBpm').value;$('rtBpmVal').textContent=rtBpm;store.set('bpm',rtBpm)};
+$('rtListen').onclick=()=>rtStart('listen');$('rtGo').onclick=()=>rtStart('tap');$('rtNew').onclick=rtNew;
+$('rtMetroBtn').onclick=()=>{rtMetro=!rtMetro;$('rtMetroBtn').classList.toggle('on',rtMetro);$('rtMetroBtn').textContent=rtMetro?'🔔 Metronome: on':'🔕 Metronome: off'};
+$('rtPad').addEventListener('pointerdown',e=>{e.preventDefault();rtTap()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('tap').classList.contains('on')){e.preventDefault();if(!e.repeat)rtTap()}});
+
+/* ===================== 🔑 KEY SIGNATURES ===================== */
+const KEYS={sharp:{maj:['C','G','D','A','E','B','F♯','C♯'],min:['A','E','B','F♯','C♯','G♯','D♯','A♯']},flat:{maj:['C','F','B♭','E♭','A♭','D♭','G♭','C♭'],min:['A','D','G','C','F','B♭','E♭','A♭']}};
+const ORDER={sharp:['F','C','G','D','A','E','B'],flat:['B','E','A','D','G','C','F']};
+let ksMode='maj',ksMax=4,ksClef='bass',ksCur=null;const ksS=scorer('ks');
+const sig=(type,n)=>n===0?'no sharps or flats':`${n} ${type==='sharp'?'sharp':'flat'}${n>1?'s':''}`;
+function ksMake(){
+  const kind=ksMode==='both'?pick(['maj','min']):ksMode;
+  const type=pick(['sharp','flat']),n=Math.floor(Math.random()*(ksMax+1));
+  const name=KEYS[type][kind][n]+(kind==='maj'?' major':' minor');
+  const pool=[];['sharp','flat'].forEach(tp=>KEYS[tp][kind].forEach((k,i)=>{if(i<=ksMax)pool.push(k+(kind==='maj'?' major':' minor'))}));
+  const qt=pick(['name','name','name','count','rel']);
+  const maj=KEYS[type].maj[n],min=KEYS[type].min[n],acc=ORDER[type].slice(0,n);
+  let tip='';
+  if(n===0)tip=`No sharps or flats = <b>C major</b> / <b>A minor</b>.`;
+  else if(type==='sharp')tip=`Last sharp is ${acc[n-1]}♯ → go up a half step → <b>${maj} major</b>.`;
+  else tip=n===1?`One flat (B♭) = <b>F major</b>. Just memorize this one!`:`The second-to-last flat names the key: ${acc[n-2]}♭ → <b>${maj} major</b>.`;
+  tip+=` Its relative minor (3 half steps down) is <b>${min} minor</b>.`;
+  if(qt==='name')return{show:true,type,n,q:`Name this <b>${kind==='maj'?'MAJOR':'MINOR'}</b> key signature.`,a:name,opts:pool,why:tip+(n?` Order of ${type}s: ${ORDER[type].join(' ')}.`:'')};
+  if(qt==='count'){const a=sig(type,n),opts=[a,sig(type,Math.min(7,n+1)),sig(type,Math.max(0,n-1)),sig(type==='sharp'?'flat':'sharp',n||1),sig(type,Math.min(7,n+2))];
+    return{show:false,type,n,q:`How many sharps or flats are in <b>${name}</b>?`,a,opts,why:tip}}
+  if(kind==='maj')return{show:false,type,n,q:`What is the <b>relative minor</b> of ${maj} major?`,a:min+' minor',opts:KEYS.sharp.min.concat(KEYS.flat.min).slice(0,ksMax+9).map(k=>k+' minor'),why:`Count down 3 half steps (or go to the 6th note of the scale) from ${maj}: <b>${min} minor</b>. They share ${sig(type,n)}.`};
+  return{show:false,type,n,q:`What is the <b>relative major</b> of ${min} minor?`,a:maj+' major',opts:KEYS.sharp.maj.concat(KEYS.flat.maj).map(k=>k+' major'),why:`Count UP 3 half steps from ${min}: <b>${maj} major</b>. They share ${sig(type,n)}.`};
+}
+function ksNext(){
+  ksCur=ksMake();const c=ksCur;
+  $('ksStaff').innerHTML=c.show?staffSVG({clef:ksClef,key:{type:c.type,n:c.n},width:220,notes:[]}):'';
+  $('ksQ').innerHTML=c.q;$('ksWhy').className='why';$('ksNextBtn').style.display='none';
+  const opts=shuffle([c.a,...shuffle([...new Set(c.opts)].filter(o=>o!==c.a)).slice(0,3)]);
+  answerButtons($('ksOpts'),opts.map(o=>({key:o,label:o})),c.a,(ok,tried)=>{if(!tried)ksS.mark(ok);
+    $('ksWhy').innerHTML=(ok?'✅ <b>Yes!</b> ':'💡 <b>Not quite.</b> ')+c.why;$('ksWhy').classList.add('show');
+    if(ok){if(!c.show)$('ksStaff').innerHTML=staffSVG({clef:ksClef,key:{type:c.type,n:c.n},width:220,notes:[]});$('ksNextBtn').style.display='inline-block'}});
+}
+pills($('ksModes'),[['maj','Major'],['min','Minor'],['both','Major + minor']],'maj',v=>{ksMode=v;ksNext()});
+pills($('ksRanges'),[[4,'Up to 4 ♯/♭'],[7,'All keys (up to 7)']],4,v=>{ksMax=+v;ksNext()});
+pills($('ksClefs'),[['bass','Bass clef'],['treble','Treble clef']],'bass',v=>{ksClef=v;ksNext()});
+$('ksNextBtn').onclick=ksNext;
+
+/* ===================== 📘 LEARN tab visuals ===================== */
+function learnDraw(){
+  $('lnLines').innerHTML=staffSVG({clef:'bass',notes:[0,2,4,6,8],labels:['G','B','D','F','A'],width:300,gap:40});
+  $('lnSpaces').innerHTML=staffSVG({clef:'bass',notes:[1,3,5,7],labels:['A','C','E','G'],width:300,gap:48});
+  $('lnMidC').innerHTML=staffSVG({clef:'bass',notes:[10],labels:['middle C'],width:200,noteX:120});
+  $('lnValues').innerHTML=[[16,'whole','4'],[12,'dotted half','3'],[8,'half','2'],[6,'dotted quarter','1½'],[4,'quarter','1'],[2,'eighth','½'],[1,'sixteenth','¼']].map(([d,n,b])=>
+    `<tr><td>${glyphSVG(d,false,40,46)}</td><td>${glyphSVG(d,true,40,46)}</td><td><b>${n}</b></td><td>${b}</td></tr>`).join('');
+  const keyRow=(type,i)=>`<tr><td>${i===0?'0':i+(type==='sharp'?' ♯':' ♭')}</td><td><b>${KEYS[type].maj[i]} major</b></td><td>${KEYS[type].min[i]} minor</td><td>${i?ORDER[type].slice(0,i).map(x=>x+(type==='sharp'?'♯':'♭')).join(' '):'none'}</td></tr>`;
+  $('lnKeys').innerHTML=[0,1,2,3,4,5,6,7].map(i=>keyRow('sharp',i)).join('')+[1,2,3,4,5,6,7].map(i=>keyRow('flat',i)).join('');
+  $('lnSharpEx').innerHTML=staffSVG({clef:'bass',key:{type:'sharp',n:7},width:220});
+  $('lnFlatEx').innerHTML=staffSVG({clef:'bass',key:{type:'flat',n:7},width:220});
+}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;store.set('sound',soundOn);$('soundBtn').textContent=soundOn?'🔔 Sounds: on':'🔕 Sounds: off'};
+$('soundBtn').textContent=soundOn?'🔔 Sounds: on':'🔕 Sounds: off';
+learnDraw();bcNext();mqNext();cbNext();rtNew();ksNext();
+
+</script>
+</body>
+</html>
