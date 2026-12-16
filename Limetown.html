@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limetown: Case Files</title>
+<meta name="description" content="Limetown podcast review: case notes and quizzes for each Season 1 episode, plus characters, themes and storytelling craft.">
+<meta name="marka-icon" content="📻">
+<meta name="marka-subject" content="English">
+<meta name="theme-color" content="#111013">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1916; --paper:#efe6d0; --paper2:#e4d8bb; --manila:#d9c08a; --manila2:#c8ab6d;
+  --night:#111013; --night2:#1b191e; --fog:#e9e3d6; --dim:#a9a197;
+  --red:#a3201a; --red2:#d4392f; --green:#2f6b3a; --amber:#e0b04a;
+  --type:"Courier Prime","Courier New",monospace; --stamp:"Special Elite","Courier New",monospace;
+  --head:"Bebas Neue","Impact","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--night); color:var(--fog); font-family:var(--type); font-size:17px; line-height:1.5;
+  min-height:100vh; -webkit-tap-highlight-color:transparent;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(163,32,26,.22), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(224,176,74,.08), transparent 55%);
+  background-attachment:fixed;
+}
+body::after{ /* scanlines */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode:overlay;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.redact:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+
+/* ---------- masthead ---------- */
+.mast{text-align:center;padding:26px 0 10px;position:relative}
+.onair{display:inline-flex;align-items:center;gap:8px;font-family:var(--stamp);font-size:13px;letter-spacing:.2em;color:var(--red2);
+  border:1px solid rgba(212,57,47,.5);padding:3px 10px;border-radius:3px}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);animation:blink 1.6s infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
+h1.logo{font-family:var(--head);font-weight:400;font-size:clamp(54px,14.5vw,132px);letter-spacing:.12em;padding-left:.12em;line-height:.9;margin:14px 0 4px;
+  color:var(--fog);text-shadow:0 0 1px #fff,0 0 22px rgba(233,227,214,.18);animation:flick 7s infinite}
+@keyframes flick{0%,93%,100%{opacity:1}94%{opacity:.55}95%{opacity:1}97%{opacity:.7}}
+.tag{font-family:var(--stamp);color:var(--dim);font-size:15px;margin:0}
+.tag b{color:var(--fog);font-weight:400}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:34px;margin:16px auto 6px}
+.wave span{width:3px;background:var(--red2);border-radius:2px;opacity:.85;animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.meta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:6px}
+.meta b{color:var(--amber);font-weight:700}
+
+/* ---------- section labels ---------- */
+.label{font-family:var(--head);letter-spacing:.18em;font-size:22px;color:var(--fog);margin:34px 0 12px;display:flex;align-items:center;gap:12px}
+.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(233,227,214,.35),transparent)}
+.label small{font-family:var(--type);font-size:13px;letter-spacing:0;color:var(--dim)}
+
+/* ---------- folder grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px 16px}
+.folder{position:relative;text-align:left;border:0;padding:0;background:none;margin-top:20px;transition:transform .18s}
+.folder:hover{transform:translateY(-3px) rotate(-.4deg)}
+.folder .tab{position:absolute;top:-22px;z-index:1;left:14px;background:var(--manila2);color:var(--ink);font-family:var(--stamp);font-size:12px;letter-spacing:.12em;
+  padding:3px 12px 2px;border-radius:6px 6px 0 0}
+.folder .body{display:block;background:linear-gradient(170deg,var(--manila),var(--manila2));color:var(--ink);border-radius:2px 8px 8px 8px;padding:16px 16px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 0 40px rgba(120,80,20,.18);min-height:150px;position:relative;overflow:hidden}
+.folder .num{font-family:var(--head);font-size:44px;line-height:.9;color:rgba(28,25,22,.22);position:absolute;right:12px;top:8px}
+.folder .t{font-family:var(--head);font-size:30px;letter-spacing:.05em;line-height:1;display:block;margin-top:4px;padding-right:44px}
+.folder .s{display:block;font-size:14px;margin-top:6px;color:#3b342b}
+.folder .st{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700}
+.bar{flex:1;height:6px;background:rgba(28,25,22,.18);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.stampmini{position:absolute;right:-6px;bottom:14px;transform:rotate(-12deg);font-family:var(--stamp);font-size:14px;letter-spacing:.08em;
+  color:var(--red);border:2px solid var(--red);padding:2px 8px;border-radius:4px;opacity:.85;background:rgba(239,230,208,.35)}
+.folder.dark .body{background:linear-gradient(170deg,#3a2f2b,#251f1d);color:var(--fog)}
+.folder.dark .tab{background:#4a3c36;color:var(--fog)}
+.folder.dark .s{color:#cfc5b6}
+.folder.dark .num{color:rgba(233,227,214,.12)}
+.folder.dark .bar{background:rgba(233,227,214,.15)}
+.folder.dark .bar i{background:var(--red2)}
+.folder.dark .stampmini{color:var(--red2);border-color:var(--red2);background:rgba(0,0,0,.2)}
+.warn{font-size:13px;color:var(--amber);margin:-4px 0 10px}
+
+/* ---------- file view ---------- */
+.back{background:none;border:1px solid rgba(233,227,214,.25);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--fog)}
+.back:hover{border-color:var(--fog)}
+.filehead{margin:18px 0 14px}
+.filehead .k{font-family:var(--stamp);color:var(--red2);letter-spacing:.16em;font-size:13px}
+.filehead h2{font-family:var(--head);font-weight:400;font-size:clamp(40px,10vw,64px);letter-spacing:.06em;line-height:.95;margin:4px 0 6px}
+.filehead p{margin:0;color:var(--dim)}
+.tabs{display:flex;gap:8px;margin:16px 0 0}
+.tabs button{flex:1;border:0;padding:12px 8px;font-family:var(--head);letter-spacing:.1em;font-size:19px;white-space:nowrap;background:#2a262b;color:var(--dim);border-radius:8px 8px 0 0}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.paper{background:var(--paper);color:var(--ink);padding:22px 20px 26px;border-radius:0 0 8px 8px;position:relative;
+  box-shadow:0 14px 30px rgba(0,0,0,.5);
+  background-image:linear-gradient(rgba(28,25,22,.05) 1px,transparent 1px);background-size:100% 28px}
+.paper h3{font-family:var(--head);font-weight:400;letter-spacing:.12em;font-size:22px;margin:22px 0 8px;color:var(--red);border-bottom:2px dashed rgba(163,32,26,.35);padding-bottom:2px}
+.paper h3:first-child{margin-top:0}
+.paper ul{margin:0;padding-left:20px}
+.paper li{margin:6px 0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.person{background:#fffaf0;border:1px solid rgba(28,25,22,.15);padding:10px 12px;border-radius:4px;box-shadow:2px 3px 0 rgba(28,25,22,.12);transform:rotate(-.3deg)}
+.person:nth-child(even){transform:rotate(.4deg)}
+.person b{display:block;font-family:var(--stamp);font-weight:400;font-size:17px}
+.person span{font-size:14.5px}
+.redact{background:var(--ink);color:transparent;border-radius:2px;padding:0 3px;cursor:pointer;transition:background .25s,color .25s;user-select:none;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.redact.open{background:rgba(224,176,74,.38);color:var(--ink);user-select:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13.5px;color:#4a4238}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink)}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.think li{list-style:"? ";}
+.think{padding-left:22px}
+.go{display:block;width:100%;margin-top:24px;border:0;background:var(--red);color:#fff;font-family:var(--head);letter-spacing:.16em;font-size:24px;padding:14px;border-radius:8px;box-shadow:0 6px 0 #6b120e}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #6b120e}
+
+/* ---------- quiz ---------- */
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#4a4238;margin-bottom:8px}
+.tape{height:8px;background:rgba(28,25,22,.15);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.tape i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 10px,#7d1712 10px 14px);transition:width .3s}
+.qtext{font-size:20px;font-weight:700;line-height:1.35;margin:0 0 16px}
+.qkind{display:inline-block;font-family:var(--stamp);font-size:12px;letter-spacing:.14em;color:var(--red);border:1.5px solid var(--red);padding:1px 8px;border-radius:3px;margin-bottom:10px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid rgba(28,25,22,.3);background:#fffaf0;border-radius:8px;padding:12px 14px;font-size:16.5px;line-height:1.35;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .l{font-family:var(--stamp);flex:none;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.opt.right{border-color:var(--green);background:#e2efdf}
+.opt.wrong{border-color:var(--red);background:#f6dcd7}
+.opt[disabled]{cursor:default}
+.why{margin-top:16px;padding:12px 14px;border-left:5px solid var(--green);background:#fffaf0;border-radius:0 6px 6px 0;font-size:15.5px}
+.why.no{border-left-color:var(--red)}
+.why b{font-family:var(--stamp);font-weight:400;font-size:16px;display:block;margin-bottom:2px}
+.next{margin-top:16px;border:0;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:8px;font-family:var(--head);letter-spacing:.14em;font-size:20px;float:right}
+.clear{clear:both}
+.result{text-align:center;padding:10px 0}
+.bigstamp{display:inline-block;font-family:var(--stamp);font-size:clamp(30px,9vw,46px);letter-spacing:.08em;padding:6px 18px;border:5px double var(--red);color:var(--red);
+  transform:rotate(-8deg) scale(2.2);opacity:0;border-radius:6px;animation:stampin .45s .15s cubic-bezier(.2,1.6,.5,1) forwards;margin:16px 0 18px}
+.bigstamp.green{color:var(--green);border-color:var(--green)}
+@keyframes stampin{to{transform:rotate(-8deg) scale(1);opacity:.92}}
+.score{font-family:var(--head);font-size:64px;line-height:1;letter-spacing:.04em}
+.missed{text-align:left;margin-top:18px}
+.missed li{margin:8px 0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.row button{border:2px solid var(--ink);background:transparent;padding:10px 16px;border-radius:8px;color:var(--ink);font-size:15px}
+.row button.p{background:var(--ink);color:var(--paper)}
+.foot{text-align:center;color:#7d766d;font-size:12.5px;margin-top:40px}
+.foot button{background:none;border:0;color:#9c948a;text-decoration:underline;font-size:12.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bigstamp{opacity:.92;transform:rotate(-8deg)}}
+@media (max-width:480px){.label{flex-wrap:wrap;gap:2px 12px}.label::after{display:none}.label small{flex-basis:100%}body{font-size:16px}.paper{padding:18px 14px 22px}.qtext{font-size:18.5px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+/* ===================== CASE DATA =====================
+   Notes: [[text]] = redacted until tapped.
+   Each question: q, a (right answer), w (wrong answers), why (explanation), k (kind label, optional)
+*/
+const FILES = [
+{ id:"e1", kind:"ep", num:"01", title:"What We Know", sub:"The disappearance and the reporter",
+  summary:[
+    "About ten years ago, [[more than 300]] men, women and children vanished from Limetown, a [[neuroscience research facility]] with its own housing, in [[Tennessee]].",
+    "A vague [[911 call]] brought police to the gates, but the facility's [[security turned them away]].",
+    "After [[three days]] the site was opened. It was empty, except for a [[pyre]] holding the remains of lead researcher [[Oscar Totem]].",
+    "Investigations went nowhere. Reporter Lia Haddock of [[American Public Radio]] starts a series asking, once more, what happened.",
+    "Lia has a personal stake: her [[uncle Emile]] lived in Limetown and disappeared with everyone else.",
+    "Cliffhanger: a caller who says they are a [[survivor]] asks to meet Lia, [[alone]]."
+  ],
+  people:[["Lia Haddock","APR reporter and our narrator. Smart, stubborn, and personally connected to the case."],["Emile Haddock","Lia's uncle. A Limetown resident who vanished."],["Oscar Totem","Lead researcher. His remains were found on the pyre."]],
+  think:["Why does it matter that the reporter has a family connection to the mystery?","The show sounds like a real public-radio news program. How does that change the way you listen?"],
+  qs:[
+    {q:"Who is investigating the Limetown mystery?",a:"Lia Haddock, a reporter for American Public Radio",w:["An FBI agent working undercover","A former Limetown scientist","A Tennessee police detective"],why:"The whole season is Lia's radio investigation, told in her voice."},
+    {q:"What was Limetown?",a:"A neuroscience research facility with housing for the people who worked there",w:["A secret military base","An abandoned mining town","A private prison"],why:"Limetown was a self-contained brain-research facility where staff and their families lived."},
+    {q:"Roughly how many people disappeared from Limetown?",a:"More than 300",w:["About 30","About 3,000","Exactly 100"],why:"Over three hundred men, women and children vanished."},
+    {q:"In which state was Limetown?",a:"Tennessee",w:["Kentucky","Oregon","Maine"],why:"Limetown was in Tennessee."},
+    {q:"Why couldn't police get in right after the 911 call?",a:"The facility's security turned them away at the gates",w:["A flood washed out the only road","The town was under a quarantine order","Nobody reported anything for a month"],why:"Security blocked the police. The site wasn't opened for three days."},
+    {q:"What did investigators find when Limetown was finally opened?",a:"An empty town, except for a pyre with Oscar Totem's remains",w:["Hundreds of residents sound asleep","A message painted on every door","A hidden radio tower still broadcasting"],why:"Everyone was gone. The only trace was the pyre holding lead researcher Oscar Totem's remains."},
+    {q:"Why is this case personal for Lia?",a:"Her uncle Emile lived in Limetown and disappeared",w:["She grew up in Limetown","Her father designed the facility","She made the original 911 call"],why:"Emile, Lia's uncle, was among the missing. Remember him: he matters later."},
+    {k:"CRAFT",q:"The episode ends when a 'survivor' asks to meet Lia alone. What storytelling technique is this?",a:"A cliffhanger",w:["A flashback","A moral","Comic relief"],why:"Ending on an unresolved, suspenseful moment pulls listeners into the next episode. Limetown does this almost every time."},
+    {k:"THINK",q:"How does Lia's family connection affect the story?",a:"It raises the stakes and makes us wonder whether she can stay objective",w:["It proves she already knows the answer","It has no effect on the investigation","It makes her a suspect in the case"],why:"A personal stake makes Lia braver and more driven, but it can also cloud a reporter's judgment."}
+  ]},
+{ id:"e2", kind:"ep", num:"02", title:"Winona", sub:"The first survivor speaks",
+  summary:[
+    "Lia interviews [[Winona]], a survivor, the first interview ever with someone from Limetown.",
+    "Winona lived there with her [[husband]] and her daughter, [[Sylvia]].",
+    "She describes [[\"The Man We Were All There For\"]], who could copy test subjects' movements [[exactly]], as if he were inside their heads.",
+    "He sent her a message [[inside her mind]] telling her to [[go home]]. She calls that day [[\"The Panic.\"]]",
+    "When Lia guesses the Man was [[Oscar Totem]], Winona [[ends the interview]].",
+    "That night, a man [[bangs his head against Lia's motel door]], shouts a warning, and vanishes.",
+    "Bonus clip, \"A Quick Apology\": Lia apologizes for airing that recording. Police found [[a lot of blood but no body]]."
+  ],
+  people:[["Winona","Survivor and mother. Brave enough to talk, but scared of saying too much."],["Sylvia","Winona's daughter. Keep her name in mind."],["The Man We Were All There For","Unnamed person at the center of the experiments. Who is he?"]],
+  think:["Was it right for Lia to air the frightening motel recording? Why did she apologize?","Why might a survivor be afraid to tell the whole truth?"],
+  qs:[
+    {q:"Who is Winona?",a:"A Limetown survivor and the first one ever interviewed",w:["Lia's producer at APR","Oscar Totem's assistant","A police officer from the original case"],why:"Winona's interview is the first time a survivor has spoken publicly."},
+    {q:"Who lived with Winona in Limetown?",a:"Her husband and her daughter, Sylvia",w:["Her brother Emile","Her parents","Nobody; she lived alone"],why:"Winona had a husband and a daughter named Sylvia, who turns up again in the finale."},
+    {q:"What did Winona see 'The Man We Were All There For' do?",a:"Copy test subjects' movements exactly, as if he could read their minds",w:["Lift objects without touching them","Predict the weather days ahead","Speak every language fluently"],why:"He mirrored people's movements perfectly, an early hint at mind-to-mind connection."},
+    {q:"How did Winona get the message to go home?",a:"She heard it inside her mind",w:["A letter under her door","A siren and loudspeaker announcement","Her husband told her"],why:"The message came straight into her head, which tells us the experiments involve minds communicating."},
+    {q:"What does Winona call the day she was told to leave?",a:"The Panic",w:["The Quiet","The Fire","The Exodus"],why:"'The Panic' becomes the name everyone uses for the day Limetown emptied."},
+    {q:"What makes Winona end the interview?",a:"Lia guesses that the Man was Oscar Totem",w:["Lia asks about her daughter's school","The recorder's batteries die","Police knock on the door"],why:"Naming Oscar was too much. Notice how the wrong guess shuts the source down."},
+    {q:"What happens at Lia's motel that night?",a:"A man bangs his head against her door, shouts a warning, and disappears",w:["Her recordings are stolen","Winona comes back to say more","The power goes out across town"],why:"The scene is terrifying, and it shows that someone wants this story stopped."},
+    {k:"BONUS CLIP",q:"In 'A Quick Apology,' what did police find at the motel?",a:"A large amount of blood but no body",w:["A note signed 'the Man'","Nothing at all","Winona's car"],why:"Blood but no body: one more mystery with no clear answer."},
+    {k:"THINK",q:"Why did Lia apologize after airing the motel recording?",a:"Broadcasting a possibly injured man's frightening moment raised real ethical questions",w:["The recording turned out to be fake","Her boss was angry about the length","She had played the wrong file"],why:"A good reporter weighs the story against the harm it might do. Lia is still learning where that line is."}
+  ]},
+{ id:"e3", kind:"ep", num:"03", title:"Napoleon", sub:"The Reverend and the pig",
+  summary:[
+    "Lia speaks with [[the Reverend]], a preacher who volunteered for an experiment.",
+    "Devices linked him [[emotionally]] to a [[pig]] he named [[Napoleon]]. He felt what the pig felt.",
+    "After a [[false alarm]] traumatized the pig, the Reverend [[killed it]].",
+    "Then he felt an urge to [[attack himself]]. He was hospitalized and lost his position, and the implant went on to [[further trials]].",
+    "He refuses to say more. The [[next day]] he is killed by a [[drunk driver]].",
+    "A threatening caller reaches Lia at her [[mother's house]]. Her mother asks, [[\"Is it happening?\"]] and hangs up.",
+    "Bonus clip, \"The 911 Call\": Lia reports [[shots fired]] at the home of survivor [[Dr. Max Finlayson]], then drives back [[against the operator's advice]]."
+  ],
+  people:[["The Reverend","Preacher and test subject. Emotionally linked to a pig."],["Napoleon","The pig. The name is an allusion to the pig leader in Animal Farm."],["Lia's mother","Knows more than she lets on?"]],
+  think:["What does the pig experiment suggest about the risks of feeling someone else's emotions?","Is the Reverend's death an accident? How does the show make you suspicious?"],
+  qs:[
+    {q:"Who is Lia's source in this episode?",a:"The Reverend, a preacher who was a test subject",w:["Oscar Totem's widow","A Limetown security guard","A farmer who owned the pig"],why:"The Reverend took part in an early implant experiment."},
+    {q:"What did the experiment link the Reverend to?",a:"A pig he named Napoleon, so he felt its emotions",w:["Another preacher in a different state","A computer that recorded his dreams","His congregation, all at once"],why:"He was emotionally linked to the pig, a test of shared feeling."},
+    {q:"What did the Reverend do after a false alarm traumatized the pig?",a:"He killed the pig",w:["He set it free in the woods","He refused to leave its pen","He removed his own implant"],why:"Overwhelmed by the shared fear, he killed Napoleon."},
+    {q:"What happened to the Reverend after the pig died?",a:"He felt an urge to attack himself, was hospitalized, and lost his position",w:["He became the director of Limetown","He moved into Limetown with his family","He felt nothing and went home"],why:"The link didn't simply switch off. The fallout cost him his health and his job, and the implant moved on to further trials."},
+    {q:"What happens to the Reverend the day after the interview?",a:"He is killed by a drunk driver",w:["He calls Lia with a full confession","He disappears like the Limetown residents","He sues American Public Radio"],why:"An 'accident' right after he talks? The timing is meant to make you suspicious."},
+    {q:"What does Lia's mother ask when the threatening call comes?",a:"\"Is it happening?\"",w:["\"Who is this?\"","\"Is Emile alive?\"","\"Why are you calling here?\""],why:"Her question hints that she knows something Lia doesn't. That's foreshadowing."},
+    {k:"BONUS CLIP",q:"In 'The 911 Call,' what does Lia do after reporting shots at Max Finlayson's home?",a:"She drives back toward the house against the operator's advice",w:["She drives straight to the police station","She shuts down the podcast","She calls Winona for help"],why:"Lia keeps choosing the story over her own safety."},
+    {k:"CRAFT",q:"A pig named Napoleon is an allusion to which novel?",a:"Animal Farm by George Orwell",w:["Charlotte's Web by E.B. White","Lord of the Flies by William Golding","Of Mice and Men by John Steinbeck"],why:"In Animal Farm, Napoleon is the pig who seizes power. An allusion is a reference to another well-known work."},
+    {k:"THEME",q:"What idea does the Napoleon experiment raise?",a:"Being connected to another's feelings can be overwhelming and even dangerous",w:["Animals can't feel fear","Technology always makes people happier","Preachers make the best scientists"],why:"Connection sounds wonderful, but sharing someone else's terror nearly destroyed the Reverend."}
+  ]},
+{ id:"e4", kind:"ep", num:"04", title:"DDoS", sub:"The scientist explains",
+  summary:[
+    "[[Max Finlayson]], Limetown's [[head neurologist]], explains the research.",
+    "Limetown built a [[cranial implant]] that allowed [[mind-to-mind communication]], helped by [[supplements]].",
+    "Removing the implant causes [[severe brain damage]], which explains Winona's struggles.",
+    "Max won't name [[The Man]], but he suspects Oscar may have been secretly planning to [[sell the technology]] to a third party.",
+    "A clue: Max once saw an [[accordion folder]] in Oscar's office with an embossed [[hummingbird]].",
+    "As Lia drives away, Max's [[home alarm]] sounds. Voices say \"[[Don't try to run]]\", and then [[gunshots]] are heard.",
+    "Bonus clip, \"The Central Question\": APR decides to [[keep going]]. Lia nearly quit, until [[Deirdre Wells]], Max's ex-wife, called."
+  ],
+  people:[["Max Finlayson","Head neurologist. Knows the science but keeps secrets."],["Oscar Totem","Lead researcher. Was he planning to sell out Limetown?"],["Deirdre Wells","Max's ex-wife. Ready to talk."]],
+  think:["Max gives Lia the science, but he holds things back. Why might an expert not tell the whole truth?","A 'DDoS' is a computer attack that floods a system with too many signals. How might the title connect to minds linked together?"],
+  qs:[
+    {q:"What was Max Finlayson's job at Limetown?",a:"Head neurologist",w:["Head of security","Town mayor","Lead engineer of the power plant"],why:"Max ran the brain science, so he can explain what Limetown was really doing."},
+    {q:"What did the Limetown implant allow?",a:"Mind-to-mind communication",w:["Perfect memory of everything you read","Seeing in the dark","Living without sleep"],why:"The implant let people's minds communicate directly, helped by supplements."},
+    {q:"What happens if the implant is removed?",a:"Severe brain damage",w:["Nothing; the person returns to normal","The person gains new abilities","The person forgets only Limetown"],why:"That's why survivors like Winona are damaged. Removal is dangerous."},
+    {q:"What does Max suspect Oscar Totem was secretly planning?",a:"To sell the technology to a third party",w:["To shut Limetown down forever","To run for public office","To publish everything in a science journal"],why:"Max believes Oscar may have been preparing to sell the implant."},
+    {q:"What clue did Max notice in Oscar's office?",a:"An accordion folder embossed with a hummingbird",w:["A map of the cave system","A photograph of Lia","A key labeled 'Emile'"],why:"The hummingbird folder points to an outside buyer. Clues like this keep listeners guessing."},
+    {q:"Does Max tell Lia who 'The Man' was?",a:"No, he refuses to name him",w:["Yes, it was Oscar Totem","Yes, it was Max himself","Yes, it was the Reverend"],why:"He holds back. The answer comes in the next episode."},
+    {q:"How does the interview end?",a:"Alarms go off, a voice says 'Don't try to run,' and gunshots are heard",w:["Max hands Lia the hummingbird folder","Max takes Lia on a tour of Limetown","Max confesses he caused the Panic"],why:"Another cliffhanger, and another source silenced right after talking."},
+    {k:"BONUS CLIP",q:"In 'The Central Question,' what convinces Lia to keep going?",a:"A call from Deirdre Wells, Max's ex-wife",w:["A raise from her boss","A letter from her uncle","A tip from the police"],why:"Lia was close to stopping, but a new survivor wants to talk."},
+    {k:"THEME",q:"Max explains the science but hides key facts. Which theme does this best show?",a:"Truth is incomplete: every source tells the story from their own angle",w:["Science always solves every problem","Adults never lie to reporters","Fame is the most important goal"],why:"Each survivor gives Lia only part of the picture, and Deirdre is about to challenge Max's version."}
+  ]},
+{ id:"e5", kind:"ep", num:"05", title:"Scarecrow", sub:"The rift, the riot, the reveal",
+  summary:[
+    "[[Deirdre Wells]], Max's ex-wife, says Max [[wasn't fully honest]].",
+    "Oscar had offered Max a [[partnership]]. Limetown itself was the [[experiment]].",
+    "Some residents got implants. A [[control group]] did not, and they started calling themselves [[\"the Old School.\"]]",
+    "Deirdre was in the Old School while Max had the implant, and it [[strained their marriage]].",
+    "Max [[secretly gave Deirdre an implant]]. When the Old School found out, they [[rioted]].",
+    "The riot ended with Oscar Totem [[executed on a pyre]] in the town square.",
+    "The big reveal: the Man We Were All There For was [[Emile, Lia's uncle]], the basis for the implants. Lia later finds [[documents]] that support this.",
+    "Bonus clip, \"Answers\": someone offers APR answers, on one condition: the interview must air [[live]]."
+  ],
+  people:[["Deirdre Wells","Max's ex-wife and former Old School member. She sets the record straight."],["The Old School","The control group without implants. Started as support, grew militant."],["Emile Haddock","Revealed as the Man at the center of everything."]],
+  think:["How does a support group turn into a violent mob? What feelings drive that change?","How does learning that the Man was Lia's uncle change the story for Lia, and for us?"],
+  qs:[
+    {q:"Who is Deirdre Wells?",a:"Max Finlayson's ex-wife and a Limetown survivor",w:["Oscar Totem's sister","Winona's daughter, grown up","An APR producer"],why:"Deirdre gives the inside story of the town's social life and of her marriage."},
+    {q:"According to Deirdre, what was Limetown really?",a:"An experiment: some residents had implants and a control group did not",w:["A peaceful retreat for scientists","A training camp for soldiers","A hospital for brain injuries"],why:"The whole town was set up as an experiment with a test group and a control group."},
+    {q:"What did the control group call themselves?",a:"The Old School",w:["The Originals","The Unplugged","The Free"],why:"The name shows pride in staying 'natural,' and a growing us-versus-them attitude."},
+    {q:"How did the Old School change over time?",a:"From a supportive group into a more militant one",w:["From angry to calm and forgiving","They disbanded after a month","They all chose implants"],why:"Fear and resentment grew until the group became dangerous."},
+    {q:"What did Max secretly do?",a:"He gave Deirdre an implant",w:["He destroyed all the implants","He reported Oscar to the police","He moved out of Limetown"],why:"His secret, possibly meant to save their marriage, became the spark for the riot."},
+    {q:"What happened when the Old School found out?",a:"They rioted, and Oscar Totem was executed on a pyre in the town square",w:["They peacefully left town","They voted Max out as leader","They asked for implants too"],why:"This explains the pyre from Episode 1: a mob killed Oscar."},
+    {q:"Who was 'The Man We Were All There For'?",a:"Emile, Lia's uncle",w:["Oscar Totem","Max Finlayson","The Reverend"],why:"The biggest twist of the season: Lia's own uncle was the basis for the implants."},
+    {k:"CRAFT",q:"Lia suspected Oscar was the Man, but it was Emile. A false clue that leads readers the wrong way is called a…",a:"Red herring",w:["Simile","Resolution","Soliloquy"],why:"A red herring misleads the audience on purpose, a classic mystery technique."},
+    {k:"THEME",q:"What does the conflict between the Old School and the implanted residents show?",a:"Fear of people who are different can grow into 'us versus them' and violence",w:["Science and religion always agree","Small towns have no conflicts","Control groups don't matter in experiments"],why:"Divided into two camps, the town turned on itself: mob mentality in action."}
+  ]},
+{ id:"e6", kind:"ep", num:"06", title:"Cost-Benefit Analysis", sub:"Season finale: the answers",
+  summary:[
+    "The interview airs [[live]] with [[Lenore]], a consultant hired as Limetown's [[city manager]] who worked with Emile on his testing.",
+    "Lenore was secretly working for a [[company]] that wanted the technology for [[military]] use.",
+    "She [[fed Oscar information]] to push him to sell out the town.",
+    "During the Panic, the company moved implanted people out through the [[caves]], [[scattered them around the world]], and silenced them. They [[killed the Old School]] and [[destroyed the evidence]].",
+    "Lenore says she [[saved Sylvia]], Winona's daughter.",
+    "[[Emile may be alive]], and the company wants him back.",
+    "As someone [[breaks down the door]], Lenore takes a [[poison pill]] and gives one to Lia.",
+    "Final clip, a statement from APR: the investigation is halted, and [[Lia is missing]]. Listeners are asked to [[pray for Lia Haddock]]."
+  ],
+  people:[["Lenore","City manager and secret company agent. Manipulator, and finally a confessor."],["The Company","Wanted the implant as a weapon. The real villain?"],["Sylvia","Winona's daughter, saved by Lenore."]],
+  think:["The title means weighing gains against losses. Who treated the people of Limetown as an acceptable 'cost'?","Does Lenore's confession make her a hero, a villain, or something in between?"],
+  qs:[
+    {k:"BONUS CLIP",q:"What condition was set for the final interview?",a:"It had to air live",w:["Lia had to come alone to Limetown","No questions about Emile","It had to stay secret for a year"],why:"Live radio means nothing can be cut, which raises the tension."},
+    {q:"Who is Lenore?",a:"A consultant hired as city manager who worked with Emile on his testing",w:["Lia's mother","Deirdre's sister","The Reverend's daughter"],why:"Lenore ran the town and worked on Emile's testing."},
+    {q:"Who was Lenore secretly working for?",a:"A company that wanted the technology for military use",w:["The FBI","American Public Radio","The Old School"],why:"She was a mole for a company that wanted the implant as a weapon."},
+    {q:"How did Lenore manipulate Oscar Totem?",a:"She fed him information to push him to sell out the town",w:["She threatened to fire him","She gave him an implant in secret","She hid his research"],why:"This connects to the hummingbird folder: Oscar's 'sale' was pushed along by the company's own agent."},
+    {q:"What did the company do during the Panic?",a:"Moved implanted people out through the caves, scattered and silenced them, and killed the Old School",w:["Called the police for help","Gave everyone a new house in Tennessee","Shut down the experiment peacefully"],why:"This is the answer to 'what happened to the people of Limetown,' and it's a cover-up."},
+    {q:"Whom does Lenore say she saved?",a:"Sylvia, Winona's daughter",w:["Oscar Totem","Max Finlayson","Lia's mother"],why:"A detail from Episode 2 pays off in the finale."},
+    {q:"What does Lenore reveal about Emile?",a:"He may be alive, and the company wants him back",w:["He died in the riot","He founded the Old School","He is hiding at APR"],why:"Lia's uncle might still be out there, setting up more mystery."},
+    {q:"How does the season end?",a:"APR halts the investigation, and Lia is missing",w:["Lia finds Emile and brings him home","Limetown reopens as a museum","Lenore is arrested on live radio"],why:"The final statement asks listeners to pray for Lia Haddock, a chilling open ending."},
+    {k:"THEME",q:"What does the title 'Cost-Benefit Analysis' suggest?",a:"Powerful people decided the lives in Limetown were an acceptable cost for what they would gain",w:["The town ran out of money","Lia is deciding whether her podcast is worth it","A science fair judged the implants"],why:"Treating people as numbers on a balance sheet is the season's darkest idea."}
+  ]},
+
+/* --------- big-picture files --------- */
+{ id:"ch", kind:"big", num:"A", title:"Persons of Interest", sub:"Characters and motivation", spoil:true,
+  summary:[
+    "Lia Haddock: driven by the [[truth]] and by her [[missing uncle]]. She takes [[risks]] and sometimes struggles with the ethics of what she airs.",
+    "Emile Haddock: [[The Man We Were All There For]], whose mind was the [[basis of the implants]].",
+    "Oscar Totem: lead researcher, possibly planning to [[sell the technology]]. [[Manipulated by Lenore]], then [[executed]] in the riot.",
+    "Max Finlayson: head neurologist. Wanted [[scientific success]] and his [[marriage]], and secretly implanted Deirdre.",
+    "Deirdre Wells: Max's ex-wife and former [[Old School]] member. She corrects Max's [[incomplete]] version.",
+    "Winona: survivor and mother of [[Sylvia]]. Damaged by implant [[removal]], and afraid.",
+    "The Reverend: test subject emotionally linked to [[Napoleon the pig]].",
+    "Lenore: city manager and secret agent of the [[company]]. Ends with a [[confession]].",
+    "The Company: wanted the tech for [[military]] use. Behind the cover-up."
+  ],
+  people:[],
+  think:["Which character's motivation is the hardest to judge? Why?","Who is the most to blame for what happened in Limetown?"],
+  qs:[
+    {q:"What mainly motivates Lia to keep investigating, even when it gets dangerous?",a:"A drive for the truth, plus her missing uncle",w:["Money from a book deal","Orders from the FBI","Revenge against Oscar"],why:"Lia's mix of professional duty and personal loss pushes her forward."},
+    {q:"Why does Max secretly give Deirdre an implant?",a:"The split between implanted and non-implanted was straining their marriage",w:["Oscar ordered him to","Deirdre was sick and needed it","He wanted to start the riot"],why:"A personal motive with huge public consequences."},
+    {q:"Why does Deirdre come forward?",a:"To give a fuller, more honest version than Max's",w:["To get revenge on Lia","To sell her story for money","To promote the Old School"],why:"She says Max wasn't fully honest. Her account changes how we see him."},
+    {q:"What was Lenore's secret role?",a:"A mole for a company that wanted the implant for military use",w:["An undercover APR reporter","Emile's twin sister","Leader of the Old School"],why:"As city manager she had access to everything, and she reported to the company."},
+    {q:"What made Emile so important to Limetown?",a:"He was the basis for the implant technology",w:["He owned the land","He was the town doctor","He led the riot"],why:"The whole facility revolved around 'The Man We Were All There For.'"},
+    {q:"Which character's story warns that shared emotion has a price?",a:"The Reverend",w:["Lenore","Deirdre","Oscar"],why:"His link with Napoleon led to fear, violence and his own breakdown."},
+    {q:"Who did Lenore save from the company?",a:"Sylvia",w:["Winona","Max","Oscar"],why:"Sylvia, Winona's daughter, is one of the people Lenore says she protected."},
+    {q:"Which pair had a relationship strained by the implant divide?",a:"Max and Deirdre",w:["Lia and her mother","Oscar and Lenore","Winona and the Reverend"],why:"One implanted and one in the Old School: their marriage mirrors the town's split."},
+    {q:"Oscar Totem is best described as…",a:"An ambitious leader who was manipulated and then killed by the mob",w:["The hero who saved Limetown","The Man We Were All There For","An innocent outsider who never visited"],why:"Oscar wanted to profit, Lenore steered him, and the Old School executed him."},
+    {q:"Who keeps telling only part of the truth, forcing Lia to piece it together?",a:"Almost every source: Winona, Max, Deirdre and Lenore",w:["Only Lenore","Only Lia's mother","No one; every source is honest"],why:"Each source holds something back. That's what makes the mystery work."}
+  ]},
+{ id:"th", kind:"big", num:"B", title:"The Big Ideas", sub:"Themes for essays", spoil:true,
+  summary:[
+    "[[The cost of truth]]: every source who talks seems to pay a price, and so does Lia.",
+    "[[Science without ethics]]: experiments on people (and a pig) without real care for the consequences.",
+    "[[Connection vs. privacy]]: mind-to-mind links promise closeness but erase personal boundaries.",
+    "[[Us vs. them]]: the Old School shows how fear of difference becomes mob violence.",
+    "[[Greed and power]]: a company treats human lives as a cost on a balance sheet.",
+    "[[Perspective]]: every account is partial. Truth is assembled from many unreliable pieces.",
+    "[[Family and loyalty]]: Lia's uncle, Winona's daughter, Max and Deirdre's marriage."
+  ],
+  people:[],
+  think:["Pick one theme and find three moments from different episodes that support it. That's an essay outline!","Is Lia's pursuit of the truth worth what it costs her and her sources?"],
+  qs:[
+    {q:"Max and Deirdre describe the same events differently. Which theme does this show?",a:"Truth depends on perspective, and every account is incomplete",w:["Married couples always agree","Scientists can't make mistakes","Memory is always perfect"],why:"Lia (and we) must compare sources to get closer to what really happened."},
+    {q:"The Old School started as a support group and ended in a riot. What theme is this?",a:"Fear of 'the other' can turn a group into a violent mob",w:["Teamwork always wins","Change is always good","Leaders never matter"],why:"Us-versus-them thinking fuels the violence that kills Oscar."},
+    {q:"The company scattered survivors and destroyed evidence to get the technology. What theme is this?",a:"Greed and power can make people treat lives as expendable",w:["Business always helps communities","Technology is neutral and harmless","Secrets never get out"],why:"'Cost-Benefit Analysis' names it: people as an acceptable cost."},
+    {q:"The implant lets minds connect directly. What tension does that create?",a:"Closeness versus privacy and individuality",w:["Speed versus accuracy","Old age versus youth","City life versus country life"],why:"Total connection means no private thoughts, and the Reverend shows the danger."},
+    {q:"Sources are threatened or killed after speaking to Lia. What theme does this suggest?",a:"Seeking the truth can be dangerous and costly",w:["Journalism is always safe","Nobody cares about Limetown","Lia is lucky"],why:"The Reverend, Max, Lenore and finally Lia herself all pay a price."},
+    {q:"Testing implants on people and a pig with terrible results raises questions about…",a:"The ethics of scientific experiments",w:["The history of farming","Tennessee geography","Radio technology"],why:"Limetown asks: just because we can do something, should we?"},
+    {q:"Which detail best supports the theme of family loyalty?",a:"Lia investigates partly because her uncle Emile vanished",w:["The pig is named Napoleon","The facility is in Tennessee","The final interview airs live"],why:"Family drives Lia, and family (Sylvia, Max and Deirdre) runs through the whole season."},
+    {q:"Which sentence would make the strongest thesis for an essay on Limetown?",a:"Limetown shows that the pursuit of truth exposes how fear and greed can destroy a community.",w:["Limetown is a podcast with six episodes.","Limetown is in Tennessee and has a pig.","I liked Limetown because it was spooky."],why:"A strong thesis makes an arguable claim about meaning, not just a fact or an opinion."}
+  ]},
+{ id:"cr", kind:"big", num:"C", title:"How It's Told", sub:"Craft, genre and audio storytelling", spoil:true,
+  summary:[
+    "[[Frame/format]]: fiction presented as a real [[public-radio investigation]], with interviews, phone calls and news clips.",
+    "[[Point of view]]: [[first person]] through Lia, so we only know what she learns.",
+    "[[Cliffhangers]]: nearly every episode ends in danger or with a question.",
+    "[[Unreliable sources]]: survivors hold back or contradict each other.",
+    "[[Foreshadowing]]: Emile in Ep 1, Sylvia in Ep 2, Lia's mother's \"Is it happening?\"",
+    "[[Red herring]]: Oscar seems to be the Man, but it was Emile.",
+    "[[Sound]]: alarms, gunshots and silence make listeners picture the scene. Audio storytelling relies on imagination.",
+    "[[Allusion]]: Napoleon the pig and Animal Farm.",
+    "[[Genre]]: mystery and [[science fiction]] thriller, often compared to Serial and The X-Files."
+  ],
+  people:[],
+  think:["What can an audio story do that a book or a movie can't?","Why might the creators have made Limetown sound like a real news podcast?"],
+  qs:[
+    {q:"Why is Limetown presented like a real public-radio news podcast?",a:"It makes the fiction feel realistic and believable",w:["It was cheaper than hiring actors","It's actually a true story","Radio rules required it"],why:"The documentary style tricks our brains into treating it like real reporting, which makes it creepier."},
+    {q:"From whose point of view is the story told?",a:"Lia's, in first person",w:["Emile's, in first person","An all-knowing narrator","Oscar's diary"],why:"We learn things only when Lia does, which builds suspense."},
+    {q:"Emile is mentioned in Episode 1 and revealed as the Man in Episode 5. This is…",a:"Foreshadowing",w:["Hyperbole","Onomatopoeia","Personification"],why:"Early hints that pay off later are foreshadowing."},
+    {q:"Max's account is later challenged by Deirdre. Max is an example of…",a:"An unreliable source",w:["A static character","Comic relief","A narrator who knows everything"],why:"He leaves out important truths, so we can't fully trust his version."},
+    {q:"Because Limetown is audio only, the creators rely heavily on…",a:"Sound effects and silence to make listeners imagine the scene",w:["Detailed costume design","Camera angles","Illustrations"],why:"Gunshots, alarms and pauses let your imagination do the scary work."},
+    {q:"Short bonus clips between episodes (like 'A Quick Apology') act like…",a:"Real news updates that make the world feel live",w:["Commercials for other shows","Bloopers","Answers to the mystery"],why:"They copy how real investigative podcasts post updates."},
+    {q:"Which genre best fits Limetown?",a:"Mystery and science-fiction thriller",w:["Romantic comedy","Historical biography","Fairy tale"],why:"A disappearance, a cover-up, and a brain implant that links minds."},
+    {q:"Episodes end with gunshots, a missing reporter and threatening calls. What is the main effect?",a:"Suspense that pushes listeners to keep going",w:["It resolves every conflict","It makes the story funny","It slows the plot down"],why:"Cliffhangers create suspense. That's the potboiler engine."}
+  ]}
+];
+
+/* ===================== STATE ===================== */
+const KEY="limetown_best_v1";
+let best={}; try{best=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){best={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}};
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{$("#live").textContent=t};
+const red=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="redact" tabindex="0" role="button" aria-label="Redacted. Tap to reveal">$1</span>');
+const allQs=()=>FILES.flatMap(f=>f.qs.map(q=>({...q,from:f})));
+
+/* ===================== HOME ===================== */
+function home(){
+  const eps=FILES.filter(f=>f.kind=="ep"), big=FILES.filter(f=>f.kind=="big");
+  const solved=FILES.filter(f=>(best[f.id]||0)>=80).length;
+  const bars=Array.from({length:28},(_,i)=>`<span style="height:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)}%;animation-delay:${(i%7)*.12}s"></span>`).join("");
+  app.innerHTML=`
+  <header class="mast">
+    <span class="onair"><i></i>APR · INVESTIGATION</span>
+    <h1 class="logo">LIMETOWN</h1>
+    <p class="tag">Over 300 people vanished. <b>What happened?</b></p>
+    <div class="wave" aria-hidden="true">${bars}</div>
+    <div class="meta"><span>Season 1 · 6 episodes</span><span>Cases closed: <b>${solved}/${FILES.length}</b></span></div>
+  </header>
+  <div class="label">EPISODE FILES <small>no spoilers past each episode</small></div>
+  <div class="grid">${eps.map(card).join("")}</div>
+  <div class="label">THE WHOLE CASE <small>full-season spoilers</small></div>
+  <div class="grid">${big.map(card).join("")}${finalCard()}</div>
+  <p class="foot">Score 80% or better to stamp a case CLOSED. Progress saves on this device.<br><button id="reset">Reset progress</button></p>`;
+  app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openFile(b.dataset.open));
+  $("#final").onclick=()=>startQuiz(finalFile());
+  $("#reset").onclick=()=>{if(confirmReset()){best={};save();home()}};
+  scrollTo(0,0);
+}
+let resetArm=false;
+function confirmReset(){ if(resetArm) return true; resetArm=true; $("#reset").textContent="Tap again to erase all scores"; setTimeout(()=>{resetArm=false;const r=$("#reset");if(r)r.textContent="Reset progress"},3000); return false }
+function card(f){
+  const b=best[f.id], dark=f.kind=="big";
+  return `<button class="folder${dark?" dark":""}" data-open="${f.id}">
+    <span class="tab">${dark?"FILE "+f.num:"EPISODE "+f.num}</span>
+    <span class="body"><span class="num">${f.num}</span>
+      <span class="t">${esc(f.title)}</span><span class="s">${esc(f.sub)}</span>
+      <span class="st">${b==null?"UNOPENED":`<span class="bar"><i style="width:${b}%"></i></span>${b}%`}</span>
+      ${b>=80?'<span class="stampmini">CLOSED</span>':""}
+    </span></button>`;
+}
+function finalCard(){
+  const b=best.final;
+  return `<button class="folder dark" id="final"><span class="tab">FILE X</span>
+    <span class="body"><span class="num">X</span><span class="t">The Final Interrogation</span>
+    <span class="s">15 random questions from every file. Test day practice.</span>
+    <span class="st">${b==null?"UNOPENED":`<span class="bar"><i style="width:${b}%"></i></span>${b}%`}</span>
+    ${b>=80?'<span class="stampmini">CLOSED</span>':""}</span></button>`;
+}
+function finalFile(){ return {id:"final",kind:"big",num:"X",title:"The Final Interrogation",sub:"Mixed review",qs:shuffle(allQs()).slice(0,15),final:true} }
+
+/* ===================== FILE VIEW ===================== */
+function openFile(id,tab){
+  const f=FILES.find(x=>x.id==id);
+  app.innerHTML=`
+  <button class="back" id="back">← All files</button>
+  <div class="filehead"><div class="k">${f.kind=="ep"?"EPISODE "+f.num:"CASE FILE "+f.num}${f.spoil?" · FULL-SEASON SPOILERS":""}</div>
+    <h2>${esc(f.title)}</h2><p>${esc(f.sub)}</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tn" aria-selected="${tab!="q"}">CASE NOTES</button>
+    <button role="tab" id="tq" aria-selected="${tab=="q"}">INTERROGATE</button>
+  </div>
+  <div class="paper" id="pane"></div>`;
+  $("#back").onclick=home;
+  $("#tn").onclick=()=>openFile(id);
+  $("#tq").onclick=()=>startQuiz(f);
+  if(tab=="q") return;
+  notes(f);
+  scrollTo(0,0);
+}
+function notes(f){
+  const p=$("#pane");
+  p.innerHTML=`
+   <div class="tools">Black bars are classified. Tap to declassify, or test yourself first.
+     <button class="chip" id="all">Reveal all</button><button class="chip" id="hide">Hide all</button></div>
+   <h3>THE FACTS</h3><ul>${f.summary.map(s=>`<li>${red(s)}</li>`).join("")}</ul>
+   ${f.people.length?`<h3>PERSONS OF INTEREST</h3><div class="people">${f.people.map(([n,d])=>`<div class="person"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join("")}</div>`:""}
+   <h3>THINK IT THROUGH</h3><ul class="think">${f.think.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+   <button class="go" id="go">START INTERROGATION →</button>`;
+  const tog=e=>{const r=e.target.closest(".redact");if(r)r.classList.toggle("open")};
+  p.onclick=tog; p.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.classList.contains("redact")){e.preventDefault();e.target.classList.toggle("open")}};
+  $("#all").onclick=()=>p.querySelectorAll(".redact").forEach(r=>r.classList.add("open"));
+  $("#hide").onclick=()=>p.querySelectorAll(".redact").forEach(r=>r.classList.remove("open"));
+  $("#go").onclick=()=>startQuiz(f);
+}
+
+/* ===================== QUIZ ===================== */
+function startQuiz(f,only,retry){
+  if(f.final){
+    app.innerHTML=`<button class="back" id="back">← All files</button>
+    <div class="filehead"><div class="k">CASE FILE X · EVERYTHING</div><h2>The Final Interrogation</h2><p>Fifteen questions, any episode. No notes.</p></div>
+    <div class="paper" id="pane" style="border-radius:8px"></div>`;
+    $("#back").onclick=home;
+  } else openFile(f.id,"q");
+  const qs=shuffle(only||f.qs).map(q=>({...q,opts:shuffle([q.a,...q.w])}));
+  const st={f,qs,i:0,right:0,miss:[],retry:!!retry};
+  ask(st); scrollTo(0,0);
+}
+function ask(st){
+  const p=$("#pane"), q=st.qs[st.i], n=st.qs.length;
+  const kind=q.k||(st.f.final&&q.from?(q.from.kind=="ep"?"EP "+q.from.num:"FILE "+q.from.num):"EVIDENCE");
+  p.innerHTML=`
+   <div class="qtop"><span>Question ${st.i+1} of ${n}</span><span>✔ ${st.right}</span></div>
+   <div class="tape"><i style="width:${st.i/n*100}%"></i></div>
+   <span class="qkind">${esc(kind)}</span>
+   <p class="qtext">${esc(q.q)}</p>
+   <div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+   <div id="fb"></div><div class="clear"></div>`;
+  p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(st,+b.dataset.j));
+}
+const YES=["Solid deduction.","Right on the money.","You cracked it.","Sharp ears, detective.","Exactly right.","Nailed it."];
+const NO=["Not quite. Check the evidence:","Close, but here's the real story:","The file says otherwise:","Good guess. Here's the truth:"];
+function answer(st,j){
+  const q=st.qs[st.i], ok=q.opts[j]===q.a, p=$("#pane");
+  p.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
+  if(ok)st.right++;else st.miss.push(q);
+  const last=st.i==st.qs.length-1;
+  $("#fb").innerHTML=`<div class="why${ok?"":" no"}"><b>${ok?YES[Math.random()*YES.length|0]:NO[Math.random()*NO.length|0]}</b>${ok?"":"<u>"+esc(q.a)+"</u>. "}${esc(q.why)}</div>
+    <button class="next" id="nx">${last?"SEE VERDICT":"NEXT →"}</button>`;
+  say(ok?"Correct. "+q.why:"Incorrect. The answer is "+q.a+". "+q.why);
+  $("#nx").onclick=()=>{if(last)verdict(st);else{st.i++;ask(st)}};
+  $("#nx").focus({preventScroll:true});
+}
+function verdict(st){
+  const n=st.qs.length, pct=Math.round(st.right/n*100), id=st.f.id;
+  const full=!st.retry;
+  if(full && (best[id]==null||pct>best[id])){best[id]=pct;save()}
+  const closed=pct>=80;
+  const msg=pct==100?"Flawless. Lia would hire you as her producer.":closed?"Great work. You know this file cold.":pct>=60?"Good progress. A few leads still to chase down.":"Every investigation starts somewhere. Review the case notes and try again; you've got this.";
+  const p=$("#pane");
+  p.innerHTML=`<div class="result">
+    <div class="score">${st.right}/${n}</div>
+    <div class="bigstamp${closed?" green":""}">${closed?"CASE CLOSED":"LEADS REMAIN"}</div>
+    <p>${msg}</p></div>
+    ${st.miss.length?`<div class="missed"><h3>EVIDENCE TO REVIEW</h3><ul>${st.miss.map(q=>`<li><b>${esc(q.q)}</b><br>→ ${esc(q.a)}</li>`).join("")}</ul></div>`:""}
+    <div class="row">
+      ${st.miss.length?'<button class="p" id="rm">Retry the ones I missed</button>':""}
+      <button id="ra">${st.f.final?"New random 15":"Retake the whole file"}</button>
+      ${st.f.final?"":'<button id="nt">Case notes</button>'}
+      <button id="hm">All files</button>
+    </div>`;
+  say((closed?"Case closed. ":"Leads remain. ")+"You scored "+st.right+" of "+n);
+  if(st.miss.length) $("#rm").onclick=()=>startQuizRetry(st.f,st.miss);
+  $("#ra").onclick=()=>startQuiz(st.f.final?finalFile():st.f);
+  if(!st.f.final) $("#nt").onclick=()=>openFile(id);
+  $("#hm").onclick=home;
+  scrollTo(0,0);
+}
+function startQuizRetry(f,miss){
+  if(f.final) startQuiz({...f,qs:miss},null,true);
+  else startQuiz(f,miss,true);
+}
+home();
+</script>
+</body>
+</html>
