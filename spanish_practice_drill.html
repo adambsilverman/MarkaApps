@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡Repaso de Español! - 9th Grade Drill</title>
-<meta name="description" content="Test review: travel, childhood & biography vocab, preterite (regular + U/I/J stems), imperfect, numbers, conjugation trainer & 2-player game">
+<meta name="description" content="Test review: travel, childhood & biography vocab, preterite (regular + U/I/J stems), imperfect, tú commands, feelings & well-being vocab, numbers, conjugation trainer & 2-player game">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -27,7 +27,7 @@
                 <span class="text-3xl">✨</span>
                 <div>
                     <h1 class="text-xl font-bold text-pink-600">¡Repaso de Español!</h1>
-                    <p class="text-xs text-gray-500">R2 · Pretérito · Imperfecto · Vocab</p>
+                    <p class="text-xs text-gray-500">R2 · Pretérito · Imperfecto · Mandatos · Vocab</p>
                 </div>
             </div>
             
@@ -155,6 +155,31 @@
                     <div id="gq-missed" class="text-left text-sm space-y-2 my-3"></div>
                     <button onclick="gqStart()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Otra vez 🔁</button>
                 </div>
+            </div>
+            <div id="cmd-box" class="bg-white p-6 rounded-3xl shadow-md border border-rose-100 mt-8">
+                <div class="text-center mb-4">
+                    <span class="text-xs uppercase tracking-wider text-rose-500 font-bold">Unidad 4.1 · Escribe el mandato</span>
+                    <h3 class="text-xl font-bold text-gray-800">¡Dale una orden! 📣</h3>
+                    <p class="text-xs text-gray-400 font-semibold">Type the tú command. Accents don't count.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4" id="cmd-modes"></div>
+                <div class="text-center mb-3">
+                    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" id="cmd-tag"></span>
+                    <p class="text-2xl font-bold text-gray-800" id="cmd-en"></p>
+                    <p class="text-sm text-gray-400 font-semibold" id="cmd-inf"></p>
+                </div>
+                <div class="flex items-center gap-2 max-w-sm mx-auto">
+                    <span class="font-bold text-gray-500" id="cmd-pre"></span>
+                    <input id="cmd-in" autocomplete="off" autocapitalize="off" spellcheck="false" class="flex-1 border-2 border-pink-100 focus:border-pink-400 rounded-xl px-3 py-2 text-lg font-bold text-center outline-none" onkeydown="if(event.key==='Enter')cmdCheck()">
+                    <span class="font-bold text-gray-500">!</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-3 max-w-sm mx-auto">
+                    <button onclick="cmdCheck()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 rounded-xl shadow-md">Comprobar ✓</button>
+                    <button onclick="cmdReveal()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2.5 rounded-xl">Ver respuesta 👀</button>
+                </div>
+                <div id="cmd-fb" class="text-center font-bold min-h-[28px] mt-3"></div>
+                <div class="text-center"><button id="cmd-next" onclick="cmdNext()" class="hidden bg-purple-500 hover:bg-purple-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-md">Siguiente ➡️</button></div>
+                <p class="text-center text-xs text-gray-400 font-bold mt-2" id="cmd-score"></p>
             </div>
         </div>
 
@@ -414,7 +439,50 @@
             { cat: "Reaccionar", es: "¡Qué gracioso!", en: "How funny!" },
             { cat: "Reaccionar", es: "¡Qué mal!", en: "How awful!" },
             { cat: "Reaccionar", es: "¡Qué miedo!", en: "How scary!" },
-            { cat: "Reaccionar", es: "¡Qué horror!", en: "How terrible!" }
+            { cat: "Reaccionar", es: "¡Qué horror!", en: "How terrible!" },
+
+            { cat: "Los Estados de Ánimo", es: "aburrido/a", en: "bored" },
+            { cat: "Los Estados de Ánimo", es: "asustado/a", en: "scared" },
+            { cat: "Los Estados de Ánimo", es: "avergonzado/a", en: "embarrassed" },
+            { cat: "Los Estados de Ánimo", es: "decepcionado/a", en: "disappointed" },
+            { cat: "Los Estados de Ánimo", es: "emocionado/a", en: "excited" },
+            { cat: "Los Estados de Ánimo", es: "estresado/a", en: "stressed" },
+            { cat: "El Acoso Escolar", es: "la persona que acosa", en: "bully" },
+            { cat: "El Acoso Escolar", es: "burlarse de", en: "to make fun of" },
+            { cat: "El Acoso Escolar", es: "molestar", en: "to bother" },
+            { cat: "El Acoso Escolar", es: "la víctima", en: "victim" },
+            { cat: "El Acoso Escolar", es: "pedir (i) ayuda", en: "to ask for help" },
+            { cat: "El Acoso Escolar", es: "tener (ie) miedo de", en: "to be afraid of" },
+            { cat: "El Acoso Escolar", es: "el / la testigo", en: "witness" },
+            { cat: "El Acoso Escolar", es: "denunciar", en: "to report" },
+            { cat: "El Acoso Escolar", es: "ser cómplice", en: "to be complicit" },
+            { cat: "El Acoso Escolar", es: "combatir el acoso escolar", en: "to fight against bullying" },
+            { cat: "El Bienestar Personal", es: "la autoestima", en: "self-esteem" },
+            { cat: "El Bienestar Personal", es: "la salud emocional", en: "emotional health" },
+            { cat: "El Bienestar Personal", es: "la felicidad", en: "happiness" },
+            { cat: "El Bienestar Personal", es: "sentirse (ie) bien / mal", en: "to feel good / bad" },
+            { cat: "Acciones para Sentirse Bien", es: "comer sano = saludable", en: "to eat healthy" },
+            { cat: "Acciones para Sentirse Bien", es: "cuidar el cuerpo", en: "to take care of your body" },
+            { cat: "Acciones para Sentirse Bien", es: "cuidarse", en: "to take care of oneself" },
+            { cat: "Acciones para Sentirse Bien", es: "crecer profesionalmente", en: "to grow professionally" },
+            { cat: "Acciones para Sentirse Bien", es: "disfrutar del tiempo libre", en: "to enjoy your free time" },
+            { cat: "Acciones para Sentirse Bien", es: "hacer ejercicio", en: "to exercise" },
+            { cat: "Acciones para Sentirse Bien", es: "mostrar (ue) ≠ esconder los sentimientos", en: "to show ≠ hide your feelings" },
+            { cat: "Acciones para Sentirse Bien", es: "pasar tiempo con la familia, con los amigos", en: "to spend time with family, with friends" },
+            { cat: "Acciones para Sentirse Bien", es: "relajarse", en: "to relax" },
+            { cat: "Acciones para Sentirse Bien", es: "tomar un descanso", en: "to take a break" },
+            { cat: "Las Relaciones Personales", es: "dar un abrazo", en: "to hug" },
+            { cat: "Las Relaciones Personales", es: "apoyar", en: "to support" },
+            { cat: "Las Relaciones Personales", es: "ayudar a los demás", en: "to help others" },
+            { cat: "Las Relaciones Personales", es: "dar consejos = hacer recomendaciones", en: "to give advice" },
+            { cat: "Las Relaciones Personales", es: "escuchar con atención", en: "to listen carefully" },
+            { cat: "Las Relaciones Personales", es: "querer (ie) a alguien", en: "to love someone" },
+            { cat: "Las Relaciones Personales", es: "respetar", en: "to respect" },
+            { cat: "Las Relaciones Personales", es: "ser empático/a", en: "to be empathetic" },
+            { cat: "Las Relaciones Personales", es: "enojarse", en: "to get angry" },
+            { cat: "Las Relaciones Personales", es: "juzgar", en: "to judge" },
+            { cat: "Las Relaciones Personales", es: "preocuparse", en: "to worry" },
+            { cat: "Las Relaciones Personales", es: "lastimar los sentimientos", en: "to hurt someone's feelings" }
         ];
 
         const verbData = [
@@ -767,6 +835,27 @@
     const tbl = (head, rows) => `<div class="overflow-x-auto"><table class="w-full text-sm my-2 bg-white rounded-xl overflow-hidden"><tr>${head.map(h => `<th class="text-left px-3 py-1.5 bg-pink-100 text-pink-700">${h}</th>`).join('')}</tr>${rows.map(r => `<tr class="border-t border-pink-50">${r.map((c, i) => `<td class="px-3 py-1.5 ${i ? 'font-bold' : 'text-gray-500 font-semibold'}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
     const P6 = ['yo', 'tú', 'él / ella / usted', 'nosotros/as', 'vosotros/as', 'ellos / ellas / ustedes'];
     const LESSONS = [
+
+        { u: ['4.1'], icon: '✅', title: 'Affirmative tú commands', body: `
+            <p>To tell <b>one friend</b> (tú) to do something, use the <b>él/ella present form</b>:</p>
+            ${tbl(['verb', 'él/ella present', 'command'], [['comer', 'come', '¡<b>Come</b>!'], ['limpiar', 'limpia', '¡<b>Limpia</b> tu cuarto!'], ['lavar', 'lava', '¡<b>Lava</b> los platos!'], ['mostrar (ue)', 'muestra', '¡<b>Muestra</b> tus sentimientos!'], ['pedir (i)', 'pide', '¡<b>Pide</b> ayuda!']])}
+            <p>💡 Stem changes stay: m<b>ue</b>stra, p<b>i</b>de, ac<b>ue</b>state.</p>` },
+        { u: ['4.1'], icon: '⭐', title: 'The 8 irregular affirmative commands', body: `
+            ${tbl(['verb', 'command', 'verb', 'command'], [['tener', '<b>ten</b>', 'venir', '<b>ven</b>'], ['poner', '<b>pon</b>', 'salir', '<b>sal</b>'], ['hacer', '<b>haz</b>', 'decir', '<b>di</b>'], ['ser', '<b>sé</b>', 'ir', '<b>ve</b>']])}
+            <p>🎵 Memory trick: <b>Ten, ven, pon, sal, haz · di, sé, ve</b>.</p>
+            <p>💡 <b>sé</b> (be!) has an accent so it isn't confused with <i>se</i>. <b>ve</b> means both "go!" (ir) and "see!" (ver). Your class sheet writes it <i>vé</i>; the usual spelling is <b>ve</b>.</p>` },
+        { u: ['4.1'], icon: '🪞', title: 'Commands with reflexive & object pronouns', body: `
+            <p>In <b>affirmative</b> commands, attach the pronoun to the <b>end</b> and add an <b>accent</b> to keep the stress in the same place:</p>
+            ${tbl(['', 'command'], [['levantarse', '¡<b>Levántate</b>! Get up!'], ['cepillarse los dientes', '¡<b>Cepíllate</b> los dientes!'], ['acostarse (ue)', '¡<b>Acuéstate</b>!'], ['¡Come la comida!', '¡<b>Cómela</b>!'], ['¡Limpia tu habitación!', '¡<b>Límpiala</b>!'], ['¡Come las verduras!', '¡<b>Cómelas</b>!']])}
+            <p>💡 The pronoun matches the noun: la comid<b>a</b> → l<b>a</b>, las verdur<b>as</b> → l<b>as</b>, el plat<b>o</b> → l<b>o</b>.</p>` },
+        { u: ['4.1'], icon: '🚫', title: 'Negative tú commands', body: `
+            <p>Start from the <b>yo</b> present form, drop the <b>-o</b>, and switch the vowel:</p>
+            ${tbl(['verb', 'yo', 'rule', 'command'], [['hablar', 'habl<b>o</b>', '-ar → <b>-es</b>', 'No habl<b>es</b>'], ['mirar', 'mir<b>o</b>', '-ar → <b>-es</b>', 'No mir<b>es</b>'], ['jugar', 'jueg<b>o</b>', '-ar → <b>-es</b>', 'No jueg<b>ues</b>'], ['comer', 'com<b>o</b>', '-er → <b>-as</b>', 'No com<b>as</b>'], ['correr', 'corr<b>o</b>', '-er → <b>-as</b>', 'No corr<b>as</b>'], ['salir', 'salg<b>o</b>', '-ir → <b>-as</b>', 'No salg<b>as</b>'], ['hacer', 'hag<b>o</b>', '-er → <b>-as</b>', 'No hag<b>as</b>']])}
+            <p>💡 Starting from <b>yo</b> keeps the irregular stem: salgo → no <b>salg</b>as, tengo → no <b>teng</b>as.</p>` },
+        { u: ['4.1'], icon: '✏️', title: 'Negative commands: -car, -gar, -zar + 4 irregulars', body: `
+            ${tbl(['ending', 'change', 'example'], [['-car', 'c → <b>qu</b>', 'buscar → no bus<b>qu</b>es'], ['-gar', 'g → <b>gu</b>', 'juzgar → no juz<b>gu</b>es · jugar → no jue<b>gu</b>es'], ['-zar', 'z → <b>c</b>', 'empezar → no empie<b>c</b>es']])}
+            ${tbl(['verb', 'negative command'], [['dar', 'no <b>des</b>'], ['ir', 'no <b>vayas</b>'], ['estar', 'no <b>estés</b>'], ['ser', 'no <b>seas</b>']])}
+            <p>🎯 Bonus: in <b>negative</b> commands, pronouns go <b>before</b> the verb: <i>No <b>te</b> preocupes. No <b>la</b> comas.</i></p>` },
         { u: ['3.1'], icon: '🧱', title: 'The imperfect: how to form it', body: `
             <p>Drop <b>-ar / -er / -ir</b> and add these endings. <b>No stem changes</b> in the imperfect: jugar → <b>jugaba</b> (not juegaba).</p>
             ${tbl(['', 'hablar', 'aprender', 'vivir'], P6.map((p, i) => [p, 'habl' + ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'][i], 'aprend' + ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][i], 'viv' + ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][i]]))}
@@ -943,10 +1032,76 @@
         ['vocab', 'Which 3 verbs are irregular in the imperfect?', '', ['ser, ir, ver', 'tener, estar, hacer', 'ser, estar, ir', 'ir, ver, hacer'], 'Only ser (era), ir (iba) and ver (veía). Everything else is regular!', ['3.1']],
         ['vocab', 'Which imperfect form needs a written accent?', '', ['estábamos', 'estaba', 'estaban', 'estabas'], '-ar verbs only take an accent in nosotros: -ábamos.', ['3.1']],
         ['vocab', '"Mientras yo estudiaba, mi hermano veía la tele." Why imperfect?', '', ['Two actions happening at the same time', 'Both actions happened only once', 'It describes the future', 'It\'s a command'], '"Mientras" (while) signals ongoing, simultaneous actions.', ['3.1']],
+        ["cmd", "Juan, ¡___ tu cuarto!", "limpiar · ✅", ["limpia", "limpias", "limpie", "limpiar"], "Affirmative tú = él/ella present form: limpia.", ["4.1"]],
+        ["cmd", "José, ¡___ los platos!", "lavar · ✅", ["lava", "lavas", "laves", "lavar"], "Affirmative tú = él/ella present form: lava.", ["4.1"]],
+        ["cmd", "¡___ la verdad!", "decir · ✅", ["di", "dice", "digas", "dices"], "decir is irregular: di.", ["4.1"]],
+        ["cmd", "¡___ aquí, por favor!", "venir · ✅", ["ven", "viene", "vienes", "vengas"], "venir is irregular: ven.", ["4.1"]],
+        ["cmd", "¡___ la mesa!", "poner · ✅", ["pon", "pone", "pones", "pongas"], "poner is irregular: pon.", ["4.1"]],
+        ["cmd", "¡___ la tarea!", "hacer · ✅", ["haz", "hace", "hagas", "has"], "hacer is irregular: haz (with a z).", ["4.1"]],
+        ["cmd", "¡___ de la casa ahora!", "salir · ✅", ["sal", "sale", "sales", "salgas"], "salir is irregular: sal.", ["4.1"]],
+        ["cmd", "¡___ paciencia!", "tener · ✅", ["ten", "tiene", "tienes", "tengas"], "tener is irregular: ten.", ["4.1"]],
+        ["cmd", "¡___ bueno en el colegio!", "ser · ✅", ["sé", "es", "seas", "eres"], "ser is irregular: sé (with an accent).", ["4.1"]],
+        ["cmd", "¡___ a tu cuarto!", "ir · ✅", ["ve", "va", "vas", "vayas"], "ir is irregular: ve.", ["4.1"]],
+        ["cmd", "Get up! → ¡___!", "levantarse · ✅", ["Levántate", "Te levanta", "Levanta te", "Levántese"], "Attach te to the end and add an accent: levántate.", ["4.1"]],
+        ["cmd", "Brush your teeth! → ¡___ los dientes!", "cepillarse · ✅", ["Cepíllate", "Cepilla", "Te cepillas", "Cepíllese"], "Reflexive pronoun on the end + accent: cepíllate.", ["4.1"]],
+        ["cmd", "¡Come la comida! → ¡___!", "", ["Cómela", "Cómelo", "La come", "Cómelas"], "la comida is feminine singular → la. Attach it and add an accent: cómela.", ["4.1"]],
+        ["cmd", "¡Limpia tu habitación! → ¡___!", "", ["Límpiala", "Límpialo", "La limpias", "Límpiate"], "la habitación → la: límpiala.", ["4.1"]],
+        ["cmd", "¡Come las verduras! → ¡___!", "", ["Cómelas", "Cómelos", "Cómela", "Las come"], "las verduras → las: cómelas.", ["4.1"]],
+        ["cmd", "Tu hijo no se acuesta hasta muy tarde. → ¡___!", "acostarse · ✅", ["Acuéstate", "Acuesta", "Te acuestas", "Acostarte"], "Stem change (o→ue) + te + accent: acuéstate.", ["4.1"]],
+        ["cmd", "La alfombra está sucia. Best command?", "", ["¡Pasa la aspiradora!", "¡Pasas la aspiradora!", "¡No pases la aspiradora!", "¡Pasar la aspiradora!"], "Affirmative tú: pasa. pasar la aspiradora = to vacuum.", ["4.1"]],
+        ["cmd", "Hay mucha basura en la cocina. Best command?", "", ["¡Saca la basura!", "¡Sacas la basura!", "¡Saque la basura!", "¡No saques la basura!"], "Affirmative tú: saca (from sacar).", ["4.1"]],
+        ["cmd", "Don't speak! → ¡No ___!", "hablar · 🚫", ["hables", "habla", "hablas", "hablar"], "-ar: yo hablo → drop -o → add -es: no hables.", ["4.1"]],
+        ["cmd", "Don't eat the cookies. → No ___ las galletas.", "comer · 🚫", ["comas", "comes", "come", "comer"], "-er: yo como → add -as: no comas.", ["4.1"]],
+        ["cmd", "Don't run in the hallway. → No ___ en el pasillo.", "correr · 🚫", ["corras", "corres", "corre", "correr"], "-er: yo corro → no corras.", ["4.1"]],
+        ["cmd", "Don't leave! → ¡No ___!", "salir · 🚫", ["salgas", "sales", "sal", "salas"], "Start from yo: salgo → no salgas.", ["4.1"]],
+        ["cmd", "Don't play! → ¡No ___!", "jugar · 🚫", ["juegues", "juegas", "jueges", "juega"], "yo juego → jueg- + es, and g → gu: no juegues.", ["4.1"]],
+        ["cmd", "No ___ las llaves. Están aquí.", "buscar · 🚫", ["busques", "buscas", "buskes", "busca"], "-car → qu: no busques.", ["4.1"]],
+        ["cmd", "No ___ a los demás.", "juzgar · 🚫", ["juzgues", "juzgas", "juzges", "juzga"], "-gar → gu: no juzgues.", ["4.1"]],
+        ["cmd", "No ___ la tarea a las once de la noche.", "empezar · 🚫", ["empieces", "empiezas", "empiezes", "empieza"], "-zar → c, plus the stem change: no empieces.", ["4.1"]],
+        ["cmd", "Don't open the door. → No ___ la puerta.", "abrir · 🚫", ["abras", "abres", "abre", "abrir"], "-ir: yo abro → no abras.", ["4.1"]],
+        ["cmd", "Don't write your name here. → No ___ tu nombre aquí.", "escribir · 🚫", ["escribas", "escribes", "escribe", "escribir"], "-ir: yo escribo → no escribas.", ["4.1"]],
+        ["cmd", "Don't forget your homework. → No ___ la tarea.", "olvidar · 🚫", ["olvides", "olvidas", "olvida", "olvidar"], "-ar: yo olvido → no olvides.", ["4.1"]],
+        ["cmd", "Don't make the bed. → No ___ la cama.", "hacer · 🚫", ["hagas", "haces", "haz", "hacer"], "yo hago → no hagas.", ["4.1"]],
+        ["cmd", "No ___ a la fiesta sin permiso.", "ir · 🚫", ["vayas", "vas", "ve", "vayes"], "ir is irregular: no vayas.", ["4.1"]],
+        ["cmd", "No ___ triste. ¡Todo va a estar bien!", "estar · 🚫", ["estés", "estás", "está", "seas"], "estar is irregular: no estés.", ["4.1"]],
+        ["cmd", "No ___ malo con tu hermana.", "ser · 🚫", ["seas", "eres", "sé", "estés"], "ser is irregular: no seas.", ["4.1"]],
+        ["cmd", "No le ___ tu contraseña a nadie.", "dar · 🚫", ["des", "das", "da", "dieras"], "dar is irregular: no des.", ["4.1"]],
+        ["cmd", "Affirmative tú commands use which form?", "", ["the él/ella present form", "the yo present form", "the infinitive", "the preterite"], "¡Come! ¡Limpia! = the él/ella present form.", ["4.1"]],
+        ["cmd", "Negative tú command of an -AR verb: take yo, drop -o, add…", "", ["-es", "-as", "-a", "-e"], "-ar verbs switch to -es: no hables.", ["4.1"]],
+        ["cmd", "Negative tú command of an -ER / -IR verb: take yo, drop -o, add…", "", ["-as", "-es", "-a", "-e"], "-er/-ir verbs switch to -as: no comas, no escribas.", ["4.1"]],
+        ["cmd", "Why does \"levántate\" have an accent?", "", ["Adding te keeps the stress on the same syllable", "Because it is negative", "Every command has an accent", "Because it is plural"], "leVANta → leVÁNtate. The accent keeps the stress in the same place.", ["4.1"]],
+        ["cmd", "Tell a friend not to worry:", "preocuparse · 🚫", ["No te preocupes", "No preocúpate", "No te preocupas", "No preocupes te"], "Negative: the pronoun goes before the verb: no te preocupes.", ["4.1"]],
+        ["cmd", "Tell your brother not to get angry:", "enojarse · 🚫", ["No te enojes", "No enójate", "No te enojas", "No enojes te"], "Negative: no te enojes.", ["4.1"]],
+        ["cmd", "Tell a stressed friend to relax:", "relajarse · ✅", ["¡Relájate!", "¡Relaja!", "¡Te relajas!", "¡Relajarte!"], "Affirmative: attach te + accent: relájate.", ["4.1"]],
+        ["cmd", "A bully bothers you. Advice: ¡___ ayuda!", "pedir · ✅", ["Pide", "Pedí", "Pida", "Pede"], "pedir (e→i): él pide → ¡Pide ayuda!", ["4.1"]],
+        ["cmd", "Your friend hides how she feels: ¡___ tus sentimientos!", "mostrar · ✅", ["Muestra", "Mostra", "Muestras", "Muestres"], "mostrar (o→ue): él muestra → ¡Muestra!", ["4.1"]],
+        ["cmd", "Your friend is afraid: ¡No ___ miedo!", "tener · 🚫", ["tengas", "tienes", "ten", "tener"], "yo tengo → no tengas miedo.", ["4.1"]],
+        ["cmd", "You saw bullying. Your friend says: ¡___ el acoso!", "denunciar · ✅", ["Denuncia", "Denuncias", "Denuncies", "Denunciar"], "¡Denuncia! = Report it!", ["4.1"]],
+        ["cmd", "¡No ___ tus sentimientos!", "esconder · 🚫", ["escondas", "escondes", "esconde", "esconder"], "-er: yo escondo → no escondas.", ["4.1"]],
+        ["vocab", "You failed a test you studied hard for. You feel…", "", ["decepcionado/a", "emocionado/a", "aburrido/a", "asustado/a"], "decepcionado/a = disappointed (false friend: not \"deceived\"!).", ["4.1"]],
+        ["vocab", "Tomorrow you leave for a fun trip! You feel…", "", ["emocionado/a", "avergonzado/a", "estresado/a", "decepcionado/a"], "emocionado/a = excited.", ["4.1"]],
+        ["vocab", "You tripped in front of the whole class. You feel…", "", ["avergonzado/a", "emocionado/a", "aburrido/a", "decepcionado/a"], "avergonzado/a = embarrassed.", ["4.1"]],
+        ["vocab", "You have three tests tomorrow. You feel…", "", ["estresado/a", "aburrido/a", "emocionado/a", "avergonzado/a"], "estresado/a = stressed.", ["4.1"]],
+        ["vocab", "A movie with nothing happening makes you…", "", ["aburrido/a", "asustado/a", "emocionado/a", "estresado/a"], "aburrido/a = bored.", ["4.1"]],
+        ["vocab", "A scary noise at night makes you…", "", ["asustado/a", "aburrido/a", "avergonzado/a", "decepcionado/a"], "asustado/a = scared.", ["4.1"]],
+        ["vocab", "\"el / la testigo\" means…", "", ["witness", "victim", "bully", "judge"], "el/la testigo = witness.", ["4.1"]],
+        ["vocab", "\"denunciar\" means…", "", ["to report", "to deny", "to bother", "to judge"], "denunciar = to report.", ["4.1"]],
+        ["vocab", "Someone sees bullying and does nothing. They are…", "", ["cómplice", "víctima", "empático", "emocionado"], "ser cómplice = to be complicit.", ["4.1"]],
+        ["vocab", "\"la persona que acosa\" is the…", "", ["bully", "victim", "witness", "friend"], "acosar = to bully/harass.", ["4.1"]],
+        ["vocab", "\"burlarse de\" means…", "", ["to make fun of", "to bother", "to worry", "to hug"], "burlarse de = to make fun of.", ["4.1"]],
+        ["vocab", "The opposite of \"mostrar los sentimientos\" is…", "", ["esconder los sentimientos", "dar un abrazo", "apoyar", "respetar"], "mostrar ≠ esconder = show ≠ hide.", ["4.1"]],
+        ["vocab", "\"dar consejos\" = ___", "", ["hacer recomendaciones", "dar un abrazo", "tomar un descanso", "pedir ayuda"], "Both mean to give advice.", ["4.1"]],
+        ["vocab", "\"comer sano\" = comer ___", "", ["saludable", "salado", "solo", "sucio"], "sano = saludable = healthy.", ["4.1"]],
+        ["vocab", "\"la autoestima\" means…", "", ["self-esteem", "self-defense", "emotional health", "happiness"], "la autoestima = self-esteem.", ["4.1"]],
+        ["vocab", "\"lastimar los sentimientos\" means…", "", ["to hurt someone's feelings", "to hide your feelings", "to show your feelings", "to get angry"], "lastimar = to hurt.", ["4.1"]],
+        ["vocab", "\"ser empático/a\" means…", "", ["to be empathetic", "to be emotional", "to be complicit", "to be embarrassed"], "empático = able to feel what others feel.", ["4.1"]],
+        ["vocab", "Which phrase means \"to enjoy your free time\"?", "", ["disfrutar del tiempo libre", "tomar un descanso", "crecer profesionalmente", "cuidar el cuerpo"], "disfrutar = to enjoy.", ["4.1"]],
+        ["vocab", "\"escuchar con atención\" means…", "", ["to listen carefully", "to pay attention to the teacher", "to hear a noise", "to ask for help"], "con atención = carefully.", ["4.1"]],
+        ["vocab", "Which one is NOT a healthy way to treat a friend?", "", ["juzgar", "apoyar", "respetar", "escuchar con atención"], "juzgar = to judge.", ["4.1"]],
     ];
-    const GTAG = { imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pres: ['Presente', 'bg-teal-100 text-teal-700'], pret: ['Pretérito', 'bg-amber-100 text-amber-700'], mix: ['Pretérito vs. imperfecto', 'bg-indigo-100 text-indigo-700'], vocab: ['Concepto y vocab', 'bg-purple-100 text-purple-700'] };
+    const GTAG = { imp: ['Imperfecto', 'bg-pink-100 text-pink-700'], pres: ['Presente', 'bg-teal-100 text-teal-700'], pret: ['Pretérito', 'bg-amber-100 text-amber-700'], mix: ['Pretérito vs. imperfecto', 'bg-indigo-100 text-indigo-700'], vocab: ['Concepto y vocab', 'bg-purple-100 text-purple-700'], cmd: ['Mandatos (tú)', 'bg-rose-100 text-rose-700'] };
     let gqFilter = 'all', gqList = [], gqI = 0, gqRight = 0, gqMissed = [];
-    const GQ_TYPES = [['all', 'Todo'], ['pret', 'Pretérito'], ['imp', 'Imperfecto'], ['mix', 'Pret. vs. imp.'], ['pres', 'Presente'], ['vocab', 'Vocab y conceptos']];
+    const GQ_TYPES = [['all', 'Todo'], ['cmd', 'Mandatos'], ['pret', 'Pretérito'], ['imp', 'Imperfecto'], ['mix', 'Pret. vs. imp.'], ['pres', 'Presente'], ['vocab', 'Vocab y conceptos']];
     function gqFilters() {
         const opts = GQ_TYPES.filter(([t]) => t === 'all' || GQ.some(q => q[0] === t && inUnit(q[5])));
         if (!opts.some(([t]) => t === gqFilter)) gqFilter = 'all';
@@ -1126,7 +1281,7 @@
     const ALL_VOCAB = vocabData.slice();
     const CAT_UNIT = {
         'Las Actividades': '2.2', 'El Alojamiento': '2.2', 'Los Números Ordinales': '2.2', 'Las Direcciones': '2.2', 'Describir Experiencias': '2.2', 'Experiencias Positivas': '2.2', 'Experiencias Negativas': '2.2',
-        'Conseguir Objetos': '3.2', 'La Biografía': '3.2', 'Contar una Historia': '3.2', 'Los Números 1000–100 000': '3.2', 'Reaccionar': '3.2',
+        'Conseguir Objetos': '3.2', 'Los Estados de Ánimo': '4.1', 'El Acoso Escolar': '4.1', 'El Bienestar Personal': '4.1', 'Acciones para Sentirse Bien': '4.1', 'Las Relaciones Personales': '4.1', 'La Biografía': '3.2', 'Contar una Historia': '3.2', 'Los Números 1000–100 000': '3.2', 'Reaccionar': '3.2',
     };
     ALL_VOCAB.forEach(v => v.u = v.cat === 'Medios de Transporte' ? (/^ir (en|a pie)/.test(v.es) ? '2.2' : '3.1') : (CAT_UNIT[v.cat] || '3.1'));
     function fillVocabCats() {
@@ -1142,10 +1297,59 @@
         loadFlashcard(); loadQuiz();
     }
 
+
+    /* ---------- 4.1 command typing drill ---------- */
+    const CMDS = [
+        ['hablar','speak','habla','hables'],['mirar','look','mira','mires'],['jugar','play','juega','juegues'],['comer','eat','come','comas'],
+        ['correr','run','corre','corras'],['salir','leave','sal','salgas'],['limpiar','clean','limpia','limpies'],['lavar','wash','lava','laves'],
+        ['escribir','write','escribe','escribas'],['abrir','open','abre','abras'],['olvidar','forget','olvida','olvides'],['hacer','do / make','haz','hagas'],
+        ['tener','have','ten','tengas'],['venir','come','ven','vengas'],['poner','put','pon','pongas'],['decir','say / tell','di','digas'],
+        ['ser','be','sé','seas'],['ir','go','ve','vayas'],['dar','give','da','des'],['estar','be','está','estés'],
+        ['buscar','look for','busca','busques'],['juzgar','judge','juzga','juzgues'],['empezar','start','empieza','empieces'],['apoyar','support','apoya','apoyes'],
+        ['respetar','respect','respeta','respetes'],['escuchar','listen','escucha','escuches'],['molestar','bother','molesta','molestes'],['mostrar','show','muestra','muestres'],
+        ['esconder','hide','esconde','escondas'],['pedir','ask for','pide','pidas'],['denunciar','report','denuncia','denuncies'],['lastimar','hurt','lastima','lastimes'],
+        ['relajarse','relax','relájate','te relajes'],['preocuparse','worry','preocúpate','te preocupes'],['enojarse','get angry','enójate','te enojes'],
+        ['levantarse','get up','levántate','te levantes'],['acostarse','go to bed','acuéstate','te acuestes'],['burlarse','make fun','búrlate','te burles'],
+    ];
+    let cmdMode = 'mix', cmdItem = null, cmdNeg = false, cmdDone = false, cmdTried = false, cmdRight = 0, cmdTotal = 0;
+    const cmdNorm = x => plain(x.toLowerCase()).replace(/[¡!¿?.,]/g, '').replace(/\s+/g, ' ').trim().replace(/^no /, '');
+    chipRow($g('cmd-modes'), [['aff', '✅ Afirmativo'], ['neg', '🚫 Negativo'], ['mix', '🎲 Mezcla']], 'mix', v => { cmdMode = v; cmdNext(); });
+    function cmdNext() {
+        cmdItem = shuf(CMDS)[0]; cmdNeg = cmdMode === 'neg' || (cmdMode === 'mix' && Math.random() < .5);
+        cmdDone = false; cmdTried = false;
+        const [inf, en] = cmdItem;
+        $g('cmd-tag').textContent = cmdNeg ? '🚫 Negativo' : '✅ Afirmativo';
+        $g('cmd-tag').className = 'inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ' + (cmdNeg ? 'bg-rose-100 text-rose-700' : 'bg-green-100 text-green-700');
+        $g('cmd-en').textContent = (cmdNeg ? "Don't " : '') + en + '!';
+        $g('cmd-inf').textContent = '(' + inf + ')';
+        $g('cmd-pre').textContent = cmdNeg ? '¡No' : '¡';
+        const i = $g('cmd-in'); i.value = ''; i.className = i.className.replace(/ (border-green-400|border-red-300)/g, '');
+        $g('cmd-fb').textContent = ''; $g('cmd-next').classList.add('hidden');
+    }
+    function cmdAns() { return cmdNeg ? cmdItem[3] : cmdItem[2]; }
+    function cmdCheck() {
+        if (cmdDone) return cmdNext();
+        const ok = cmdNorm($g('cmd-in').value) === cmdNorm(cmdAns());
+        if (!cmdTried) { cmdTotal++; if (ok) cmdRight++; updateScoreboard(ok); }
+        cmdTried = true;
+        $g('cmd-in').classList.add(ok ? 'border-green-400' : 'border-red-300');
+        $g('cmd-fb').innerHTML = ok ? `<span class="text-green-600">¡Perfecto! ¡${cmdNeg ? 'No ' : ''}${cmdAns()}!</span>` : '<span class="text-red-500">Casi… try again or tap Ver respuesta.</span>';
+        if (ok) { cmdDone = true; $g('cmd-next').classList.remove('hidden'); }
+        $g('cmd-score').textContent = `${cmdRight} / ${cmdTotal} first try`;
+    }
+    function cmdReveal() {
+        if (!cmdTried) { cmdTotal++; updateScoreboard(false); cmdTried = true; }
+        cmdDone = true;
+        $g('cmd-fb').innerHTML = `<span class="text-purple-600">¡${cmdNeg ? 'No ' : ''}${cmdAns()}!</span>`;
+        $g('cmd-next').classList.remove('hidden');
+        $g('cmd-score').textContent = `${cmdRight} / ${cmdTotal} first try`;
+    }
+    cmdNext();
+
     /* unit selector: filters vocab, lessons, grammar practice and sets conjugation defaults */
-    const UNITS = [['all', '📚 Todo'], ['2.2', '✈️ 2.2 Viajes'], ['3.1', '🧸 3.1 Antes y ahora'], ['3.2', '📖 3.2 Biografías']];
-    const UNIT_NAME = { all: 'R2 · Repaso para el examen', '2.2': 'Unidad 2.2 · Viajes y el pretérito', '3.1': 'Unidad 3.1 · Antes y ahora · El imperfecto', '3.2': 'Unidad 3.2 · Biografías · Pretérito irregular' };
-    const UNIT_CONJ = { all: ['pret', 'all'], '2.2': ['pret', 'reg'], '3.1': ['imp', 'all'], '3.2': ['pret', 'irr'] };
+    const UNITS = [['all', '📚 Todo'], ['2.2', '✈️ 2.2 Viajes'], ['3.1', '🧸 3.1 Antes y ahora'], ['3.2', '📖 3.2 Biografías'], ['4.1', '💬 4.1 Bienestar y mandatos']];
+    const UNIT_NAME = { all: 'R2 · Repaso para el examen', '2.2': 'Unidad 2.2 · Viajes y el pretérito', '3.1': 'Unidad 3.1 · Antes y ahora · El imperfecto', '3.2': 'Unidad 3.2 · Biografías · Pretérito irregular', '4.1': 'Unidad 4.1 · Bienestar · Mandatos con tú' };
+    const UNIT_CONJ = { all: ['pret', 'all'], '2.2': ['pret', 'reg'], '3.1': ['imp', 'all'], '3.2': ['pret', 'irr'], '4.1': ['pres', 'all'] };
     function setUnit(u) {
         UNIT = u;
         try { localStorage.setItem('spUnit', u); } catch (e) {}
@@ -1160,6 +1364,7 @@
         document.querySelectorAll('.unit-label').forEach(el => el.textContent = UNIT_NAME[u]);
         fillVocabCats(); setVocabCat('');
         renderLessons(); gqFilters(); gqStart();
+        $g('cmd-box').classList.toggle('hidden', !inUnit(['4.1']));
         [cjT, cjG] = UNIT_CONJ[u];
         chipRow($g('cj-tense'), TENSE_OPTS, cjT, TENSE_CB); chipRow($g('cj-group'), GROUP_OPTS, cjG, GROUP_CB); cjNext();
         if (!$g('view-versus').classList.contains('hidden')) renderVersus();
