@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survivor 51 Trivia: Jungle Edition</title>
+<meta name="description" content="Spoiler-safe Survivor 51 trivia by episode, plus a play-it-yourself Survivor simulation game. No winner spoilers!">
+<meta name="marka-icon" content="🌴">
+<meta name="marka-subject" content="TV Trivia">
+<meta name="theme-color" content="#0c2a18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2416;--jungle:#123b22;--leaf:#2f8f4e;--lime:#9be15d;--moss:#cfe8a9;--bark:#6b4423;--bark2:#8a5a2e;--sand:#f6e7c1;--sand2:#efd9a2;
+ --fire:#ff8a1f;--ember:#e8451e;--ink:#22190f;--sky:#7fd3e6;--head:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--body);color:var(--sand);min-height:100vh;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(120% 70% at 50% -10%,#1f5a33 0%,transparent 60%),linear-gradient(180deg,#0f3220,#0b2416 55%,#081a10);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.redact:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.leaves{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.leaves svg{position:absolute;opacity:.9;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.l1{top:-40px;left:-50px;width:230px;transform:rotate(18deg);animation:sway 7s ease-in-out infinite}
+.l2{top:-30px;right:-60px;width:250px;transform:scaleX(-1) rotate(14deg);animation:sway2 8s ease-in-out infinite}
+.l3{bottom:-70px;left:-70px;width:220px;transform:rotate(-160deg);opacity:.55}
+.l4{bottom:-60px;right:-70px;width:230px;transform:rotate(160deg) scaleX(-1);opacity:.55}
+@keyframes sway{50%{transform:rotate(23deg)}}@keyframes sway2{50%{transform:scaleX(-1) rotate(9deg)}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:14px 16px 70px}
+.hub{display:inline-block;font-weight:800;font-size:13px;color:var(--moss);text-decoration:none;background:rgba(0,0,0,.3);border:1px solid rgba(207,232,169,.35);padding:6px 12px;border-radius:999px}
+.mast{text-align:center;padding:12px 0 6px}
+.torches{display:flex;justify-content:center;gap:10px;margin-bottom:4px}
+.torch{width:14px;height:44px;position:relative;margin:0 6px}
+.torch::before{content:"";position:absolute;bottom:0;left:4px;width:6px;height:30px;border-radius:2px;background:linear-gradient(90deg,var(--bark),var(--bark2))}
+.torch i{position:absolute;bottom:26px;left:0;width:14px;height:20px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff2a8,var(--fire) 45%,var(--ember));box-shadow:0 0 18px var(--fire);animation:flame .35s infinite alternate}
+@keyframes flame{to{transform:scale(1.08,1.15) rotate(3deg)}}
+h1{font-family:var(--head);font-weight:400;margin:2px 0;font-size:clamp(46px,13vw,86px);line-height:.95;letter-spacing:.02em;color:var(--sand);
+ text-shadow:0 3px 0 var(--bark),0 6px 0 #3d2612,0 10px 24px rgba(0,0,0,.6)}
+h1 small{display:block;font-size:.36em;letter-spacing:.2em;color:var(--lime);text-shadow:0 2px 0 #1b4a2a}
+.tag{margin:6px 0 0;color:var(--moss);font-weight:700}
+.modes{display:flex;gap:10px;margin:18px 0 6px}
+.modes button{flex:1;border:0;border-radius:16px;padding:14px 8px;font-family:var(--head);font-size:21px;letter-spacing:.03em;color:var(--ink);
+ background:linear-gradient(180deg,var(--sand),var(--sand2));box-shadow:0 5px 0 var(--bark),0 10px 18px rgba(0,0,0,.35)}
+.modes button[aria-pressed=true]{background:linear-gradient(180deg,var(--lime),#6cc23c);box-shadow:0 5px 0 #2d6b1d,0 10px 18px rgba(0,0,0,.35)}
+.shield{margin:14px 0;background:rgba(0,0,0,.28);border:2px dashed rgba(155,225,93,.45);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shield b{font-family:var(--head);font-weight:400;font-size:20px;color:var(--lime)}
+.shield .ctl{display:flex;align-items:center;gap:8px;margin-left:auto}
+.shield .ctl button{width:38px;height:38px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-weight:900;font-size:20px;box-shadow:0 3px 0 var(--bark)}
+.shield .ctl span{min-width:88px;text-align:center;font-weight:900}
+.shield p{margin:0;flex-basis:100%;font-size:13px;color:var(--moss)}
+.label{font-family:var(--head);font-size:24px;margin:22px 0 10px;color:var(--sand);letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;text-align:left;border:0;padding:14px 14px 12px;border-radius:18px;color:var(--ink);overflow:hidden;
+ background:linear-gradient(160deg,var(--sand),var(--sand2));box-shadow:inset 0 0 0 4px var(--bark2),inset 0 0 0 7px #f3dcaa,0 8px 0 #3d2612,0 14px 24px rgba(0,0,0,.4);transition:transform .15s}
+.card:hover{transform:translateY(-3px) rotate(-.6deg)}
+.card .ep{font-family:var(--head);font-size:13px;letter-spacing:.12em;color:var(--bark)}
+.card .t{display:block;font-family:var(--head);font-size:23px;line-height:1.05;margin:4px 0 4px}
+.card .s{display:block;font-size:13.5px;font-weight:700;color:#5b4428}
+.card .st{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:900}
+.meter{flex:1;height:8px;border-radius:5px;background:rgba(107,68,35,.2);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--lime))}
+.idol{position:absolute;right:10px;top:8px;font-size:24px}
+.card.locked{background:linear-gradient(160deg,#2b4f33,#1b3a24);color:var(--moss);box-shadow:inset 0 0 0 4px #3e6b43,0 8px 0 #0b1d10,0 14px 24px rgba(0,0,0,.4)}
+.card.locked .ep,.card.locked .s{color:var(--moss)}
+.card.locked::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 20 C30 40 50 0 80 25 S120 10 120 30' stroke='%235aa556' stroke-width='5' fill='none'/%3E%3Cpath d='M0 80 C25 60 60 100 90 75 S110 90 120 70' stroke='%233f8a45' stroke-width='5' fill='none'/%3E%3Cellipse cx='28' cy='30' rx='9' ry='5' fill='%2373c26a' transform='rotate(-30 28 30)'/%3E%3Cellipse cx='86' cy='22' rx='9' ry='5' fill='%2373c26a' transform='rotate(25 86 22)'/%3E%3Cellipse cx='60' cy='88' rx='9' ry='5' fill='%2366b45e' transform='rotate(-20 60 88)'/%3E%3C/svg%3E")}
+.card.locked .t::before{content:"🔒 "}
+.card.final{cursor:default}
+.panel{background:linear-gradient(170deg,var(--sand),#f1dfb2);color:var(--ink);border-radius:20px;padding:20px 18px 22px;position:relative;
+ box-shadow:inset 0 0 0 5px var(--bark2),inset 0 0 0 8px #f6e4b8,0 10px 0 #3d2612,0 18px 30px rgba(0,0,0,.45)}
+.back{border:0;background:rgba(0,0,0,.3);color:var(--moss);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;margin:6px 0 10px;border:1px solid rgba(207,232,169,.35)}
+.fh .k{font-family:var(--head);color:var(--lime);letter-spacing:.12em;font-size:14px}
+.fh h2{font-family:var(--head);font-weight:400;font-size:clamp(32px,8vw,48px);margin:2px 0 4px;line-height:1;color:var(--sand);text-shadow:0 3px 0 #3d2612}
+.fh p{margin:0 0 12px;color:var(--moss);font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:12px;padding:11px;font-family:var(--head);font-size:19px;background:rgba(0,0,0,.3);color:var(--moss)}
+.tabs button[aria-selected=true]{background:var(--lime);color:#173b1f}
+.panel h3{font-family:var(--head);font-weight:400;color:var(--bark);font-size:21px;margin:0 0 8px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:7px 0;font-weight:700;line-height:1.45}
+.redact{background:#2f5a35;color:transparent;border-radius:4px;padding:0 4px;cursor:pointer;user-select:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.redact.open{background:rgba(155,225,93,.45);color:var(--ink);user-select:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13.5px;font-weight:700;color:#5b4428}
+.chip{border:2px solid var(--bark);background:transparent;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:800;color:var(--bark)}
+.go{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;padding:14px;font-family:var(--head);font-size:23px;color:#fff;background:linear-gradient(180deg,var(--fire),var(--ember));box-shadow:0 5px 0 #8a2a10}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8a2a10}
+.qtop{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#5b4428;margin-bottom:6px}
+.vine{height:10px;border-radius:6px;background:rgba(107,68,35,.18);overflow:hidden;margin-bottom:16px}.vine i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--leaf) 0 14px,var(--lime) 14px 18px);transition:width .3s}
+.qk{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.1em;color:#fff;background:var(--leaf);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.qtext{font-size:20px;font-weight:900;line-height:1.3;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:3px solid rgba(107,68,35,.35);background:#fffaf0;border-radius:14px;padding:12px 14px;font-size:16.5px;font-weight:800;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--bark)}.opt.right{border-color:#2f8f4e;background:#dff3d4}.opt.wrong{border-color:var(--ember);background:#fbded3}
+.why{margin-top:14px;padding:12px 14px;border-left:6px solid var(--leaf);background:#fffaf0;border-radius:0 12px 12px 0;font-weight:700}
+.why.no{border-left-color:var(--ember)}
+.next{float:right;margin-top:14px;border:0;border-radius:12px;padding:11px 20px;font-family:var(--head);font-size:19px;background:var(--jungle);color:var(--sand)}
+.clear{clear:both}
+.result{text-align:center}
+.big{font-family:var(--head);font-size:60px;line-height:1;color:var(--bark)}
+.stamp{display:inline-block;margin:12px 0;font-family:var(--head);font-size:30px;padding:6px 16px;border-radius:12px;border:4px solid;transform:rotate(-5deg)}
+.stamp.win{color:#2f8f4e;border-color:#2f8f4e}.stamp.try{color:var(--ember);border-color:var(--ember)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row button{border:3px solid var(--bark);background:transparent;border-radius:12px;padding:10px 14px;font-weight:900;color:var(--bark)}
+.row button.p{background:var(--bark);color:var(--sand)}
+.missed{text-align:left}.missed li{font-size:15px}
+.foot{text-align:center;color:#8fb98a;font-size:12.5px;margin-top:30px;font-weight:700}
+.foot button{background:none;border:0;color:#a9d39f;text-decoration:underline;font-size:12.5px}
+/* ---- sim ---- */
+.sim .hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:#fffaf0;border:2px solid rgba(107,68,35,.3);border-radius:999px;padding:4px 10px;font-weight:900;font-size:13.5px}
+.log{background:#fffaf0;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700;line-height:1.45;border:2px solid rgba(107,68,35,.2)}
+.log p{margin:4px 0}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.act{border:0;border-radius:14px;padding:12px;text-align:left;background:linear-gradient(180deg,#fffaf0,#f3e3bd);box-shadow:0 4px 0 var(--bark2);font-weight:800;color:var(--ink)}
+.act b{display:block;font-family:var(--head);font-weight:400;font-size:19px}
+.act small{font-weight:700;color:#5b4428}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.who{border:2px solid rgba(107,68,35,.3);background:#fffaf0;border-radius:12px;padding:8px 10px;text-align:left;font-weight:800;color:var(--ink)}
+.who small{display:block;font-weight:700;color:#5b4428}
+.hearts{letter-spacing:1px}
+.ally{outline:3px solid var(--leaf)}
+.tribebar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tb{font-size:12.5px;font-weight:900;border-radius:999px;padding:3px 9px;color:#fff}
+.mini{text-align:center}
+.track{position:relative;height:46px;border-radius:12px;background:linear-gradient(90deg,#e8c98a,#f6e7c1);border:3px solid var(--bark);overflow:hidden;margin:14px 0}
+.zone{position:absolute;top:0;bottom:0;background:rgba(47,143,78,.55)}
+.zone.core{background:rgba(155,225,93,.9)}
+.needle{position:absolute;top:-2px;bottom:-2px;width:6px;border-radius:3px;background:var(--ember);box-shadow:0 0 8px var(--ember)}
+.tap{font-family:var(--head);font-size:26px;border:0;border-radius:16px;padding:14px 30px;background:linear-gradient(180deg,var(--fire),var(--ember));color:#fff;box-shadow:0 5px 0 #8a2a10}
+.vote{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.parch{background:#fbf1d6;border:2px dashed var(--bark2);border-radius:10px;padding:10px;text-align:center;font-family:var(--head);font-size:22px;margin:6px 0;animation:pop .35s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="leaves" aria-hidden="true">
+ <svg class="l1" viewBox="0 0 200 200"><path d="M10 190 C40 120 90 60 190 20 C170 90 120 150 10 190Z" fill="#2f8f4e"/><path d="M10 190 C70 130 120 80 190 20" stroke="#1d5e32" stroke-width="4" fill="none"/><path d="M60 140 l-30 -20 M90 110 l-28 -28 M120 80 l-20 -34 M80 130 l40 4 M110 100 l42 0 M140 70 l36 -6" stroke="#1d5e32" stroke-width="3"/></svg>
+ <svg class="l2" viewBox="0 0 200 200"><path d="M20 180 C30 100 80 40 180 10 C160 80 120 150 20 180Z" fill="#3aa35a"/><path d="M20 180 C80 120 120 70 180 10" stroke="#1d5e32" stroke-width="4" fill="none"/><path d="M60 140 l-20 -30 M90 110 l-14 -36 M120 80 l-6 -38 M75 135 l42 2 M105 104 l44 -4" stroke="#1d5e32" stroke-width="3"/></svg>
+ <svg class="l3" viewBox="0 0 200 200"><path d="M10 190 C40 120 90 60 190 20 C170 90 120 150 10 190Z" fill="#256f3e"/></svg>
+ <svg class="l4" viewBox="0 0 200 200"><path d="M10 190 C40 120 90 60 190 20 C170 90 120 150 10 190Z" fill="#256f3e"/></svg>
+</div>
+<div class="wrap" id="app"></div>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+<script>
+const CAST = [
+ ["Aaliyah Puglia",24,"Chef","Gloucester City, NJ"],["Alexis Levine",34,"Criminal defense attorney","Atlanta, GA"],
+ ["Thien-An Nguyen",24,"Medical student","Fort Worth, TX"],["Ana Sani",34,"Voice actress","Richmond Hill, Ontario"],
+ ["Jelly Loblack",29,"Sociology professor","Garland, TX"],["Brady Booker",27,"Pro wrestler","La Salle, IL"],
+ ["Carter Krull",24,"Livestock farmer","Rock Rapids, IA"],["Cristian Chavez",26,"Head of HR","Salt Lake City, UT"],
+ ["Danny \"Kilby\" Kilby",30,"Game designer","Mount Forest, Ontario"],["Devin Way",33,"Actor","Lufkin, TX"],
+ ["Eric Macksoud",34,"Mental health counselor","Lincoln, RI"],["Jenna Doore",30,"Wedding photographer","Perrysburg, OH"],
+ ["Kristin Flickinger",49,"Crisis management","Ketchum, ID"],["Lewis Kelly",28,"Farmer","Dublin, Ireland"],
+ ["Linnea Capobianco",25,"Entrepreneur","Kearny, NJ"],["Maggie Nestor",40,"Farmer","Middleway, WV"],
+ ["Mike Pinsky",32,"Baseball executive","New York City"],["Ori Jean-Charles",27,"Personal trainer","Spring Valley, NY"],
+ ["Patt Cannaday",33,"Federal prosecutor","Tampa, FL"],["Rob Antonson",40,"Airline gate agent","Johnston, RI"],
+ ["Sharonda Cox",34,"OB-GYN resident","Pompano Beach, FL"]
+];
+const FILES = [
+{ id:"cast", kind:"pre", num:"🧭", title:"Meet the Castaways", sub:"Jobs, ages and hometowns. No results!",
+  notes:[
+   "Season 51 has [[21]] castaways playing for [[26 days]].",
+   "It's set in the [[Mamanuca Islands, Fiji]], the show's [[19th]] straight season there.",
+   "It's the first [[\"Open Era\"]] season: any idol, twist or advantage from past seasons can show up.",
+   "For the first time since [[Season 40]], the castaways start in [[two tribes]] instead of three.",
+   "The new Tribal Council set has a [[whale]] theme, with a village covered in giant [[bones]].",
+   "Ages range from [[24]] to [[49]]. The jobs include a pro wrestler, a baseball executive, a chef and [[three farmers]]."
+  ],
+  qs:[
+   {q:"Where was Survivor 51 filmed?",a:"The Mamanuca Islands, Fiji",w:["The Philippines","Panama","Samoa"],why:"It was the 19th straight season in Fiji's Mamanuca Islands."},
+   {q:"How many days long is Survivor 51?",a:"26",w:["39","21","30"],why:"New-era seasons run 26 days."},
+   {q:"How many castaways started Season 51?",a:"21",w:["18","20","24"],why:"There were 21 castaways, an odd number."},
+   {q:"What is Season 51's big new idea called?",a:"The Open Era",w:["The New Era","Blood vs. Water","Edge of Extinction"],why:"In the Open Era, any twist or advantage from past seasons can return."},
+   {q:"What animal is the season's theme, all the way to the Tribal Council set?",a:"A whale",w:["A shark","A sea turtle","An octopus"],why:"There's a whale logo, a whale idol, and a Tribal set covered in giant bones."},
+   {q:"How many starting tribes are there?",a:"Two",w:["Three","Four","One"],why:"It's the first two-tribe start since Season 40."},
+   {q:"Which castaway is a pro wrestler?",a:"Brady Booker",w:["Carter Krull","Mike Pinsky","Ori Jean-Charles"],why:"Brady is a 27-year-old pro wrestler."},
+   {q:"Which castaway is a baseball executive?",a:"Mike Pinsky",w:["Eric Macksoud","Devin Way","Lewis Kelly"],why:"Mike works in baseball and lives in New York City."},
+   {q:"Which castaway is a game designer?",a:"Danny \"Kilby\" Kilby",w:["Cristian Chavez","Brady Booker","Rob Antonson"],why:"Kilby designs games and is from Ontario, Canada."},
+   {q:"Which castaway is a voice actress?",a:"Ana Sani",w:["Linnea Capobianco","Jenna Doore","Patt Cannaday"],why:"Ana voices audiobooks and animated projects."},
+   {q:"Which castaway is a sociology professor?",a:"Jelly Loblack",w:["Sharonda Cox","Kristin Flickinger","Alexis Levine"],why:"Angelica \"Jelly\" Loblack teaches sociology."},
+   {q:"Which castaway was born in Dublin, Ireland?",a:"Lewis Kelly",w:["Kilby","Eric Macksoud","Carter Krull"],why:"Lewis is an Irish farmer who lives in Puerto Rico."},
+   {q:"Who is the oldest castaway, at 49?",a:"Kristin Flickinger",w:["Maggie Nestor","Rob Antonson","Sharonda Cox"],why:"Kristin works in crisis management."},
+   {q:"What is Rob Antonson's job?",a:"Airline gate agent",w:["Pilot","Chef","Police officer"],why:"Rob is a 40-year-old gate agent from Rhode Island."},
+   {q:"Which castaway is an OB-GYN resident (a doctor in training)?",a:"Sharonda Cox",w:["Thien-An Nguyen","Patt Cannaday","Jelly Loblack"],why:"Thien-An is a medical student; Sharonda is already a resident."},
+   {q:"What is Devin Way's job?",a:"Actor",w:["Chef","Lawyer","Farmer"],why:"Devin is an actor from Lufkin, Texas."},
+   {q:"Which castaway is a federal prosecutor?",a:"Patt Cannaday",w:["Alexis Levine","Jenna Doore","Linnea Capobianco"],why:"Alexis is the criminal defense attorney, so they're on opposite sides of the courtroom!"},
+   {q:"Which castaway is a mental health counselor?",a:"Eric Macksoud",w:["Cristian Chavez","Mike Pinsky","Ori Jean-Charles"],why:"Eric is from Lincoln, Rhode Island."}
+  ]},
+{ id:"e1", num:"1", title:"Permanent Uncertainty", sub:"Sept. 23 · Two tribes, one exile",
+  notes:[
+   "The castaways waited on a ship until Jeff arrived by boat. Then they grabbed supplies and [[swam to shore]].",
+   "Jeff introduced the [[Open Era]]: \"Predictability is gone.\"",
+   "Tribes: [[Toka (yellow)]] and [[Savu (purple)]]. [[Lewis]] ended up alone on [[Exile Island]].",
+   "Patt's pants didn't make it to shore, earning her the nickname [[\"Pantsless Patt.\"]]",
+   "Kilby had only learned to [[swim]] [[two months]] before the game.",
+   "Negotiators [[Kristin]] (Savu) and [[Kilby]] (Toka) ended their meeting in a [[thumb war]] and made a small alliance.",
+   "[[Rob]] found the first hidden immunity idol and kept it secret.",
+   "On Exile, Lewis could win an idol by chopping down a [[mast]] with a small axe, but [[ran out of time]].",
+   "The players voted on whether to get rid of [[fire-making]]. Only [[5 of 20]] wanted it gone, so it stayed.",
+   "Jeff announced the [[coin flip]] from Survivor 50 is back: call it right, earn [[$1 million more]] for the prize and safety; miss, and you're out.",
+   "The tribe immunity idol is shaped like a [[whale]]. [[Savu]] won the puzzle challenge.",
+   "Brady hurt his [[Achilles]]. Aaliyah was criticized for slow ball retrieval.",
+   "Patt tipped off [[Jenna]] that she was the target. Jenna told Brady that Aaliyah wanted him gone, splitting the tribe.",
+   "Jenna and Aaliyah both played a [[Shot in the Dark]]. Both read [[\"Not Safe.\"]]",
+   "[[Aaliyah]] became the first person voted out."
+  ],
+  qs:[
+   {q:"What did Jeff call the new style of game that starts in Season 51?",a:"The Open Era",w:["The Golden Era","The New Era","The Final Era"],why:"\"Predictability is gone,\" said Jeff."},
+   {q:"What are the two starting tribes?",a:"Toka (yellow) and Savu (purple)",w:["Toka (red) and Dina (blue)","Savu (yellow) and Dina (red)","Tovuto (blue) and Toka (green)"],why:"Toka wears yellow; Savu wears purple."},
+   {q:"Who ended up alone on Exile Island before tribes were set?",a:"Lewis",w:["Kilby","Rob","Aaliyah"],why:"Lewis missed the first challenge and Tribal Council."},
+   {q:"Why is Patt nicknamed \"Pantsless Patt\"?",a:"Her pants didn't make it to shore",w:["She refused to wear pants","She traded her pants for rice","A crab stole them"],why:"Swimming to shore is hard on wardrobes."},
+   {q:"What surprising fact about Kilby came up in the swim to shore?",a:"He'd learned to swim only two months earlier",w:["He's a former lifeguard","He can't float","He swam the whole way backward"],why:"Brave of him!"},
+   {q:"How did negotiators Kristin and Kilby end their meeting?",a:"With a thumb war and a small alliance",w:["By stealing each other's flint","By trading buffs","With a coin flip"],why:"Cross-tribe friendships can matter later."},
+   {q:"Who found the first hidden immunity idol?",a:"Rob",w:["Jelly","Carter","Devin"],why:"Rob kept it a secret."},
+   {q:"What could Lewis win on Exile Island?",a:"An idol, by chopping down a mast with a small axe",w:["A tarp, by building a fire","Extra food, by solving a puzzle","An extra vote, by swimming to a buoy"],why:"He ran out of time."},
+   {q:"What happened when the players voted on removing fire-making?",a:"Only 5 of 20 voted to remove it, so it stayed",w:["It was removed","It was replaced by a coin flip","It was a tie, so Jeff decided"],why:"Fire-making will still be part of the end game."},
+   {q:"What returned from Survivor 50?",a:"The million-dollar coin flip",w:["The Hourglass twist","Edge of Extinction","Three tribes"],why:"Win the flip: $1M added and safety. Lose: you're out."},
+   {q:"What shape is the tribe immunity idol?",a:"A whale",w:["A shark","A turtle","A skull"],why:"Whales are this season's theme."},
+   {q:"Which tribe won the first immunity challenge?",a:"Savu",w:["Toka","Dina","Nobody; it was a tie"],why:"Toka went to the first Tribal Council."},
+   {q:"What injury did Brady suffer in the first challenge?",a:"He hurt his Achilles",w:["He broke his wrist","He sprained his neck","He cut his thumb"],why:"More bad luck for Brady was coming."},
+   {q:"Who tipped Jenna off that she was the target?",a:"Patt",w:["Brady","Aaliyah","Mike"],why:"That set off a chain reaction on Toka."},
+   {q:"What did Jenna and Aaliyah both do at Tribal Council?",a:"Played a Shot in the Dark, and both read \"Not Safe\"",w:["Played hidden idols","Quit the game","Flipped the coin"],why:"A Shot in the Dark gives a 1-in-6 chance at safety, but costs your vote."},
+   {q:"Who was the first person voted out of Survivor 51?",a:"Aaliyah",w:["Jenna","Patt","Brady"],why:"The plan had been Jenna, until Patt spilled the tea."}
+  ]},
+{ id:"e2", num:"2", title:"Weaponized Honesty", sub:"Sept. 30 · Thumbs, whales and a decoy",
+  notes:[
+   "Devin calls his strategy [[\"weaponized honesty.\"]]",
+   "[[Lewis]] came back from Exile and joined [[Toka]]. Kilby suspected he had a hidden advantage.",
+   "On Savu, Alexis and Ana briefly teamed up against [[Eric]]. When Alexis walked up, Ana changed the subject to [[popcorn]]. Alexis didn't buy it.",
+   "While chopping wood, [[Brady]] cut off about [[a quarter of his thumb]]. [[Patt]] held the tip in a [[seashell]]. Brady worried more about being [[medevaced]] than about the injury.",
+   "Reward: blindfolded partners ran an obstacle course for [[pillows, a tarp, mats and a hammock]]. [[Toka]] won, with [[Jelly]] deciding it at the last station.",
+   "[[Kristin]] came back from the challenge with an injured foot. Rob was angry and criticized his tribe.",
+   "[[Jelly]] found a hidden immunity idol. She told [[Patt]], not Devin.",
+   "Toka's [[\"The Five\"]]: Patt, Jelly, Devin, Brady and Mike.",
+   "Eric staged an [[improv show]] at camp, which frustrated Sharonda and Ori.",
+   "Savu named the whale idol [[\"Posey\"]], after [[Poseidon]].",
+   "In pouring rain, tribes swam to platforms to release a [[500-pound whale]]. [[Maggie]] landed the final ball on her [[fourth try]], and Toka won.",
+   "Ana volunteered to be the [[decoy]] target to fool Eric.",
+   "Linnea overheard Ori and Carter talking about [[crabs]] and assumed it was strategy, starting a chain of [[misinformation]].",
+   "Rob promised Eric a [[\"groundbreaking\"]] move. He wrote [[his own name]] on his vote, which isn't allowed, and didn't play his idol.",
+   "[[Ana]] was blindsided. She asked Jeff to use her full first name: [[Anahita]]."
+  ],
+  qs:[
+   {q:"What does Devin call his strategy?",a:"Weaponized honesty",w:["Chaos theory","Silent assassin","Blind loyalty"],why:"It's also the episode title."},
+   {q:"Which tribe did Lewis join after Exile Island?",a:"Toka",w:["Savu","Dina","He stayed on Exile"],why:"Kilby suspected Lewis had an advantage."},
+   {q:"What did Ana change the subject to when Alexis walked up?",a:"Popcorn",w:["Pizza","The weather","Crabs"],why:"Alexis didn't buy it and told Linnea and Sharonda."},
+   {q:"How did Brady hurt himself this episode?",a:"He cut off part of his thumb chopping wood",w:["He fell from a tree","He stepped on coral","A crab pinched him"],why:"About a quarter of his thumb!"},
+   {q:"Who held Brady's thumb tip in a seashell?",a:"Patt",w:["Jelly","Mike","Devin"],why:"Doc dressed the wound and cleared Brady to compete."},
+   {q:"What were Toka's reward prizes?",a:"Pillows, a tarp, mats and a hammock",w:["Fishing gear","A pizza party","Coffee and pastries"],why:"Big comfort upgrades for camp."},
+   {q:"Whose play at the last station won the reward for Toka?",a:"Jelly",w:["Mike","Brady","Maggie"],why:"The reward used blindfolded partners guided by a leader."},
+   {q:"Who found a hidden immunity idol this episode?",a:"Jelly",w:["Devin","Patt","Kilby"],why:"She told Patt, not Devin."},
+   {q:"Who were Toka's \"The Five\"?",a:"Patt, Jelly, Devin, Brady and Mike",w:["Kilby, Maggie, Jenna, Thien-An and Lewis","Rob, Eric, Ana, Carter and Ori","Patt, Jenna, Brady, Kilby and Mike"],why:"A big early majority alliance."},
+   {q:"What did Eric stage at Savu camp?",a:"An improv show",w:["A cooking contest","A talent show","A fake Tribal Council"],why:"Sharonda and Ori were not amused."},
+   {q:"What did Savu name the whale idol?",a:"Posey, after Poseidon",w:["Moby","Willy","Big Blue"],why:"They had to give it back at the next challenge."},
+   {q:"What did tribes release in the rainy immunity challenge?",a:"A 500-pound whale",w:["A giant turtle","A treasure chest","A raft"],why:"Toka won when Maggie landed the final ball on her fourth try."},
+   {q:"What were Ori and Carter actually talking about when Linnea overheard them?",a:"Crabs",w:["Voting out Eric","Rob's idol","Popcorn"],why:"One misheard chat started a chain of misinformation."},
+   {q:"What was Rob's \"groundbreaking\" move at Tribal?",a:"Writing his own name, which isn't allowed",w:["Playing his idol for Eric","Flipping the coin","Quitting on the spot"],why:"He also didn't play his idol."},
+   {q:"Who was blindsided at Savu's Tribal Council?",a:"Ana",w:["Eric","Rob","Alexis"],why:"She had volunteered to be the decoy, and became the real target."},
+   {q:"What did Ana ask Jeff to call her as she left?",a:"Her full first name, Anahita",w:["Ana Banana","Captain","Her middle name"],why:"A sweet exit."}
+  ]},
+{ id:"e3", num:"3", title:"What I'm Smellin' Is Stinky", sub:"Oct. 7 · An exit, a swap visit, a flip",
+  notes:[
+   "Rob had said he'd use his idol on Eric but didn't. He slept [[alone on the beach]].",
+   "Rob said his [[foot]] hurt from an injury he'd hidden for days. The doctor found a cut and said he would [[not]] be pulled.",
+   "Rob [[decided to leave]] the game himself on [[day six]]. [[Carter]] ended up with Rob's idol.",
+   "[[Kristin]] believed her foot was broken but avoided the doctor so she wouldn't be sent home.",
+   "Kilby said playing with Brady was like a video game with an [[unplugged controller]]. Devin saw this as stirring up mistrust and targeted Kilby.",
+   "Sharonda and Devin confirmed their cross-tribe [[\"helicopter alliance.\"]]",
+   "Devin visited Savu and found a secret [[extra vote]].",
+   "Carter visited Toka. Lewis found a note about an advantage in Carter's bag. [[Maggie]] and Brady opened the [[oar]] hiding it, and Maggie kept it.",
+   "Carter [[missed the boat]] back to Savu and stayed on Toka.",
+   "Toka had 11 players to Savu's 7, so four Toka members sat out. Toka blew a big lead on the [[puzzle]], and [[Savu]] won.",
+   "Toka's two camps split: Devin's group targeted [[Kilby]]; the others targeted [[Patt]].",
+   "[[Lewis]] and [[Carter]] were the swing votes and flipped on The Five.",
+   "[[Patt]] was voted out [[6 to 5]]."
+  ],
+  qs:[
+   {q:"Where did Rob sleep after the last Tribal Council?",a:"Alone on the beach",w:["In a tree","On Exile Island","In the shelter with Eric"],why:"He had promised to use his idol on Eric and didn't."},
+   {q:"What happened to Rob this episode?",a:"He decided to leave the game on day six",w:["He was voted out","He was medically pulled against his will","He won the coin flip"],why:"The doctor said he wouldn't be pulled; Rob chose to go."},
+   {q:"Who ended up with Rob's hidden immunity idol?",a:"Carter",w:["Eric","Sharonda","Ori"],why:"Keep an eye on that idol!"},
+   {q:"Why did Kristin avoid the doctor?",a:"She thought her foot was broken and didn't want to be sent home",w:["She was afraid of needles","She was hiding an idol","She wanted to see Rob leave"],why:"Determined to stay in the game."},
+   {q:"How did Kilby describe playing alongside Brady?",a:"Like a video game with an unplugged controller",w:["Like a game of chess","Like a pro wrestling match","Like a puzzle with missing pieces"],why:"Devin saw it as stirring the pot and targeted Kilby."},
+   {q:"What's the name of Sharonda and Devin's cross-tribe alliance?",a:"The helicopter alliance",w:["The Loverboys","The Salt Alliance","The Five"],why:"This alliance keeps coming up all season."},
+   {q:"What did Devin find on his visit to Savu?",a:"A secret extra vote",w:["A hidden idol","A Shot in the Dark","Nothing"],why:"Advantages are everywhere in the Open Era."},
+   {q:"Who kept the advantage hidden in the oar on Toka?",a:"Maggie",w:["Brady","Lewis","Carter"],why:"Lewis found the note; Maggie and Brady opened the oar."},
+   {q:"Why did Carter end up staying on Toka?",a:"He missed the boat back to Savu",w:["He was traded","He won a reward","Jeff ordered it"],why:"Now Toka had 11 players."},
+   {q:"Why did four Toka players sit out the immunity challenge?",a:"Toka had 11 players and Savu had only 7",w:["They were injured","They were being punished","They chose to rest"],why:"Teams have to be even."},
+   {q:"Who won immunity?",a:"Savu",w:["Toka","Nobody","Both tribes"],why:"Toka lost a big lead on the puzzle; Jenna apologized."},
+   {q:"Who were the swing votes at Toka's Tribal?",a:"Lewis and Carter",w:["Jelly and Mike","Maggie and Thien-An","Brady and Devin"],why:"They flipped on The Five."},
+   {q:"Who was voted out?",a:"Patt",w:["Kilby","Jenna","Mike"],why:"6 votes to 5."}
+  ]},
+{ id:"e4", num:"4", title:"That's the Magic of Survivor", sub:"Oct. 14 · Three new tribes",
+  notes:[
+   "On a third island, everyone drew new buffs: [[yellow]], [[purple]] or [[red]]. Rob's exit meant tribes of [[6, 5 and 6]].",
+   "New Toka (yellow): [[Thien-An, Brady, Carter, Kristin, Maggie, Mike]].",
+   "New Savu (purple): [[Alexis, Jelly, Devin, Jenna, Ori]].",
+   "New tribe [[Dina (red)]]: [[Cristian, Kilby, Eric, Linnea, Lewis, Sharonda]].",
+   "Challenge: pass water between buckets to free a ball, then steer it through a [[maze]] in pairs. 1st place: a full [[coffee and tea bar]]; 2nd: [[iced coffee]] and a shot at a [[mini-whale idol]].",
+   "[[Dina]] finished first, Toka second. [[Savu]] lost.",
+   "On Dina, Kilby and Eric formed [[\"The Loverboys\"]] to avoid a \"swap screw.\" [[Lewis]] was very sick and couldn't help build camp.",
+   "On Toka, [[Kristin]] won people over with her [[botanical]] (plant) skills. Carter didn't trust her because she had voted against him on Savu.",
+   "On Savu, [[Ori]] had a crush on [[Jelly]], and Devin's matchmaking made it awkward.",
+   "[[Alexis]] tried to turn Jenna against Devin and Jelly. Jenna told them.",
+   "Devin prepared a chicken for dinner and named it after [[Jenna]], a hint at his vote.",
+   "[[Jenna]] was voted out."
+  ],
+  qs:[
+   {q:"What new tribe appeared in the swap?",a:"Dina (red)",w:["Tovuto (blue)","Kele (green)","Lavo (orange)"],why:"Three tribes now: yellow Toka, purple Savu, red Dina."},
+   {q:"Why were the new tribes 6, 5 and 6 instead of even?",a:"Rob had left the game",w:["Someone hid on Exile","Jeff wanted chaos","Two people quit"],why:"Rob's exit left one tribe short."},
+   {q:"Which tribe did Kilby, Eric, Lewis and Sharonda land on?",a:"Dina",w:["Toka","Savu","Exile"],why:"With Cristian and Linnea."},
+   {q:"What did first place win at the challenge?",a:"A full coffee and tea bar",w:["A pizza party","A spa day","Fishing gear"],why:"Second place got iced coffee."},
+   {q:"What special prize was offered for second place?",a:"A mini-whale idol",w:["An extra vote","A Shot in the Dark","A letter from home"],why:"Second place mattered in this challenge."},
+   {q:"Which tribe finished first?",a:"Dina",w:["Toka","Savu","It was a tie"],why:"Savu finished third and went to Tribal."},
+   {q:"What did Kilby and Eric call their new duo?",a:"The Loverboys",w:["The Chaos Crew","Double Trouble","The Helicopter"],why:"Formed to avoid the \"swap screw.\""},
+   {q:"Why was Lewis at risk on Dina?",a:"He was very sick and couldn't help build camp",w:["He lost his buff","He insulted the tribe","He was on Exile"],why:"Pulling your weight matters at a new camp."},
+   {q:"How did Kristin win over new Toka?",a:"With her botanical (plant) skills",w:["By finding food in the ocean","By building a shelter alone","By sharing an idol"],why:"Carter still didn't trust her."},
+   {q:"Who had a crush on Jelly?",a:"Ori",w:["Devin","Mike","Kilby"],why:"Devin's matchmaking made things awkward."},
+   {q:"Who tried to turn Jenna against Devin and Jelly?",a:"Alexis",w:["Ori","Kristin","Linnea"],why:"Jenna told Devin and Jelly about it."},
+   {q:"What did Devin name the chicken he cooked?",a:"Jenna",w:["Posey","Alexis","Colonel"],why:"A not-so-subtle hint about his vote."},
+   {q:"Who was voted out?",a:"Jenna",w:["Alexis","Ori","Devin"],why:"Savu sent Jenna home."}
+  ]},
+{ id:"e5", num:"5", title:"Not Here to Get a Pedicure", sub:"Oct. 21 · Two Tribal Councils",
+  notes:[
+   "Challenge: balance balls on the water, then shoot them into floating baskets. [[Toka]] won immunity and [[pastries]].",
+   "[[Mike]] made all three final shots, and [[Maggie]] tackled him in celebration.",
+   "Toka had to send one person on a trip. [[Maggie]] was drawn. She learned she had an [[extra vote]] (shared with Brady).",
+   "She visited Dina and gave the extra votes to [[Kilby]] and [[Lewis]].",
+   "Lewis claimed he had a [[\"Blood Ring\"]] linking two players: if one goes, both go.",
+   "Cristian recognized it as the ring Lewis said represented his [[Irish]] background, so the [[bluff]] fell apart.",
+   "Both Savu and Dina went to Tribal Council.",
+   "Savu: Alexis pointed out that [[only women]] had been voted out so far. [[Alexis]] was voted out [[3 to 1]].",
+   "Dina: Lewis and Linnea [[tied 4–4]], and the revote tied too.",
+   "To avoid [[drawing rocks]], the others needed a unanimous decision. [[Kilby]] refused to vote Lewis, so they voted out [[Linnea]].",
+   "Linnea forgot her [[torch]] on the way up. Jeff: \"So crazy you forgot your torch.\""
+  ],
+  qs:[
+   {q:"Which tribe won immunity?",a:"Toka",w:["Savu","Dina","Savu and Dina"],why:"Savu and Dina both went to Tribal."},
+   {q:"What reward came with Toka's win?",a:"Pastries",w:["Pizza","Coffee","Fried chicken"],why:"Before eating, they had to send one person on a trip."},
+   {q:"Who made all three final shots for Toka?",a:"Mike",w:["Maggie","Brady","Carter"],why:"Maggie tackled him in celebration."},
+   {q:"What did Maggie learn on her trip?",a:"She had an extra vote, shared with Brady",w:["She had an idol","She had to quit","She was on Exile"],why:"She gave the extra votes away."},
+   {q:"Who received Maggie's extra votes?",a:"Kilby and Lewis",w:["Eric and Linnea","Sharonda and Cristian","Devin and Jelly"],why:"That set up the Dina deadlock."},
+   {q:"What did Lewis claim his \"Blood Ring\" did?",a:"Linked two players, so if one went home the other would too",w:["Gave him immunity","Let him vote twice","Swapped his tribe"],why:"It was a bluff."},
+   {q:"How did Lewis's Blood Ring bluff fall apart?",a:"Cristian knew it was Lewis's ring for his Irish background",w:["Jeff called it fake","It fell in the ocean","Lewis admitted it"],why:"Know your tribe's jewelry!"},
+   {q:"What did Alexis point out to Jelly to try to save herself?",a:"Only women had been voted out so far",w:["Devin had an extra vote","Ori had an idol","Jenna was a spy"],why:"It didn't work."},
+   {q:"Who was voted out at Savu?",a:"Alexis",w:["Devin","Ori","Jelly"],why:"3 votes to 1."},
+   {q:"What happened at Dina's first vote?",a:"A 4–4 tie between Lewis and Linnea",w:["Lewis got every vote","Linnea played an idol","Sharonda quit"],why:"The revote tied too."},
+   {q:"What would happen if Dina couldn't agree unanimously?",a:"They'd draw rocks",w:["Fire-making","A coin flip","Everyone goes home"],why:"Kilby refused to switch, so the others gave in."},
+   {q:"Who was voted out at Dina?",a:"Linnea",w:["Lewis","Kilby","Eric"],why:"Kilby's loyalty to Lewis decided it."},
+   {q:"What did Linnea forget on her way up to Tribal?",a:"Her torch",w:["Her buff","Her vote","Her shoes"],why:"\"So crazy you forgot your torch.\""}
+  ]},
+{ id:"e6", num:"6", title:"I Love Crying", sub:"Oct. 28 · The summit and a tethered idol",
+  notes:[
+   "After Dina's Tribal, Kilby earned the nickname [[\"Chaos Kilby.\"]] Eric felt betrayed.",
+   "On Savu, [[Ori, Jelly and Devin]] formed a tight trio.",
+   "On Toka, Mike offered Kristin a [[\"blank-check vote.\"]] Brady, Maggie and Thien-An were wary of [[Mike]].",
+   "Summit: [[Sharonda]] (Dina), [[Ori]] (Savu) and [[Kristin]] (Toka) met with two plates of food.",
+   "Whoever stayed behind on [[Exile]] would get a [[Tethered Idol]]. [[Kristin]] volunteered.",
+   "The Tethered Idol can save [[one of the other two]] summit players. If both are gone, it becomes a [[full idol]].",
+   "Kristin got emotional about her [[25-year]] journey to get on the show.",
+   "Savu led early but stalled on the puzzle. Toka beat Dina by a [[millisecond]], so [[Toka and Dina]] both won immunity.",
+   "Jelly revealed her [[idol]] to the trio. She didn't want to be the [[seventh woman in a row]] voted out.",
+   "At Tribal, Jelly wore Devin's [[red sweater]].",
+   "Ori played his [[Shot in the Dark]]: [[Not Safe]]. Jelly did [[not]] play her idol.",
+   "[[Ori]] was voted out."
+  ],
+  qs:[
+   {q:"What nickname did Kilby earn after Dina's tie vote?",a:"Chaos Kilby",w:["Kilby the Kind","Loyal Kilby","Captain Kilby"],why:"Eric felt betrayed by him."},
+   {q:"Which three were the tight trio on Savu?",a:"Ori, Jelly and Devin",w:["Alexis, Jenna and Ori","Jelly, Sharonda and Kristin","Devin, Mike and Eric"],why:"Only three people were left on Savu."},
+   {q:"What did Mike offer Kristin?",a:"A \"blank-check vote\"",w:["His half of the reward","An idol","A Shot in the Dark"],why:"Kristin didn't trust it."},
+   {q:"Who were the three summit representatives?",a:"Sharonda, Ori and Kristin",w:["Mike, Devin and Kilby","Jelly, Eric and Brady","Lewis, Maggie and Alexis"],why:"One from each tribe."},
+   {q:"What did Kristin earn by staying behind on Exile?",a:"A Tethered Idol",w:["An extra vote","A coin flip","A letter from home"],why:"It's linked to the other two summit players."},
+   {q:"How does the Tethered Idol work?",a:"It can save one of the other two summit players, or becomes a full idol if both are gone",w:["It protects its owner only","It cancels the coin flip","It swaps tribes"],why:"An unusual Open Era advantage."},
+   {q:"How long had Kristin been trying to get on Survivor?",a:"25 years",w:["2 years","10 years","Her whole life, 49 years"],why:"She got emotional on Exile."},
+   {q:"By how much did Toka beat Dina in the challenge?",a:"A millisecond",w:["A full minute","One puzzle piece","They tied"],why:"Both won immunity anyway. Savu lost."},
+   {q:"Why did Jelly reveal her idol to the trio?",a:"She didn't want to be the seventh woman in a row voted out",w:["She wanted to give it to Ori","Jeff made her","She thought it was fake"],why:"She held it but didn't play it."},
+   {q:"What did Jelly wear to Tribal Council?",a:"Devin's red sweater",w:["Ori's buff","A whale necklace","Her Toka buff"],why:"A sign of the Jelly–Devin bond."},
+   {q:"What did Ori's Shot in the Dark say?",a:"Not Safe",w:["Safe","Nothing; he didn't play it","Extra vote"],why:"Shots in the Dark rarely work."},
+   {q:"Who was voted out?",a:"Ori",w:["Devin","Jelly","Nobody; idol played"],why:"Devin and Jelly both voted for him."}
+  ]},
+{ id:"e7", num:"7", title:"The Girl at the Prom", sub:"Nov. 4 · The merge!",
+  notes:[
+   "Day [[13]]: the three tribes [[merged]] with [[13]] players left.",
+   "Only [[10 of 13]] could eat at the merge feast. A seat cost eating [[two grubs]], a nod to the very first season, [[Survivor: Borneo]].",
+   "[[Brady]] finished his grubs first and ate [[four]] in total.",
+   "[[Kilby]] beat Sharonda in the final round. [[Sharonda, Kristin and Cristian]] were sent back to camp.",
+   "Kristin gave [[Sharonda]] the Tethered Idol and told her she controls when it's used.",
+   "First individual immunity: balance on a narrowing [[beam]] while holding up a [[whale statue]] with a long pole.",
+   "[[Mike]] won when [[Lewis]] dropped in the final showdown, and earned the [[Immunity Necklace]].",
+   "Kilby and Brady named each other [[No. 1]]. Their group planned to target Mike, until he won immunity.",
+   "Mike told Kristin to vote [[Brady]]. Kristin passed it along to Brady.",
+   "Jelly: \"Going further in this game than [[Brady]] speaks to me.\"",
+   "[[Brady]] was voted out [[9 to 4]] and became the [[first member of the jury]]."
+  ],
+  qs:[
+   {q:"On what day did the tribes merge?",a:"Day 13",w:["Day 6","Day 16","Day 20"],why:"13 players on day 13!"},
+   {q:"What did players have to eat to earn a seat at the merge feast?",a:"Two grubs",w:["A raw fish","A spoonful of hot sauce","A sea cucumber"],why:"A nod to Survivor: Borneo, the very first season."},
+   {q:"How many grubs did Brady eat in total?",a:"Four",w:["Two","Six","None"],why:"He finished first."},
+   {q:"Who missed the merge feast?",a:"Sharonda, Kristin and Cristian",w:["Mike, Lewis and Eric","Jelly, Devin and Carter","Maggie, Brady and Kilby"],why:"Kilby beat Sharonda in the final round."},
+   {q:"Who did Kristin give the Tethered Idol to?",a:"Sharonda",w:["Ori","Mike","Brady"],why:"She told Sharonda she controls when it's used."},
+   {q:"What did players hold up in the first individual immunity challenge?",a:"A whale statue on a long pole",w:["A bucket of water","Their own body weight on a pole","A torch"],why:"Each round, the beam got narrower and the statue farther away."},
+   {q:"Who won the first individual immunity necklace?",a:"Mike",w:["Lewis","Brady","Kilby"],why:"Lewis dropped in the final showdown."},
+   {q:"Who did Kilby and Brady name as each other's No. 1?",a:"Each other",w:["Mike","Jelly","Maggie"],why:"A strong bromance."},
+   {q:"What did Kristin do after Mike told her to vote Brady?",a:"She told Brady",w:["She voted Mike","She played an idol","She told Jeff"],why:"Information is currency."},
+   {q:"Who was voted out?",a:"Brady",w:["Eric","Mike","Kristin"],why:"9 votes to 4."},
+   {q:"What was special about Brady's exit?",a:"He was the first member of the jury",w:["He won the coin flip","He quit","He went to Exile"],why:"Jury members vote for the winner at the end."}
+  ]},
+{ id:"e8", num:"8", title:"Load the Ark, Two by Two", sub:"Nov. 11 · Pairs, and an advantage avalanche",
+  notes:[
+   "The merged tribe is [[Tovuto]], wearing [[blue]].",
+   "Jeff announced that [[Brady]] chose to go home to heal his [[thumb]], giving up his jury spot.",
+   "Everyone picked a partner [[before]] learning the twist: [[one pair]] would be voted out [[together]].",
+   "Pairs: Devin & Jelly · Kristin & Kilby · Thien-An & Eric · Carter & Cristian · Lewis & Sharonda · Mike & Maggie.",
+   "[[Lewis and Sharonda]] won immunity and a [[spaghetti dinner]]. They brought [[Kristin and Jelly]].",
+   "They sent [[Cristian]] on a journey. He lost his vote, solved a buoy puzzle ([[\"Dig under Tree Mail\"]]), won it back, and earned an [[extra vote]] for that night.",
+   "[[Carter]] started the [[Salt Alliance]] (Carter, Kilby, Lewis, Thien-An, Maggie). Motto: make a plan and [[stick to it]].",
+   "8 votes went against Devin & Jelly, but [[Jelly's idol]] canceled them all.",
+   "[[Cristian]] played a Shot in the Dark, and it said [[\"Safe\"]]! That protected him and Carter. Only [[four]] players in Survivor history have seen \"Safe.\"",
+   "Cristian gave his extra vote to [[Eric]], who [[didn't use it]].",
+   "Kristin's Shot in the Dark: [[Not Safe]].",
+   "[[Devin]]'s single vote was the only one that counted, so [[Kristin and Kilby]] went home together and became the first two jurors."
+  ],
+  qs:[
+   {q:"What is the merged tribe's name and color?",a:"Tovuto, blue",w:["Dina, red","Toka, yellow","Savu, purple"],why:"Fresh blue buffs!"},
+   {q:"What news did Jeff share about Brady?",a:"He chose to go home to heal his thumb, giving up his jury spot",w:["He's returning to the game","He'll host the reunion","He's on Exile"],why:"That thumb injury from Episode 2 never stopped mattering."},
+   {q:"What was the pairs twist?",a:"One pair would be voted out together",w:["Pairs shared one vote","Pairs swapped tribes","Pairs flipped the coin together"],why:"They picked partners before knowing!"},
+   {q:"Who was Kilby's partner?",a:"Kristin",w:["Maggie","Brady","Lewis"],why:"Remember their thumb war in Episode 1?"},
+   {q:"Which pair won immunity?",a:"Lewis and Sharonda",w:["Carter and Cristian","Devin and Jelly","Mike and Maggie"],why:"Carter and Cristian's blocks collapsed at the end."},
+   {q:"What reward came with immunity?",a:"A spaghetti dinner",w:["A helicopter tour","Burgers","PB&J sandwiches"],why:"They brought Kristin and Jelly."},
+   {q:"What did Cristian earn on his journey?",a:"His vote back, plus an extra vote for that night",w:["A hidden idol","Safety","Nothing"],why:"The clue: \"Dig under Tree Mail.\""},
+   {q:"What's the Salt Alliance's motto?",a:"Make a plan and stick to it",w:["Trust no one","Go big or go home","Chaos is king"],why:"Carter started it."},
+   {q:"How did Devin and Jelly survive 8 votes?",a:"Jelly played her hidden immunity idol",w:["Devin won the coin flip","Their Shot in the Dark worked","Nobody voted for them"],why:"She'd held that idol since Episode 2."},
+   {q:"What did Cristian's Shot in the Dark say?",a:"Safe!",w:["Not Safe","Extra vote","Exile"],why:"One of only four times a player has seen \"Safe.\""},
+   {q:"What happened to the extra vote Cristian gave Eric?",a:"Eric didn't use it",w:["Eric voted Jelly","It was canceled by the idol","Eric gave it back"],why:"Cristian was annoyed."},
+   {q:"How many votes actually counted against Kristin and Kilby?",a:"One, from Devin",w:["Eight","Five","None; they quit"],why:"Every other vote was canceled."},
+   {q:"Who went home?",a:"Kristin and Kilby",w:["Devin and Jelly","Carter and Cristian","Mike and Maggie"],why:"They became the first two jurors after Brady left."}
+  ]},
+{ id:"e9", num:"9", title:"Wilder Than a Cat in a Bathtub", sub:"Nov. 18 · The coin flip",
+  notes:[
+   "Reward, day 16: Purple ([[Mike]] captain, Devin, Eric, Thien-An, Lewis) vs. Yellow ([[Sharonda]] captain, Carter, Jelly, Maggie, Cristian).",
+   "[[Lewis]] hit [[three targets in a row]]. Purple won a [[helicopter tour of Fiji]] and a [[fried chicken]] dinner.",
+   "A [[storm]] hit that night.",
+   "Devin made a [[fake idol]] and tried to lead Maggie to it, but ended up \"finding\" it himself.",
+   "Immunity: an endurance challenge on ramps and handles. [[Mike]] dropped first (about 24 minutes), Lewis at about 31, and [[Carter]] won his first individual immunity.",
+   "Carter still had the real idol he inherited from [[Rob]].",
+   "At Tribal, [[Jelly and Lewis]] were on the table, with more votes leaning toward Lewis.",
+   "Jeff brought out the [[coin]]: land it and be [[safe]], earn an [[idol]] and add [[$1 million]]. Miss, and you're out.",
+   "Cristian held the coin for luck and passed it to [[Devin]], who had long wanted to flip. After talking with Devin, [[Lewis]] chose to flip himself.",
+   "Sides: [[fire]] (torches) or [[water]] (an island with palm trees). Lewis called [[fire]]. It landed [[water]].",
+   "[[Lewis]] went to the jury, and the $1 million bonus rolls to [[Season 52]]."
+  ],
+  qs:[
+   {q:"Who were the two reward-challenge captains?",a:"Mike and Sharonda",w:["Devin and Jelly","Carter and Lewis","Eric and Maggie"],why:"Purple vs. Yellow."},
+   {q:"Who hit three targets in a row to win the reward?",a:"Lewis",w:["Mike","Carter","Devin"],why:"Carter hit Yellow's first target, then Lewis took over."},
+   {q:"What did the winning team get?",a:"A helicopter tour of Fiji and fried chicken",w:["Spaghetti and wine","A spa day","Letters from home"],why:"Fitting for the \"helicopter alliance\" fans."},
+   {q:"What did Devin make and hide this episode?",a:"A fake idol",w:["A fishing spear","A fake extra vote","A shelter"],why:"He tried to lead Maggie to it and ended up \"finding\" it himself."},
+   {q:"Who won individual immunity?",a:"Carter",w:["Mike","Lewis","Sharonda"],why:"His first individual win. Mike dropped first."},
+   {q:"What happens if you land the coin flip?",a:"You're safe, earn an idol and add $1 million to the prize",w:["You get an extra vote","You swap places with Jeff","You skip to the final four"],why:"Huge risk, huge reward."},
+   {q:"What happens if you miss the coin flip?",a:"You're out, and the bonus rolls to the next season",w:["Nothing","You lose your vote","You go to Exile"],why:"That's exactly what happened."},
+   {q:"Who had long wanted to flip the coin?",a:"Devin",w:["Cristian","Mike","Eric"],why:"Cristian passed the coin to Devin, but Lewis ended up flipping."},
+   {q:"What were the two sides of the coin?",a:"Fire (torches) and water (an island with palm trees)",w:["Heads and tails","Whale and shark","Sun and moon"],why:"Very on-theme."},
+   {q:"What did Lewis call?",a:"Fire",w:["Water","He let Jeff call it","Heads"],why:"It landed water."},
+   {q:"Where does the $1 million bonus go now?",a:"To Season 52",w:["To Lewis","To the winner of 51","To charity"],why:"Next season's players start with a bigger prize on the line."}
+  ]},
+{ id:"e10", num:"10", title:"Sorting Hogs", sub:"Nov. 25 · Double episode",
+  notes:[
+   "Part I immunity: balance a ball on a plank with [[two ropes]] while standing on a narrowing beam. [[Mike]] beat Sharonda for his [[second]] individual immunity.",
+   "Reward: [[PB&J sandwiches]], chips, lemonade and brownies. Mike shared with [[Cristian, Maggie and Sharonda]].",
+   "[[Maggie]] figured out that Devin's \"idol\" was [[fake]].",
+   "Devin and Jelly were nicknamed [[\"Double Trouble.\"]] Maggie and Thien-An were game partners.",
+   "The plan was Devin, but [[Sharonda]] convinced the tribe to target [[Maggie]] instead.",
+   "[[Maggie]] was voted out [[7–1–1]].",
+   "Part II immunity: use only your [[feet]] to unwind a rope and stack blocks, then plant a flag. [[Cristian]] won his first individual immunity and credited his [[dad]]. Thien-An came closest.",
+   "Cristian told Sharonda that [[Carter]] had an idol (from [[Rob]]).",
+   "Sharonda and Eric tricked [[Mike]] into believing Carter wanted him out, even though Mike called Carter his No. 1.",
+   "Carter did [[not]] play his idol, and [[Carter]] was voted out."
+  ],
+  qs:[
+   {q:"Who won immunity in Part I?",a:"Mike",w:["Sharonda","Devin","Jelly"],why:"His second individual immunity win."},
+   {q:"What was the Part I reward?",a:"PB&J sandwiches, chips, lemonade and brownies",w:["Burgers and fries","Spaghetti","Pizza"],why:"Mike shared it with Cristian, Maggie and Sharonda."},
+   {q:"What did Maggie figure out about Devin?",a:"His idol was fake",w:["He had an extra vote","He was working with Mike","He wanted to flip the coin"],why:"Remember the fake from Episode 9?"},
+   {q:"What nickname did Devin and Jelly's duo have?",a:"Double Trouble",w:["The Loverboys","Salt","The Five"],why:"They've been close all season."},
+   {q:"Who convinced the tribe to switch the target from Devin to Maggie?",a:"Sharonda",w:["Jelly","Mike","Eric"],why:"Sharonda protected her helicopter ally."},
+   {q:"Who was voted out in Part I?",a:"Maggie",w:["Devin","Thien-An","Jelly"],why:"7 votes for Maggie."},
+   {q:"What could players use in the Part II challenge?",a:"Only their feet",w:["Only one hand","A pole","Their teeth"],why:"They unwound a rope and stacked blocks with their feet."},
+   {q:"Who won immunity in Part II?",a:"Cristian",w:["Thien-An","Mike","Carter"],why:"He credited his dad. Thien-An came closest."},
+   {q:"What did Cristian tell Sharonda about Carter?",a:"Carter had an idol from Rob",w:["Carter wanted to flip the coin","Carter had an extra vote","Carter was quitting"],why:"That made Carter a target."},
+   {q:"How did Sharonda and Eric get Mike on board against Carter?",a:"They convinced him Carter wanted Mike out",w:["They offered him reward","They showed him an idol","They promised him the final three"],why:"Mike had called Carter his No. 1."},
+   {q:"Who was voted out in Part II?",a:"Carter",w:["Thien-An","Mike","Eric"],why:"He did not play his idol."}
+  ]},
+{ id:"e11", num:"11", title:"My Fangs Feel a Little Sharp Today", sub:"Dec. 2 · Discombobulated",
+  notes:[
+   "Immunity: spin a wheel, crawl a net, carry letter blocks over balance beams, then solve a [[15-letter]] word puzzle.",
+   "[[Sharonda]] won by spelling [[\"DISCOMBOBULATED.\"]] Devin led early, but his answer was wrong.",
+   "Reward: a [[hamburger]] meal, which Sharonda shared with [[Devin and Jelly]].",
+   "Sharonda won a [[nut draw]] to visit [[Exile Island]]. She had to finish Lewis's old chopping challenge in [[half his time]].",
+   "She did it, earning the [[Safety Without Choice]] advantage and a bag of [[rice]] for the tribe.",
+   "Before Carter left, [[Cristian]] got Carter's idol.",
+   "Devin wanted to work with Thien-An and Eric against Mike, and told Jelly, who tipped off Sharonda and Cristian.",
+   "Thien-An's allies [[Maggie and Carter]] were gone, leaving her on the outs.",
+   "Devin, Eric, Mike and Thien-An told [[Cristian]] to his face they planned to vote him out.",
+   "Eric played a [[Shot in the Dark]]: \"Not Safe,\" but no votes came his way anyway.",
+   "[[Cristian]] was voted out, and he [[never played the idol]] he was holding."
+  ],
+  qs:[
+   {q:"What word won Sharonda immunity?",a:"DISCOMBOBULATED",w:["UNBELIEVABLE","CONGRATULATIONS","OPPORTUNITIES"],why:"15 letters, and a great word."},
+   {q:"Who was ahead early in the immunity challenge?",a:"Devin",w:["Mike","Eric","Thien-An"],why:"His puzzle answer was wrong."},
+   {q:"What was Sharonda's reward meal?",a:"Hamburgers",w:["Spaghetti","Pizza","Tacos"],why:"She shared with Devin and Jelly."},
+   {q:"How did Sharonda get to Exile Island?",a:"She won a nut draw",w:["She volunteered","Jeff chose her","She lost a vote"],why:"Then she had a challenge to beat."},
+   {q:"What did Sharonda have to do on Exile?",a:"Finish Lewis's chopping challenge in half his time",w:["Flip the coin","Build fire","Solve a puzzle blindfolded"],why:"Remember Lewis and the mast in Episode 1?"},
+   {q:"What did Sharonda earn on Exile?",a:"Safety Without Choice and a bag of rice",w:["An idol","An extra vote","A Shot in the Dark"],why:"Rice for the whole tribe, too."},
+   {q:"Whose idol did Cristian end up holding?",a:"Carter's (originally Rob's)",w:["Jelly's","Devin's fake","Sharonda's Tethered Idol"],why:"That idol traveled from Rob to Carter to Cristian."},
+   {q:"Why was Thien-An on the outs?",a:"Her allies Maggie and Carter were gone",w:["She won too many challenges","She flipped the coin","She was on Exile"],why:"Lonely spot."},
+   {q:"What did Eric's Shot in the Dark say?",a:"Not Safe",w:["Safe","Nothing; he didn't play it","Extra vote"],why:"No one voted for him anyway."},
+   {q:"Who was voted out?",a:"Cristian",w:["Thien-An","Jelly","Devin"],why:"He could have saved himself with his idol."}
+  ]},
+{ id:"e12", num:"12", title:"My Time Is Up", sub:"Dec. 9 · Loved ones visit",
+  notes:[
+   "Loved ones arrived! Mike: his wife, [[Becky]]. Jelly: her [[dad, John]]. Thien-An: her [[dad, Chi]].",
+   "Sharonda: her sister and best friend, [[Brittany]]. Eric: [[Gina]]. Devin: his [[\"chosen mama,\" Leigh Ann]], who came even though she [[doesn't like to travel]].",
+   "Reward: follow a rope through an obstacle course to win an afternoon with your loved one and a [[Mexican lunch]].",
+   "Thien-An started last and nearly tied, but [[Jelly]] won.",
+   "Jelly picked [[Sharonda and Mike]] to join her, choosing Mike because he'd \"[[had (her) back since day one]].\" Devin was [[devastated]].",
+   "Immunity: balance on a wobbly beam and use a pole to [[stack balls]] topped with the [[whale]].",
+   "[[Thien-An]] led several times but kept straightening her stack. [[Mike]] won his [[third]] immunity on his [[33rd birthday]].",
+   "Angry about the reward, Devin wanted Mike out. When Mike won immunity, he switched to [[Eric]].",
+   "At Tribal, Devin [[spilled the group's plan]]. Jelly felt he was playing to the jury, and she and Sharonda dropped their promise to him.",
+   "[[Thien-An]] was voted out [[4–2]] and joined the jury. Jeff gave her a [[hug]] on the way out."
+  ],
+  qs:[
+   {q:"Who came to visit Mike?",a:"His wife, Becky",w:["His dad","His brother","His best friend"],why:"Loved ones week!"},
+   {q:"Who came to visit Jelly?",a:"Her dad, John",w:["Her mom","Her sister","Her husband"],why:"He got to have lunch with her, too."},
+   {q:"Who came to visit Devin?",a:"His \"chosen mama,\" Leigh Ann",w:["His brother","His agent","His dad"],why:"She traveled to Fiji even though she doesn't like to travel."},
+   {q:"Who came to visit Sharonda?",a:"Her sister and best friend, Brittany",w:["Her mom","Her husband","Her daughter"],why:"Sister and best friend in one!"},
+   {q:"What was the reward prize?",a:"An afternoon with your loved one and a Mexican lunch",w:["A phone call home","A spa day","A helicopter ride"],why:"Jelly won it."},
+   {q:"Who did Jelly bring along on the reward?",a:"Sharonda and Mike",w:["Devin and Sharonda","Mike and Eric","Devin and Thien-An"],why:"She said Mike had her back since day one. Devin was devastated."},
+   {q:"Why did Thien-An lose the immunity challenge she was leading?",a:"She kept straightening her stack instead of finishing it",w:["She fell off the beam","She dropped the whale","She quit early"],why:"So close!"},
+   {q:"What was special about Mike's immunity win?",a:"It was his third win, on his 33rd birthday",w:["It was his first win","He beat Jeff's record","He gave it away"],why:"Happy birthday, Mike."},
+   {q:"Who did Devin switch his target to after Mike won immunity?",a:"Eric",w:["Jelly","Sharonda","Thien-An"],why:"But the vote went another way."},
+   {q:"What did Devin do at Tribal that upset Jelly?",a:"He spilled the group's plan",w:["He played a fake idol","He flipped the coin","He refused to vote"],why:"Jelly felt he was playing to the jury."},
+   {q:"Who was voted out?",a:"Thien-An",w:["Eric","Devin","Sharonda"],why:"4 votes to 2. Jeff gave her a hug."}
+  ]}
+];
+
+</script>
+<script>
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0], rnd=(a,b)=>a+Math.random()*(b-a), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const say=t=>{$("#live").textContent=t};
+const red=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="redact" tabindex="0" role="button" aria-label="Hidden. Tap to reveal">$1</span>');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let best=LS.get("surv51_best",{}), watched=LS.get("surv51_watched",0), mode=LS.get("surv51_mode","trivia");
+const EPS=FILES.filter(f=>f.id[0]=="e");
+const unlocked=f=>f.id=="cast"||(+f.num<=watched);
+const MAXEP=EPS.length;
+
+/* ================= HOME ================= */
+function home(){
+  app.innerHTML=`<a class="hub" href="index.html">← hub</a>
+  <header class="mast">
+    <div class="torches" aria-hidden="true"><span class="torch"><i></i></span><span class="torch"><i style="animation-delay:.15s"></i></span><span class="torch"><i style="animation-delay:.3s"></i></span></div>
+    <h1>SURVIVOR 51<small>JUNGLE TRIVIA</small></h1>
+    <p class="tag">Outwit · Outplay · Out-quiz 🌴 No winner spoilers!</p>
+  </header>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="mT" aria-pressed="${mode=="trivia"}">🗿 Trivia</button>
+    <button id="mG" aria-pressed="${mode=="game"}">🔥 Play the Game</button>
+  </div>
+  <div id="body"></div>
+  <p class="foot">Fan-made study fun. Scores save on this device.<br><button id="reset">Reset progress</button></p>`;
+  $("#mT").onclick=()=>{mode="trivia";LS.set("surv51_mode",mode);home()};
+  $("#mG").onclick=()=>{mode="game";LS.set("surv51_mode",mode);home()};
+  let arm=false;$("#reset").onclick=e=>{if(!arm){arm=true;e.target.textContent="Tap again to erase scores";setTimeout(()=>{arm=false;e.target.textContent="Reset progress"},3000);return}best={};LS.set("surv51_best",best);home()};
+  mode=="trivia"?triviaHome():simHome();
+}
+function triviaHome(){
+  const b=$("#body");
+  b.innerHTML=`<div class="shield"><b>🛡️ Spoiler Shield</b>
+    <div class="ctl"><button id="wm" aria-label="One fewer episode">−</button><span>${watched?`Watched thru Ep ${watched}`:"None yet"}</span><button id="wp" aria-label="One more episode">+</button></div>
+    <p>Set the last episode you've watched. Later episodes stay hidden under the vines. The finale and winner are never in this app.</p></div>
+  <div class="label">Before the Game</div><div class="grid">${card(FILES[0])}${mixCard()}</div>
+  <div class="label">Episodes</div><div class="grid">${EPS.map(card).join("")}
+   <div class="card final locked"><span class="ep">FINALE</span><span class="t">Not in here!</span><span class="s">No finale questions and no winner. Watch it and find out. 🔥</span></div></div>`;
+  $("#wm").onclick=()=>{watched=clamp(watched-1,0,MAXEP);LS.set("surv51_watched",watched);home()};
+  $("#wp").onclick=()=>{watched=clamp(watched+1,0,MAXEP);LS.set("surv51_watched",watched);home()};
+  b.querySelectorAll("[data-open]").forEach(x=>x.onclick=()=>{const f=FILES.find(f=>f.id==x.dataset.open);unlocked(f)?openFile(f):lockedView(f)});
+  $("#mix").onclick=()=>startQuiz(mixFile());
+}
+function card(f){
+  const s=best[f.id], lock=!unlocked(f);
+  return `<button class="card${lock?" locked":""}" data-open="${f.id}">
+   <span class="ep">${f.id=="cast"?"PRE-SEASON":"EPISODE "+f.num}</span>${s>=80?'<span class="idol" title="Immunity!">🗿</span>':""}
+   <span class="t">${lock?"Locked":esc(f.title)}</span><span class="s">${lock?"Covered in vines until you've watched it.":esc(f.sub)}</span>
+   ${lock?"":`<span class="st">${s==null?"Not played yet":`<span class="meter"><i style="width:${s}%"></i></span>${s}%`}</span>`}</button>`;
+}
+function mixCard(){const s=best.mix;return `<button class="card" id="mix"><span class="ep">TRIBAL COUNCIL</span>${s>=80?'<span class="idol">🗿</span>':""}
+  <span class="t">The Final Showdown</span><span class="s">15 random questions from everything you've unlocked.</span>
+  <span class="st">${s==null?"Not played yet":`<span class="meter"><i style="width:${s}%"></i></span>${s}%`}</span></button>`}
+function mixFile(){const pool=FILES.filter(unlocked).flatMap(f=>f.qs.map(q=>({...q,from:f})));return {id:"mix",title:"The Final Showdown",qs:shuffle(pool).slice(0,15),mix:true}}
+function lockedView(f){
+  app.innerHTML=`<button class="back" id="bk">← Back</button><div class="panel"><h3>🔒 Episode ${f.num} is under the vines</h3>
+  <p style="font-weight:700">Opening it shows what happens in Episode ${f.num}. Only unlock it if you've watched it!</p>
+  <div class="row"><button class="p" id="ok">I've watched through Ep ${f.num}, unlock</button><button id="no">Keep it hidden</button></div></div>`;
+  $("#bk").onclick=$("#no").onclick=home;
+  $("#ok").onclick=()=>{watched=+f.num;LS.set("surv51_watched",watched);openFile(f)};
+}
+
+/* ================= FILE + QUIZ ================= */
+function head(f){return `<button class="back" id="bk">← All episodes</button><div class="fh"><div class="k">${f.id=="cast"?"PRE-SEASON":f.mix?"TRIBAL COUNCIL":"EPISODE "+f.num}</div><h2>${esc(f.title)}</h2>${f.sub?`<p>${esc(f.sub)}</p>`:""}</div>`}
+function openFile(f){
+  app.innerHTML=head(f)+`<div class="tabs" role="tablist"><button role="tab" aria-selected="true">📜 Recap</button><button role="tab" aria-selected="false" id="tq">🗿 Quiz</button></div>
+  <div class="panel" id="pane"><div class="tools">Green bars hide key facts. Guess, then tap to reveal!
+   <button class="chip" id="all">Reveal all</button><button class="chip" id="hide">Hide all</button></div>
+   <h3>What happened</h3><ul>${f.notes.map(n=>`<li>${red(n)}</li>`).join("")}</ul>
+   ${f.id=="cast"?castList():""}
+   <button class="go" id="go">🔥 Start the quiz</button></div>`;
+  $("#bk").onclick=home;$("#tq").onclick=$("#go").onclick=()=>startQuiz(f);
+  const p=$("#pane");p.onclick=e=>{const r=e.target.closest(".redact");if(r)r.classList.toggle("open")};
+  p.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.classList.contains("redact")){e.preventDefault();e.target.classList.toggle("open")}};
+  $("#all").onclick=()=>p.querySelectorAll(".redact").forEach(r=>r.classList.add("open"));
+  $("#hide").onclick=()=>p.querySelectorAll(".redact").forEach(r=>r.classList.remove("open"));
+  scrollTo(0,0);
+}
+function castList(){return `<h3 style="margin-top:16px">The 21 castaways</h3><div class="people">${CAST.map(c=>`<div class="who">${esc(c[0])}<small>${c[1]} · ${esc(c[2])}<br>${esc(c[3])}</small></div>`).join("")}</div>`}
+function startQuiz(f,only,retry){
+  app.innerHTML=head(f)+`<div class="panel" id="pane"></div>`;$("#bk").onclick=home;
+  const qs=shuffle(only||f.qs).map(q=>({...q,opts:shuffle([q.a,...q.w])}));
+  ask({f,qs,i:0,right:0,miss:[],retry});scrollTo(0,0);
+}
+function ask(st){
+  const q=st.qs[st.i],n=st.qs.length,p=$("#pane");
+  p.innerHTML=`<div class="qtop"><span>Question ${st.i+1} of ${n}</span><span>🔥 ${st.right}</span></div><div class="vine"><i style="width:${st.i/n*100}%"></i></div>
+   <span class="qk">${q.from?(q.from.id=="cast"?"CAST":"EP "+q.from.num):(st.f.id=="cast"?"CAST":"EP "+st.f.num)}</span>
+   <p class="qtext">${esc(q.q)}</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div id="fb"></div><div class="clear"></div>`;
+  p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(st,+b.dataset.j));
+}
+const YES=["Nailed it! 🔥","The tribe has spoken: correct!","Blindside-proof!","Immunity-level answer!","Outwitted! ✔"],NO=["Snuffed! Here's the real story:","Not quite, castaway:","Blindsided! The answer:"];
+function answer(st,j){
+  const q=st.qs[st.i],ok=q.opts[j]===q.a,p=$("#pane");
+  p.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
+  ok?st.right++:st.miss.push(q);const last=st.i==st.qs.length-1;
+  $("#fb").innerHTML=`<div class="why${ok?"":" no"}"><b>${ok?pick(YES):pick(NO)}</b> ${ok?"":"<u>"+esc(q.a)+"</u>. "}${esc(q.why)}</div><button class="next" id="nx">${last?"Read the votes":"Next →"}</button>`;
+  say((ok?"Correct. ":"Incorrect. The answer is "+q.a+". ")+q.why);
+  $("#nx").onclick=()=>last?verdict(st):(st.i++,ask(st));$("#nx").focus({preventScroll:true});
+}
+function verdict(st){
+  const n=st.qs.length,pct=Math.round(st.right/n*100),id=st.f.id;
+  if(!st.retry&&(best[id]==null||pct>best[id])){best[id]=pct;LS.set("surv51_best",best)}
+  const win=pct>=80;
+  $("#pane").innerHTML=`<div class="result"><div class="big">${st.right}/${n}</div>
+   <div class="stamp ${win?"win":"try"}">${win?"🗿 IMMUNITY!":"🔥 STILL IN THE GAME"}</div>
+   <p style="font-weight:800">${pct==100?"Perfect! Jeff would hand you the necklace himself.":win?"You're safe tonight. Great memory!":pct>=60?"Close! Check the recap and you'll be safe next time.":"Your torch is still lit. Read the recap and try again. You've got this!"}</p></div>
+   ${st.miss.length?`<div class="missed"><h3>Review these</h3><ul>${st.miss.map(q=>`<li><b>${esc(q.q)}</b><br>→ ${esc(q.a)}</li>`).join("")}</ul></div>`:""}
+   <div class="row">${st.miss.length?'<button class="p" id="rm">Retry the ones I missed</button>':""}<button id="ra">${st.f.mix?"New random 15":"Retake quiz"}</button>${st.f.mix?"":'<button id="rc">Recap</button>'}<button id="hm">All episodes</button></div>`;
+  if(st.miss.length)$("#rm").onclick=()=>startQuiz(st.f,st.miss,true);
+  $("#ra").onclick=()=>startQuiz(st.f.mix?mixFile():st.f);if(!st.f.mix)$("#rc").onclick=()=>openFile(st.f);$("#hm").onclick=home;
+  if(win)celebrate();scrollTo(0,0);
+}
+function celebrate(){const c=document.createElement("div");c.setAttribute("aria-hidden","true");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:99";
+  c.innerHTML=Array.from({length:26},()=>`<span style="position:absolute;left:${rnd(0,100)}%;top:-30px;font-size:${rnd(18,30)}px;animation:fall ${rnd(1.6,3)}s linear forwards">${pick(["🍃","🌴","🔥","🥥","🍃"])}</span>`).join("")+"<style>@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}</style>";
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+
+/* ================= SIMULATION GAME ================= */
+let G=null;
+const TRIBES={Toka:"#d9a21b",Savu:"#7b4bb3",Tovuto:"#2a74c9"};
+const FLAVOR=["{a} caught a fish for the tribe 🐟","It rained all night. Everyone is soggy 🌧️","{a} and {b} argued about the fire 🔥","{a} told a story that had the whole tribe laughing 😂","{a} found a coconut stash 🥥","A crab stole {a}'s sock 🦀","{a} reorganized the shelter (again) 🛖","{a} and {b} went on a long \"water walk\" 👀"];
+function simHome(){
+  const saved=LS.get("surv51_sim",null), rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});
+  $("#body").innerHTML=`<div class="panel sim"><h3>🔥 Play Survivor yourself</h3>
+   <p style="font-weight:700;margin-top:0">You're the 16th castaway, dropped into a game with 15 of the Season 51 cast. Bond, build alliances, hunt for idols, win challenges and survive Tribal Council. The jury decides if you're the Sole Survivor!</p>
+   <p style="font-size:13.5px;font-weight:700;color:#5b4428">Everything here is random and made up. It has nothing to do with the real season, so no spoilers.</p>
+   <label style="font-weight:900">Your castaway name<br><input id="nm" maxlength="16" value="${esc(LS.get("surv51_name","Marka"))}" style="width:100%;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:3px solid var(--bark2);font:800 18px var(--body)"></label>
+   <button class="go" id="new">🌴 Start a new game</button>
+   <button class="go" id="smo" style="background:linear-gradient(180deg,#2f8f4e,#1d5e32);box-shadow:0 5px 0 #0f3620">🎯 Play Simmotion</button>
+   ${saved?'<div class="row"><button class="p" id="cont">Continue saved game</button></div>':""}
+   <p style="text-align:center;font-weight:800;margin:14px 0 0">🏆 Wins: ${rec.wins} · Games: ${rec.games}${rec.bestPlace?` · Best finish: ${ordinal(rec.bestPlace)}`:""}</p></div>`;
+  $("#new").onclick=()=>{const n=($("#nm").value.trim()||"Marka").slice(0,16);LS.set("surv51_name",n);newGame(n)};
+  $("#smo").onclick=simmotionSolo;
+  if(saved)$("#cont").onclick=()=>{G=saved;simRender()};
+}
+const ordinal=n=>n+(n%10==1&&n!=11?"st":n%10==2&&n!=12?"nd":n%10==3&&n!=13?"rd":"th");
+function newGame(name){
+  const names=shuffle(CAST.map(c=>c[0].replace(/^Danny "Kilby" Kilby$/,"Kilby"))).slice(0,15);
+  const P=[{n:name,you:1,str:0}].concat(names.map(n=>({n,str:rnd(30,90),rel:Math.round(rnd(40,62)),threat:rnd(5,30)})));
+  const sh=shuffle(P.slice(1));P.slice(1).forEach(p=>p.tribe=sh.indexOf(p)<7?"Toka":"Savu");P[0].tribe="Toka";
+  P.forEach(p=>{p.alive=1;p.ally=0});
+  G={P,day:1,round:1,energy:80,idol:0,wins:0,idolsPlayed:0,threat:8,merged:0,coinDone:0,actsLeft:2,phase:"camp",log:[`Welcome to the island, ${name}! You're on <b>Toka</b> 🟡.`],jury:[],out:[],votedAgainst:{},bonus:0};
+  simRender();
+}
+const you=()=>G.P[0], alive=()=>G.P.filter(p=>p.alive), mates=()=>alive().filter(p=>!p.you&&(G.merged||p.tribe==you().tribe));
+const hearts=r=>"❤️".repeat(clamp(Math.round(r/20),0,5))||"🖤";
+function saveSim(){LS.set("surv51_sim",G)}
+function hud(){const y=you();return `<div class="hud"><span class="pill">📅 Day ${G.day}</span><span class="pill" style="background:${TRIBES[G.merged?"Tovuto":y.tribe]};color:#fff">${G.merged?"Tovuto (merged)":y.tribe}</span>
+ <span class="pill">⚡ Energy ${Math.round(G.energy)}</span><span class="pill">🗿 Idols ${G.idol}</span><span class="pill">🏅 Wins ${G.wins}</span><span class="pill">👥 ${alive().length} left</span></div>`}
+function simRender(){
+  saveSim();
+  app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="panel sim" id="pane"></div>`;
+  $("#bk").onclick=()=>{saveSim();home()};
+  ({camp:campView,challenge:chalView,tribal:tribalView,end:endView,fire:fireView})[G.phase]();
+  scrollTo(0,0);
+}
+function logBox(){return `<div class="log">${G.log.slice(-4).map(l=>`<p>${l}</p>`).join("")}</div>`}
+function campView(){
+  const M=mates();
+  $("#pane").innerHTML=hud()+`<h3>🏕️ Camp life: ${G.actsLeft} action${G.actsLeft==1?"":"s"} left</h3>${logBox()}
+   <div class="acts">
+    <button class="act" data-a="bond"><b>🤝 Bond</b><small>Hang out with someone. They'll like you more.</small></button>
+    <button class="act" data-a="strat"><b>🧠 Strategize</b><small>Ask someone to be your ally (needs ❤️❤️❤️).</small></button>
+    <button class="act" data-a="idol"><b>🗿 Idol hunt</b><small>Sneak off to search. Risky if spotted!</small></button>
+    <button class="act" data-a="work"><b>🪵 Work at camp</b><small>Everyone appreciates it a little.</small></button>
+    <button class="act" data-a="rest"><b>😴 Rest</b><small>Get energy back for the challenge.</small></button>
+   </div>
+   <h3 style="margin-top:14px">Your ${G.merged?"tribe":"tribemates"}</h3>
+   <div class="people">${M.map(p=>`<div class="who${p.ally?" ally":""}">${esc(p.n)}${p.ally?" 🤝":""}<small class="hearts">${hearts(p.rel)}</small></div>`).join("")}</div>`;
+  $("#pane").querySelectorAll(".act").forEach(b=>b.onclick=()=>doAct(b.dataset.a));
+}
+function choosePerson(title,cb){
+  const M=mates();
+  $("#pane").innerHTML=hud()+`<h3>${title}</h3><div class="people">${M.map((p,i)=>`<button class="who${p.ally?" ally":""}" data-i="${G.P.indexOf(p)}">${esc(p.n)}${p.ally?" 🤝":""}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div><div class="row"><button id="cx">Cancel</button></div>`;
+  $("#pane").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>cb(G.P[+b.dataset.i]));$("#cx").onclick=simRender;
+}
+function useAct(msg){G.log.push(msg);G.actsLeft--;if(Math.random()<.35){const M=mates();if(M.length>1){const [a,b]=shuffle(M);G.log.push(pick(FLAVOR).replace("{a}",esc(a.n)).replace("{b}",esc(b.n)))}}
+  if(G.actsLeft<=0){G.phase="challenge"}simRender()}
+function doAct(a){
+  if(a=="bond")return choosePerson("🤝 Who do you want to hang out with?",p=>{const g=Math.round(rnd(10,20));p.rel=clamp(p.rel+g,0,100);useAct(`You spent time with <b>${esc(p.n)}</b>. ${pick(["You talked about home.","You laughed about the rain.","You looked for crabs together.","You shared your rice."])} (+${g} ❤)`)});
+  if(a=="strat")return choosePerson("🧠 Who do you want as an ally?",p=>{
+    if(p.ally)return useAct(`You and <b>${esc(p.n)}</b> confirmed your plan. You're solid. 🤝`);
+    if(p.rel>=60){p.ally=1;p.rel=clamp(p.rel+5,0,100);useAct(`<b>${esc(p.n)}</b> shook your hand. You have a new ally! 🤝`)}
+    else{p.rel=clamp(p.rel+4,0,100);useAct(`<b>${esc(p.n)}</b> isn't ready to commit yet. Bond more first. (+4 ❤)`)}});
+  if(a=="idol"){const found=G.idol<2&&Math.random()<.28;if(found){G.idol++;G.threat+=5}
+    const seen=Math.random()<.3;if(seen){const p=pick(mates());if(p)p.rel=clamp(p.rel-8,0,100)}
+    G.energy=clamp(G.energy-8,0,100);
+    return useAct(found?`🗿 <b>You found a Hidden Immunity Idol!</b> Keep it secret…`:`You searched every tree root. Nothing this time.`+(seen?" And someone saw you sneaking around 👀 (−❤)":""))}
+  if(a=="work"){mates().forEach(p=>p.rel=clamp(p.rel+4,0,100));G.energy=clamp(G.energy-6,0,100);return useAct("You hauled water and chopped firewood. The tribe noticed! (+4 ❤ everyone)")}
+  if(a=="rest"){G.energy=clamp(G.energy+30,0,100);return useAct("You napped in the shelter. ⚡ +30 energy")}
+}
+/* ---- challenge mini-game: stop the needle in the green, 3 tries ---- */
+function chalView(){
+  if(G.merged&&alive().length==4){
+    $("#pane").innerHTML=hud()+`<h3>🗿 Final Immunity: SIMMOTION</h3><p style="font-weight:700;margin-top:0">The legendary final challenge! Win, and you pick who sits next to you in the final three.</p><div id="smBox"></div>`;
+    simmotion($("#smBox"),alive().filter(p=>!p.you),(won,info)=>{
+      G.energy=clamp(G.energy-12,0,100);
+      if(won){G.wins++;G.threat+=10;G.immune=you().n;G.log=[`🏆 <b>YOU WON SIMMOTION!</b> Final immunity is yours!`]}
+      else{const st=info.field.filter(o=>!o.out);const w=st.length?pick(st):info.field.slice().sort((a,b)=>b.at-a.at)[0];G.immune=w.n;G.log=[`<b>${esc(w.n)}</b> outlasted everyone at Simmotion and won final immunity.`]}
+      G.phase="tribal";G.tStep="pre";simRender()});
+    return;
+  }
+  const indiv=G.merged;
+  $("#pane").innerHTML=hud()+`<h3>${indiv?"🏆 Individual Immunity":"🏁 Tribe Immunity Challenge"}</h3>
+   <p style="font-weight:700;margin-top:0">${indiv?"Win and you're safe tonight. Everyone else is fair game.":"Help your tribe win or you're going to Tribal Council."} Tap <b>STOP</b> when the marker is in the bright green. 3 tries!</p>
+   <div class="mini"><div class="track" id="trk"><div class="zone" id="z"></div><div class="zone core" id="zc"></div><div class="needle" id="nd"></div></div>
+   <p style="font-weight:900" id="ms">Try 1 of 3</p><button class="tap" id="tap">STOP!</button></div>`;
+  const W=G.merged?14:18, z=rnd(15,85-W);$("#z").style.cssText=`left:${z-6}%;width:${W+12}%`;$("#zc").style.cssText=`left:${z}%;width:${W}%`;
+  let pos=0,dir=1,tries=0,score=0,run=true,last=performance.now();const speed=55+G.round*4+(100-G.energy)*.4;
+  const step=t=>{if(!run)return;const dt=(t-last)/1000;last=t;pos+=dir*speed*dt;if(pos>98){pos=98;dir=-1}if(pos<0){pos=0;dir=1}const n=$("#nd");if(n)n.style.left=pos+"%";requestAnimationFrame(step)};requestAnimationFrame(step);
+  $("#tap").onclick=()=>{const c=z+W/2,d=Math.abs(pos+1-c);const s=d<=W/2?100-d*3:d<=W/2+6?55-(d-W/2)*5:clamp(30-d,0,30);score+=s;tries++;
+    $("#ms").textContent=s>=85?`🔥 Perfect! (${Math.round(s)})`:s>=50?`👍 Good (${Math.round(s)})`:`😬 Missed (${Math.round(s)})`;
+    if(tries>=3){run=false;$("#tap").disabled=true;setTimeout(()=>finishChal(score/3),900)}};
+}
+function finishChal(perf){
+  const y=you();G.energy=clamp(G.energy-12,0,100);
+  if(!G.merged){
+    const my=alive().filter(p=>p.tribe==y.tribe&&!p.you), th=alive().filter(p=>p.tribe!=y.tribe);
+    const mine=(my.reduce((s,p)=>s+p.str,0)+perf*1.4)/(my.length+1.4)+rnd(-12,12), theirs=th.reduce((s,p)=>s+p.str,0)/th.length+rnd(-12,12)-(th.length<my.length+1?4:0);
+    if(mine>=theirs){G.log=[`🎉 <b>${y.tribe} wins immunity!</b> ${perf>70?"You were a big help.":"Phew!"}`];if(perf>70)my.forEach(p=>p.rel=clamp(p.rel+3,0,100));otherTribal(th);return}
+    G.log=[`💔 ${y.tribe} lost. ${perf<40?"Your tribe noticed you struggled…":"It was close!"} Tonight: Tribal Council.`];if(perf<40)my.forEach(p=>p.rel=clamp(p.rel-3,0,100));
+    G.immune=null;G.phase="tribal";G.tStep="pre";return simRender();
+  }
+  const others=alive().filter(p=>!p.you).map(p=>({p,s:p.str*.7+rnd(0,40)}));const top=others.sort((a,b)=>b.s-a.s)[0];
+  const mine=perf*.8+G.energy*.15+rnd(0,15);
+  if(mine>=top.s){G.wins++;G.threat+=10;G.immune=y.n;G.log=[`🏅 <b>YOU WON INDIVIDUAL IMMUNITY!</b> The necklace is yours tonight.`]}
+  else{G.immune=top.p.n;top.p.threat+=8;G.log=[`<b>${esc(top.p.n)}</b> won immunity. You're vulnerable tonight…`]}
+  G.phase="tribal";G.tStep="pre";simRender();
+}
+function otherTribal(th){
+  const out=pick(th.slice().sort((a,b)=>a.str-b.str).slice(0,3));elim(out,false);
+  G.log.push(`The other tribe voted out <b>${esc(out.n)}</b>.`);nextRound();
+}
+function elim(p,mine){p.alive=0;G.out.push(p.n);if(G.merged)G.jury.push(p.n)}
+function nextRound(){
+  G.round++;G.day+=2;G.actsLeft=2;G.energy=clamp(G.energy+8,0,100);G.immune=null;
+  if(!G.merged&&alive().length<=10){G.merged=1;alive().forEach(p=>p.tribe="Tovuto");G.log.push(`🎊 <b>MERGE!</b> Everyone is now on <b>Tovuto</b> 🔵. From here on, it's every castaway for themselves, and everyone voted out joins the jury.`)}
+  const n=alive().length;
+  if(n<=3){G.phase="end";G.endStep="ftc"}else if(n==4&&G.merged){G.phase="challenge";G.final4=1}else G.phase="camp";
+  simRender();
+}
+/* ---- tribal council ---- */
+function eligible(){return alive().filter(p=>G.merged||p.tribe==you().tribe)}
+function tribalView(){
+  const T=eligible(),y=you(),targets=T.filter(p=>!p.you&&p.n!==G.immune);
+  if(G.final4&&G.tStep=="pre"&&alive().length==4)return fireSetup();
+  const coin=G.merged&&!G.coinDone&&alive().length<=8&&alive().length>=6;
+  $("#pane").innerHTML=hud()+`<h3>🔥 Tribal Council</h3>${logBox()}
+   <p style="font-weight:800">${G.immune?`🏅 Immune: <b>${esc(G.immune)}</b>. `:""}Your danger level: ${danger()}</p>
+   <h3>Who are you voting for?</h3><div class="vote">${targets.map(p=>`<button class="who${p.ally?" ally":""}" data-n="${esc(p.n)}">✍️ ${esc(p.n)}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div>
+   ${G.idol&&G.immune!==y.n?`<label style="display:block;margin-top:12px;font-weight:900"><input type="checkbox" id="pi"> 🗿 Play my Hidden Immunity Idol tonight</label>`:""}
+   ${coin&&G.immune!==y.n?`<div class="log" style="margin-top:12px"><b>🪙 Jeff brings out the coin.</b> Flip it instead of voting? Call it right: you're safe, get an idol, and add $1 million to the prize. Wrong: you're out!<div class="row"><button class="p" id="flip">🔥 Flip the coin!</button></div></div>`:""}`;
+  if(coin)G.coinDone=1;
+  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>readVotes(b.dataset.n,$("#pi")&&$("#pi").checked));
+  if($("#flip"))$("#flip").onclick=coinFlip;
+}
+function danger(){const y=you(),T=eligible().filter(p=>!p.you);const avg=T.reduce((s,p)=>s+p.rel,0)/T.length,al=T.filter(p=>p.ally).length/T.length;
+  const d=G.threat*.6+(60-avg)*.8-al*40;return d>25?"🔴 High":d>5?"🟠 Medium":"🟢 Low"}
+function coinFlip(){
+  const call=pick(["fire","water"]),land=Math.random()<.5?call:(call=="fire"?"water":"fire");
+  $("#pane").innerHTML=hud()+`<h3>🪙 The coin flip</h3><div class="mini"><p style="font-weight:900">You call… <b>${call.toUpperCase()}</b> ${call=="fire"?"🔥":"🌊"}</p><div class="parch" style="font-size:44px" id="cn">🪙</div></div>`;
+  let k=0;const sp=setInterval(()=>{$("#cn").textContent=k++%2?"🔥":"🌊"},120);
+  setTimeout(()=>{clearInterval(sp);$("#cn").textContent=land=="fire"?"🔥 FIRE":"🌊 WATER";
+    if(land==call){G.idol++;G.bonus+=1000000;G.threat+=8;G.log=[`🪙 <b>It landed ${land}!</b> You're safe, you got an idol, and the prize is now $${(1+G.bonus/1e6)} million!`];
+      setTimeout(()=>{const T=eligible().filter(p=>!p.you&&p.n!==G.immune);const out=pick(T.sort((a,b)=>a.threat-b.threat).slice(0,3));elim(out);G.log.push(`With the vote canceled, the tribe picked <b>${esc(out.n)}</b> to go home.`);nextRound()},1600)}
+    else{G.log=[`🪙 It landed ${land}… the coin has spoken.`];setTimeout(()=>loseGame("the coin flip"),1600)}},1800);
+}
+function readVotes(myPick,playIdol){
+  const y=you(),T=eligible(),voters=T.filter(p=>p.alive);
+  const cand=T.filter(p=>p.n!==G.immune);
+  const weight=(v,c)=>{if(c===v)return -1e9;let w=rnd(0,25)+(c.you?G.threat*.5+(G.merged?G.P.filter(q=>q.ally&&q.alive).length*4:0):c.threat)*.7;if(c.you)w+=(54-v.rel)*.9-(v.ally?50:0)-(G.round<=2?8:0)+(G.merged?10:0);if(v.ally&&c.n===myPick)w+=45;if(c.ally&&!v.you)w+=6;return w};
+  const others=voters.filter(v=>!v.you&&!v.ally);const sum={};
+  others.forEach(v=>cand.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+weight(v,c)}));
+  let plan=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])[0];if(!plan)plan=pick(cand.filter(c=>!c.you&&c.n!==myPick).concat(cand.filter(c=>!c.you))).n;
+  const votes=[];voters.forEach(v=>{let t;
+    if(v.you)t=myPick;else if(v.ally&&Math.random()<.85)t=(myPick===v.n?plan:myPick);
+    else{t=Math.random()<.65&&plan!==v.n?plan:cand.filter(c=>c!==v).map(c=>[c.n,weight(v,c)]).sort((a,b)=>b[1]-a[1])[0][0]}
+    if(t===v.n)t=cand.find(c=>c!==v).n;votes.push(t)});
+  if(playIdol){G.idol--;G.idolsPlayed++}
+  const tally={};votes.forEach(t=>{if(!(playIdol&&t===y.n))tally[t]=(tally[t]||0)+1});
+  let max=Math.max(...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]==max),rocks=false;
+  if(top.length>1){rocks=true}
+  const out=top.length>1?pick(top):top[0];
+  const shown=shuffle(votes);let i=0;
+  $("#pane").innerHTML=hud()+`<h3>🗳️ I'll read the votes…</h3>${playIdol?`<div class="log">🗿 You played your idol! Any votes for <b>${esc(y.n)}</b> will not count.</div>`:""}<div id="vs"></div><div id="vr"></div>`;
+  const tick=setInterval(()=>{if(i<shown.length){const t=shown[i++];$("#vs").insertAdjacentHTML("beforeend",`<div class="parch">${esc(t)}${playIdol&&t===y.n?" ❌ <small>(doesn't count)</small>":""}</div>`);return}
+    clearInterval(tick);
+    if(rocks)$("#vr").insertAdjacentHTML("beforeend",`<div class="log">It's a tie! The tied players draw rocks… 🪨</div>`);
+    const outP=G.P.find(p=>p.n===out);
+    if(outP.you){setTimeout(()=>loseGame("the vote"),1200);return}
+    const myVoters=votes.filter(t=>t===y.n).length;
+    if(myVoters&&!playIdol)voters.forEach((v,k)=>{});
+    if(G.merged)G.votedAgainst[out]=(myPick===out);
+    if(myVoters)G.threat=Math.max(0,G.threat-2);
+    elim(outP);G.log=[`The tribe has spoken: <b>${esc(out)}</b> is out.${G.merged?" They join the jury ⚖️":""}${myVoters?` (${myVoters} vote${myVoters>1?"s":""} had your name… 👀)`:""}`];
+    if(outP.ally)G.log.push("You lost an ally. 💔");
+    $("#vr").insertAdjacentHTML("beforeend",`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`);
+    $("#nx").onclick=nextRound;saveSim()},700);
+}
+/* ---- final 4: fire-making ---- */
+function fireSetup(){
+  const y=you(),A=alive();
+  if(G.immune===y.n){
+    $("#pane").innerHTML=hud()+`<h3>🔥 Final Four</h3><p style="font-weight:800">You won the last immunity! Pick ONE person to sit beside you in the final three. The other two make fire.</p>
+     <div class="vote">${A.filter(p=>!p.you).map(p=>`<button class="who" data-n="${esc(p.n)}">${esc(p.n)}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div>`;
+    $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const keep=G.P.find(p=>p.n===b.dataset.n);keep.rel=clamp(keep.rel+10,0,100);
+      const pair=A.filter(p=>!p.you&&p!==keep);const loser=pick(pair);elim(loser);G.log=[`<b>${esc(pair.find(p=>p!==loser).n)}</b> built fire first! <b>${esc(loser.n)}</b> is out.`];nextRound()});
+    return;
+  }
+  const imm=G.P.find(p=>p.n===G.immune);const sendYou=Math.random()<.55;
+  if(sendYou){G.phase="fire";G.log=[`<b>${esc(imm.n)}</b> won immunity and sent YOU to fire-making! 🔥`];return simRender()}
+  const others=A.filter(p=>!p.you&&p!==imm);const loser=pick(others);elim(loser);
+  G.log=[`<b>${esc(imm.n)}</b> won immunity and chose you for the final three! <b>${esc(loser.n)}</b> lost at fire-making.`];nextRound();
+}
+function fireView(){
+  const opp=alive().find(p=>!p.you&&p.n!==G.immune);
+  $("#pane").innerHTML=hud()+`<h3>🔥 Fire-making vs. ${esc(opp.n)}</h3>${logBox()}<p style="font-weight:700">Tap <b>STRIKE</b> as fast as you can! Fill your flame before ${esc(opp.n)} does.</p>
+   <div class="mini"><p style="font-weight:900">You</p><div class="track"><div class="zone core" id="me" style="left:0;width:0"></div></div>
+   <p style="font-weight:900">${esc(opp.n)}</p><div class="track"><div class="zone" id="op" style="left:0;width:0"></div></div><button class="tap" id="tap">🔥 STRIKE!</button></div>`;
+  let me=0,op=0,done=false;const rate=rnd(9,14);
+  const t=setInterval(()=>{op+=rate*.1*rnd(.6,1.4);$("#op").style.width=Math.min(op,100)+"%";if(op>=100)end(false)},100);
+  $("#tap").onclick=()=>{me+=rnd(3,4.6);$("#me").style.width=Math.min(me,100)+"%";if(me>=100)end(true)};
+  function end(win){if(done)return;done=true;clearInterval(t);$("#tap").disabled=true;
+    setTimeout(()=>{if(win){G.wins++;G.fireWin=1;elim(opp);G.log=[`🔥🔥 <b>YOU MADE FIRE!</b> ${esc(opp.n)} is out, and the jury was impressed.`];G.phase="camp";nextRound()}else loseGame("fire-making")},900)}
+}
+/* ---- endings ---- */
+function loseGame(how){
+  const place=alive().length;const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(!rec.bestPlace||place<rec.bestPlace)rec.bestPlace=place;LS.set("surv51_simrec",rec);
+  LS.set("surv51_sim",null);
+  $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">🕯️</div><h3>${esc(you().n)}, the tribe has spoken.</h3>
+   <p style="font-weight:800">You were eliminated by ${how} on Day ${G.day}, finishing <b>${ordinal(place)}</b> out of 16.</p>
+   <p style="font-weight:700">${place<=8?"You made the jury! That's a strong game.":"Every great player learns from an early exit. Bond more and build allies sooner!"}</p>
+   <div class="row"><button class="p" id="again">🌴 Play again</button><button id="hm">Menu</button></div></div>`;
+  $("#again").onclick=()=>newGame(you().n);$("#hm").onclick=home;
+}
+function endView(){
+  const y=you(),F=alive(),jurors=G.jury.map(n=>G.P.find(p=>p.n===n));
+  const resume=p=>p.you?(G.wins*8+G.idolsPlayed*6+G.P.filter(q=>q.ally).length*3+(G.fireWin?10:0)+(G.bonus?6:0)):p.threat*.6+rnd(0,15);
+  $("#pane").innerHTML=hud()+`<h3>⚖️ Final Tribal Council</h3><p style="font-weight:800">Final three: ${F.map(p=>"<b>"+esc(p.n)+"</b>").join(", ")}. The jury of ${jurors.length} will now vote for the Sole Survivor.</p>
+   <p style="font-weight:700">Make your final speech. What will you tell the jury?</p>
+   <div class="acts"><button class="act" data-s="social"><b>❤️ My relationships</b><small>"I connected with every one of you."</small></button>
+    <button class="act" data-s="strategy"><b>🧠 My strategy</b><small>"I planned every vote."</small></button>
+    <button class="act" data-s="comp"><b>💪 My challenge wins</b><small>"I fought for my spot."</small></button></div>`;
+  $("#pane").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    const s=b.dataset.s,boost=s=="social"?avgJuryRel(jurors)*.25:s=="strategy"?G.P.filter(q=>q.ally).length*4+G.idolsPlayed*4:G.wins*6+(G.fireWin?8:0);
+    const votes=jurors.map(j=>{const sc=F.map(f=>{let v=resume(f)+rnd(0,20);if(f.you){v+=j.rel*.5+boost;if(G.votedAgainst[j.n])v-=12}else v+=rnd(20,45);return [f.n,v]}).sort((a,b)=>b[1]-a[1]);return sc[0][0]});
+    showFinal(votes);
+  });
+}
+const avgJuryRel=J=>J.length?J.reduce((s,j)=>s+j.rel,0)/J.length:50;
+function showFinal(votes){
+  const shown=shuffle(votes),y=you();let i=0;const t={};
+  $("#pane").innerHTML=`<h3>🗳️ Reading the jury votes…</h3><div id="vs"></div><div id="vr"></div>`;
+  const tick=setInterval(()=>{if(i<shown.length){const v=shown[i++];t[v]=(t[v]||0)+1;$("#vs").insertAdjacentHTML("beforeend",`<div class="parch">${esc(v)}</div>`);return}
+    clearInterval(tick);const win=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],me=win===y.n;
+    const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(me)rec.wins++;const place=me?1:2;if(!rec.bestPlace||place<rec.bestPlace)rec.bestPlace=place;LS.set("surv51_simrec",rec);LS.set("surv51_sim",null);
+    $("#vr").innerHTML=`<div class="result">${me?`<div style="font-size:64px">🏆</div><h3>${esc(y.n)}, you are the SOLE SURVIVOR!</h3><p style="font-weight:800">You win $${(1+G.bonus/1e6)} million (in pretend money 😉) with ${t[win]} jury vote${t[win]>1?"s":""}!</p>`:`<div style="font-size:60px">⚖️</div><h3>${esc(win)} wins with ${t[win]} votes.</h3><p style="font-weight:800">You made it to the final three. Amazing game! You got ${t[y.n]||0} vote${t[y.n]==1?"":"s"}.</p>`}
+     <div class="row"><button class="p" id="again">🌴 Play again</button><button id="hm">Menu</button></div></div>`;
+    if(me)celebrate();$("#again").onclick=()=>newGame(y.n);$("#hm").onclick=home},800);
+}
+home();
+
+/* ================= SIMMOTION ================= */
+/* Tilt the plank so the balls keep rolling without flying off either end. Each round adds a ball. Last one standing wins. */
+function simmotion(box,opps,onDone){
+  box.innerHTML=`<div class="mini">
+    <p style="font-weight:900;margin:0" id="smR">Round 1</p>
+    <canvas id="smC" style="width:100%;max-width:640px;touch-action:none;border-radius:16px;background:linear-gradient(180deg,#1d5a34,#0f3620);display:block;margin:8px auto"></canvas>
+    <p style="font-weight:800;margin:4px 0;font-size:14px">👆 Drag left/right on the machine (or use ← →) to tilt it. Don't let any ball roll off!</p>
+    <div class="tribebar" id="smO"></div>
+    <button class="tap" id="smGo">▶ Start</button></div>`;
+  const cv=$("#smC"),ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+  let W,H;const size=()=>{W=cv.clientWidth;H=Math.round(W*.62);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)};size();
+  const ROUND_T=14, MAXB=6;
+  let round=1,balls=[],tilt=0,target=0,t=0,run=false,over=false,jolt=2,last=0,keyDir=0;
+  const field=opps.map(p=>({n:p.n,skill:clamp((p.str||60)/100,.3,.95),out:false,at:0}));
+  const L=()=>W*.8, R=()=>W*.028+3;
+  function addBall(){const r=R(),lim=L()/2-r*3;let u;do{u=rnd(-lim*.5,lim*.5)}while(balls.some(b=>Math.abs(b.u-u)<r*2.4)&&balls.length<8);
+    balls.push({u,v:rnd(-40,40),k:rnd(.75,1.25),c:pick(["#ffd23f","#ff7a3d","#f5f1e6","#7fd3e6","#c8f25b","#ff5d8f"])})}
+  function startRound(){t=0;jolt=rnd(1.8,3.2);if(balls.length<round+1)addBall();$("#smR").textContent=`Round ${round} · ${balls.length} ball${balls.length>1?"s":""} · hold on ${ROUND_T}s!`}
+  function opRender(){$("#smO").innerHTML=field.map(o=>`<span class="tb" style="background:${o.out?"#6b4423":"#2f8f4e"}">${o.out?"❌":"🟢"} ${esc(o.n)}</span>`).join("")}
+  opRender();
+  const setT=x=>{const r=cv.getBoundingClientRect();target=clamp(((x-r.left)/r.width-.5)*2,-1,1)*.32};
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);setT(e.clientX)});
+  cv.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType=="touch")setT(e.clientX)});
+  const kd=e=>{if(e.key=="ArrowLeft"){keyDir=-1;e.preventDefault()}if(e.key=="ArrowRight"){keyDir=1;e.preventDefault()}},ku=e=>{if(e.key=="ArrowLeft"||e.key=="ArrowRight")keyDir=0};
+  addEventListener("keydown",kd);addEventListener("keyup",ku);
+  function cleanup(){removeEventListener("keydown",kd);removeEventListener("keyup",ku)}
+  function step(dt){
+    if(keyDir)target=clamp(target+keyDir*dt*.9,-.32,.32);
+    tilt+=(target-tilt)*Math.min(1,dt*9);
+    const g=900, half=L()/2, r=R();
+    jolt-=dt;if(jolt<=0){jolt=rnd(1.6,3.2)-round*.15;const b=pick(balls);b.v+=(Math.random()<.5?-1:1)*rnd(80,140+round*25)}
+    balls.forEach(b=>{b.v+=g*Math.sin(tilt)*b.k*dt;b.v*=1-.35*dt;b.u+=b.v*dt});
+    balls.sort((a,b)=>a.u-b.u);for(let i=0;i<balls.length-1;i++){const a=balls[i],c=balls[i+1];if(c.u-a.u<r*2){const m=(a.u+c.u)/2;a.u=m-r;c.u=m+r;const tv=a.v;a.v=c.v*.9;c.v=tv*.9}}
+    if(balls.some(b=>Math.abs(b.u)>half+r*.6))return lose();
+    t+=dt;const hazard=dt*(.004+round*.012);
+    field.forEach(o=>{if(!o.out&&Math.random()<hazard*(1.6-o.skill*1.2)){o.out=true;o.at=round;opRender()}});
+    if(field.length&&field.every(o=>o.out))return win(true);
+    if(t>=ROUND_T){if(round>=MAXB)return win(false);round++;startRound()}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);const cx=W/2,cy=H*.55,half=L()/2,r=R();
+    ctx.fillStyle="#6b4423";ctx.beginPath();ctx.moveTo(cx-W*.09,H*.98);ctx.lineTo(cx+W*.09,H*.98);ctx.lineTo(cx+12,cy+8);ctx.lineTo(cx-12,cy+8);ctx.fill();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.fillStyle="#a8743f";ctx.fillRect(-half,0,half*2,14);ctx.fillStyle="#8a5a2e";ctx.fillRect(-half,14,half*2,6);
+    ctx.strokeStyle="rgba(60,35,15,.5)";ctx.lineWidth=2;for(let x=-half+30;x<half;x+=34){ctx.beginPath();ctx.moveTo(x,2);ctx.lineTo(x,12);ctx.stroke()}
+    ctx.fillStyle="#3d2612";ctx.fillRect(-half-4,-4,8,18);ctx.fillRect(half-4,-4,8,18);
+    balls.forEach(b=>{ctx.beginPath();ctx.arc(b.u,-r,r,0,7);ctx.fillStyle=b.c;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="rgba(0,0,0,.35)";ctx.stroke();
+      ctx.beginPath();ctx.arc(b.u-r*.35,-r*1.35,r*.3,0,7);ctx.fillStyle="rgba(255,255,255,.6)";ctx.fill()});
+    ctx.restore();ctx.beginPath();ctx.arc(cx,cy+8,9,0,7);ctx.fillStyle="#3d2612";ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="800 14px Nunito,system-ui";ctx.fillText(`⏱ ${Math.max(0,ROUND_T-t).toFixed(1)}s`,12,22);
+  }
+  function loop(ts){if(!run)return;const dt=Math.min(.033,(ts-last)/1000||0);last=ts;step(dt);if(run)draw();requestAnimationFrame(loop)}
+  function lose(){run=false;over=true;cleanup();draw();const still=field.filter(o=>!o.out).length;
+    $("#smR").textContent=`💥 A ball dropped in round ${round}!`;setTimeout(()=>onDone(false,{round,still,field}),900)}
+  function win(byLast){run=false;over=true;cleanup();draw();$("#smR").textContent=byLast?"🏆 Everyone else dropped! You're the last one standing!":"🏆 You survived every round!";
+    setTimeout(()=>onDone(true,{round,still:0,field}),1100)}
+  addBall();addBall();draw();
+  $("#smGo").onclick=()=>{$("#smGo").remove();startRound();run=true;last=performance.now();requestAnimationFrame(loop)};
+  addEventListener("resize",()=>{if(!over){size();draw()}},{once:true});
+}
+function simmotionSolo(){
+  const ops=shuffle(CAST.map(c=>({n:c[0].replace(/^Danny "Kilby" Kilby$/,"Kilby"),str:rnd(40,90)}))).slice(0,4);
+  app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="fh"><div class="k">FINAL IMMUNITY CHALLENGE</div><h2>Simmotion</h2><p>Balance the balls. Each round adds one more. Last one standing wins!</p></div><div class="panel" id="pane"></div>`;
+  $("#bk").onclick=home;
+  simmotion($("#pane"),ops,(won,info)=>{
+    const rec=LS.get("surv51_simmo",{wins:0,bestRound:0});if(won)rec.wins++;rec.bestRound=Math.max(rec.bestRound,won?6:info.round);LS.set("surv51_simmo",rec);
+    $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">${won?"🏆":"💥"}</div><h3>${won?"You won Simmotion! The necklace is yours! 🗿":`You dropped in round ${info.round}.`}</h3>
+     <p style="font-weight:800">${won?"Steady hands, castaway.":info.still?`${info.still} castaway${info.still>1?"s were":" was"} still standing.`:"Everyone else was already out. So close!"}</p>
+     <p style="font-weight:700">Simmotion wins: ${rec.wins} · Best round: ${rec.bestRound}</p>
+     <div class="row"><button class="p" id="ag">🔁 Again</button><button id="hm">Menu</button></div></div>`;
+    if(won)celebrate();$("#ag").onclick=simmotionSolo;$("#hm").onclick=home;
+  });
+}
+
+</script>
+</body>
+</html>
