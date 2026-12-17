@@ -66,6 +66,9 @@
             <button onclick="switchTab('warmups')" id="tab-warmups" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                 <i class="fas fa-pen-fancy mr-1.5"></i> Warm-ups
             </button>
+            <button onclick="switchTab('cmdq')" id="tab-cmdq" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                <i class="fas fa-bullhorn mr-1.5"></i> Mandatos 📣
+            </button>
             <button onclick="switchTab('test')" id="tab-test" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                 <i class="fas fa-clipboard-check mr-1.5"></i> Quiz 📝
             </button>
@@ -229,6 +232,35 @@
                 <h2 class="text-2xl font-bold text-gray-800">Warm-ups de Clase</h2>
             </div>
             <div id="warmup-container" class="space-y-6"></div>
+        </div>
+
+        <!-- ===== MANDATOS multiple choice ===== -->
+        <div id="view-cmdq" class="view-panel hidden max-w-xl mx-auto bg-white p-6 rounded-3xl shadow-md border border-rose-100">
+            <div class="text-center mb-4">
+                <span class="text-xs uppercase tracking-wider text-rose-500 font-bold">Unidad 4.1 · Mandatos con tú</span>
+                <h2 class="text-2xl font-bold text-gray-800">Command Challenge 📣</h2>
+                <p class="text-sm text-gray-500 font-semibold">Pick the right tú command. 15 questions a round.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mb-4" id="cq-modes"></div>
+            <div id="cq-run">
+                <div class="flex justify-between text-xs font-bold text-gray-400 mb-1"><span id="cq-tag"></span><span id="cq-pos"></span></div>
+                <div class="h-2 bg-rose-50 rounded-full overflow-hidden mb-4"><div id="cq-bar" class="h-full bg-gradient-to-r from-rose-400 to-purple-400 transition-all" style="width:0%"></div></div>
+                <p class="text-xl font-bold text-gray-800 text-center mb-1" id="cq-q"></p>
+                <p class="text-sm text-gray-400 text-center mb-4 font-semibold" id="cq-hint"></p>
+                <div id="cq-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="cq-why" class="hidden mt-4 p-3 rounded-xl bg-purple-50 border-l-4 border-purple-400 text-sm font-semibold text-gray-700"></div>
+                <div class="text-right mt-3"><button id="cq-next" onclick="cqNext()" class="hidden bg-rose-500 hover:bg-rose-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Siguiente ➡️</button></div>
+            </div>
+            <div id="cq-end" class="hidden text-center">
+                <div class="text-5xl mb-2" id="cq-emoji"></div>
+                <div class="text-4xl font-bold text-rose-600" id="cq-score"></div>
+                <p class="font-semibold text-gray-600 my-2" id="cq-msg"></p>
+                <div id="cq-missed" class="text-left text-sm space-y-2 my-3"></div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button id="cq-retry" onclick="cqRetry()" class="bg-purple-500 hover:bg-purple-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Retry the ones I missed 🔁</button>
+                    <button onclick="cqStart()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">New round 📣</button>
+                </div>
+            </div>
         </div>
 
         <!-- ===== QUIZ (scored practice test) ===== -->
@@ -1356,7 +1388,7 @@
         ['respetar','respect','respeta','respetes'],['escuchar','listen','escucha','escuches'],['molestar','bother','molesta','molestes'],['mostrar','show','muestra','muestres'],
         ['esconder','hide','esconde','escondas'],['pedir','ask for','pide','pidas'],['denunciar','report','denuncia','denuncies'],['lastimar','hurt','lastima','lastimes'],
         ['relajarse','relax','relájate','te relajes'],['preocuparse','worry','preocúpate','te preocupes'],['enojarse','get angry','enójate','te enojes'],
-        ['levantarse','get up','levántate','te levantes'],['acostarse','go to bed','acuéstate','te acuestes'],['burlarse','make fun','búrlate','te burles'],
+        ['levantarse','get up','levántate','te levantes'],['acostarse','go to bed','acuéstate','te acuestes'],['burlarse','make fun of them','búrlate','te burles'],
     ];
     let cmdMode = 'mix', cmdItem = null, cmdNeg = false, cmdDone = false, cmdTried = false, cmdRight = 0, cmdTotal = 0;
     const cmdNorm = x => plain(x.toLowerCase()).replace(/[¡!¿?.,]/g, '').replace(/\s+/g, ' ').trim().replace(/^no /, '');
@@ -1393,6 +1425,87 @@
     }
     cmdNext();
 
+
+
+    /* ---------- MANDATOS multiple-choice section ---------- */
+    const IRR_AFF = { ten: 'tienes', ven: 'vienes', pon: 'pones', sal: 'sales', haz: 'haces', di: 'dices', 'sé': 'eres', ve: 'vas' };
+    const NEG_IRR = { dar: 1, ir: 1, estar: 1, ser: 1 };
+    const deAcc = w => w.replace(/[áéíóú]/g, c => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[c]));
+    function cmdForms(c) {
+        const [inf, en, aff, neg] = c, refl = /se$/.test(inf);
+        const base = refl ? deAcc(aff).replace(/te$/, '') : aff;            // relájate → relaja
+        const pres = refl ? 'te ' + base + 's' : (IRR_AFF[aff] || aff + 's'); // tú present
+        const swap = w => w.replace(/es$/, '#').replace(/as$/, 'es').replace('#', 'as');
+        return { inf, en, aff, neg, refl, base, pres, swap };
+    }
+    function cqMake(c, negMode) {
+        const f = cmdForms(c), uniq = (right, arr) => [...new Set(arr.filter(x => x && x !== right))].slice(0, 3);
+        if (!negMode) {
+            const right = '¡' + f.aff[0].toUpperCase() + f.aff.slice(1) + '!';
+            const cap = w => '¡' + w[0].toUpperCase() + w.slice(1) + '!';
+            const wrong = uniq(right, [cap(f.pres), cap(f.refl ? f.neg : f.neg), cap(f.refl ? f.base : f.inf), cap(f.inf)]);
+            const why = f.refl ? `Reflexive verb: él/ella form + te on the end, with an accent → ¡${f.aff}!` : IRR_AFF[f.aff] ? `${f.inf} is one of the 8 irregulars (ten, ven, pon, sal, haz, di, sé, ve) → ¡${f.aff}!` : `Affirmative tú = the él/ella present form → ¡${f.aff}!`;
+            return { kind: '✅ Afirmativo', q: `"${f.en[0].toUpperCase() + f.en.slice(1)}!"`, hint: `(${f.inf}) · tell a friend to do it`, right, opts: shuf([right, ...wrong]), why };
+        }
+        const right = '¡No ' + f.neg + '!';
+        const wrong = uniq(right, ['¡No ' + f.pres + '!', '¡No ' + f.aff + '!', '¡No ' + f.swap(f.neg) + '!', '¡No ' + f.inf + '!']);
+        const end = /ar(se)?$/.test(f.inf) ? '-ar → -es' : '-er/-ir → -as';
+        const why = NEG_IRR[f.inf] ? `${f.inf} is irregular in negative commands: no des, no vayas, no estés, no seas.`
+            : f.refl ? `Negative: the pronoun goes BEFORE the verb, and ${end}: no ${f.neg}.`
+            : /(car|gar|zar)$/.test(f.inf) ? `Spelling change (-car → qu, -gar → gu, -zar → c), and ${end}: no ${f.neg}.`
+            : `yo form, drop -o, ${end}: no ${f.neg}.`;
+        return { kind: '🚫 Negativo', q: `"Don't ${f.en}!"`, hint: `(${f.inf}) · tell a friend NOT to do it`, right, opts: shuf([right, ...wrong]), why };
+    }
+    let cqMode = 'mix', cqList = [], cqI = 0, cqRight = 0, cqMissed = [];
+    chipRow($g('cq-modes'), [['aff', '✅ Afirmativo'], ['neg', '🚫 Negativo'], ['mix', '🎲 Mezcla']], 'mix', v => { cqMode = v; cqStart(); });
+    function cqBuild() {
+        const gen = shuf(CMDS).slice(0, 11).map(c => cqMake(c, cqMode === 'neg' || (cqMode === 'mix' && Math.random() < .5)));
+        const ctx = shuf(GQ.filter(q => q[0] === 'cmd' && (cqMode === 'mix' || (cqMode === 'aff' ? /✅/.test(q[2]) : /🚫/.test(q[2])))))
+            .slice(0, 4).map(q => ({ kind: /🚫/.test(q[2]) ? '🚫 Negativo' : /✅/.test(q[2]) ? '✅ Afirmativo' : '💡 Regla', q: q[1], hint: q[2] ? `(${q[2].replace(/ · [✅🚫]/u, '')})` : '', right: q[3][0], opts: shuf(q[3]), why: q[4] }));
+        return shuf(gen.concat(ctx));
+    }
+    function cqStart(list) {
+        cqList = list || cqBuild(); cqI = 0; cqRight = 0; cqMissed = [];
+        $g('cq-end').classList.add('hidden'); $g('cq-run').classList.remove('hidden'); cqShow();
+    }
+    function cqShow() {
+        const it = cqList[cqI];
+        $g('cq-tag').innerHTML = `<span class="px-2 py-0.5 rounded-full ${/🚫/.test(it.kind) ? 'bg-rose-100 text-rose-700' : /✅/.test(it.kind) ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}">${it.kind}</span>`;
+        $g('cq-pos').textContent = `${cqI + 1} / ${cqList.length}`;
+        $g('cq-bar').style.width = (cqI / cqList.length * 100) + '%';
+        $g('cq-q').innerHTML = esc(it.q).replace('___', '<span class="text-rose-500">_____</span>');
+        $g('cq-hint').textContent = it.hint || '';
+        $g('cq-why').classList.add('hidden'); $g('cq-next').classList.add('hidden');
+        const box = $g('cq-opts'); box.innerHTML = '';
+        it.opts.forEach(o => {
+            const b = document.createElement('button');
+            b.className = 'p-3 rounded-xl border-2 border-gray-100 hover:border-rose-300 hover:bg-rose-50 font-bold text-gray-700 transition-all';
+            b.textContent = o; b.dataset.ok = o === it.right;
+            b.onclick = () => {
+                const ok = o === it.right;
+                [...box.children].forEach(x => { x.disabled = true; if (x.dataset.ok === 'true') x.className = 'p-3 rounded-xl border-2 border-green-400 bg-green-50 font-bold text-green-700'; });
+                if (!ok) { b.className = 'p-3 rounded-xl border-2 border-red-300 bg-red-50 font-bold text-red-600'; cqMissed.push(it); } else cqRight++;
+                updateScoreboard(ok);
+                $g('cq-why').innerHTML = (ok ? '✅ <b>¡Correcto!</b> ' : '💡 <b>¡Casi!</b> ') + esc(it.why);
+                $g('cq-why').classList.remove('hidden'); $g('cq-next').classList.remove('hidden');
+            };
+            box.appendChild(b);
+        });
+    }
+    function cqNext() {
+        cqI++;
+        if (cqI < cqList.length) return cqShow();
+        $g('cq-run').classList.add('hidden'); $g('cq-end').classList.remove('hidden');
+        const n = cqList.length, pct = cqRight / n;
+        $g('cq-emoji').textContent = pct >= .9 ? '🏆' : pct >= .7 ? '🌟' : '💪';
+        $g('cq-score').textContent = `${cqRight} / ${n}`;
+        $g('cq-msg').textContent = pct >= .9 ? '¡Increíble! You know your commands.' : pct >= .7 ? '¡Muy bien! Review the ones below.' : '¡Ánimo! Check the command lessons in Gramática, then retry the ones you missed.';
+        if (pct >= .9) try { confetti({ particleCount: 120, spread: 75, origin: { y: .6 } }); } catch (e) {}
+        $g('cq-retry').classList.toggle('hidden', !cqMissed.length);
+        $g('cq-missed').innerHTML = cqMissed.map(q => `<div class="p-2 rounded-xl bg-rose-50"><b>${esc(q.q)}</b> <span class="text-gray-400">${esc(q.hint || '')}</span><br>→ <span class="text-green-600 font-bold">${esc(q.right)}</span><br><span class="text-gray-500">${esc(q.why)}</span></div>`).join('');
+    }
+    function cqRetry() { cqStart(shuf(cqMissed.map(q => ({ ...q, opts: shuf(q.opts) })))); }
+    cqStart();
 
     /* ---------- QUIZ: scored practice test for the selected unit ---------- */
     let tqLen = 20, tqList = [], tqI = 0, tqAns = [];
