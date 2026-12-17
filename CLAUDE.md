@@ -14,4 +14,5 @@ https://github.com/adambsilverman/MarkaApps — each `*.html` file is one self-c
   `<meta name="marka-icon" content="🧬">` and `<meta name="marka-subject" content="Biology">`.
 - Keep `handoff.sh` up to date: if the folder layout changes (subfolders, assets, etc.),
   update the script rather than working around it.
+- Every app needs a visible link back to the hub (`index.html`), e.g. a small "← hub" pill at the top.
 - Audience is a 9th grader: friendly, encouraging tone, works well on a phone.

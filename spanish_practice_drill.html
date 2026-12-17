@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡Repaso de Español! - 9th Grade Drill</title>
-<meta name="description" content="Test review: travel, childhood & biography vocab, preterite (regular + U/I/J stems), imperfect, tú commands, feelings & well-being vocab, numbers, conjugation trainer & 2-player game">
+<meta name="description" content="Test review: travel, childhood & biography vocab, preterite (regular + U/I/J stems), imperfect, tú commands, feelings & well-being vocab, numbers, conjugation trainer & 2-player game, scored practice quiz">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -24,7 +24,8 @@
     <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-pink-100 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <span class="text-3xl">✨</span>
+                <a href="index.html" class="text-xs font-bold text-pink-500 bg-pink-50 hover:bg-pink-100 border border-pink-100 rounded-full px-3 py-1.5 whitespace-nowrap" aria-label="Back to Marka's apps">← Apps</a>
+                <span class="text-3xl hidden sm:inline">✨</span>
                 <div>
                     <h1 class="text-xl font-bold text-pink-600">¡Repaso de Español!</h1>
                     <p class="text-xs text-gray-500">R2 · Pretérito · Imperfecto · Mandatos · Vocab</p>
@@ -64,6 +65,9 @@
             </button>
             <button onclick="switchTab('warmups')" id="tab-warmups" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                 <i class="fas fa-pen-fancy mr-1.5"></i> Warm-ups
+            </button>
+            <button onclick="switchTab('test')" id="tab-test" class="tab-btn bg-white text-gray-600 hover:bg-pink-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                <i class="fas fa-clipboard-check mr-1.5"></i> Quiz 📝
             </button>
             <button onclick="switchTab('versus')" id="tab-versus" class="tab-btn bg-gradient-to-r from-purple-500 to-pink-500 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
                 <i class="fas fa-gamepad mr-1.5"></i> 2-Player Challenge ⚔️
@@ -225,6 +229,49 @@
                 <h2 class="text-2xl font-bold text-gray-800">Warm-ups de Clase</h2>
             </div>
             <div id="warmup-container" class="space-y-6"></div>
+        </div>
+
+        <!-- ===== QUIZ (scored practice test) ===== -->
+        <div id="view-test" class="view-panel hidden max-w-xl mx-auto bg-white p-6 rounded-3xl shadow-md border border-pink-100">
+            <div class="text-center mb-4">
+                <span class="unit-label text-xs uppercase tracking-wider text-pink-500 font-bold">R2 · Repaso para el examen</span>
+                <h2 class="text-2xl font-bold text-gray-800">Quiz de Práctica 📝</h2>
+            </div>
+            <div id="tq-start" class="text-center">
+                <p class="text-sm text-gray-600 font-semibold mb-1">Like a real test: vocab, grammar, and typed answers.</p>
+                <p class="text-sm text-gray-600 font-semibold mb-4">No hints until the end, then you get your grade and a review. 🍀</p>
+                <p class="text-xs uppercase tracking-wider text-gray-400 font-bold mb-2">¿Cuántas preguntas?</p>
+                <div class="flex justify-center gap-2 mb-5" id="tq-len"></div>
+                <button onclick="tqBegin()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold px-8 py-3 rounded-xl shadow-md text-lg">¡Empezar! 🚀</button>
+                <p class="text-xs text-gray-400 font-bold mt-4" id="tq-best"></p>
+            </div>
+            <div id="tq-run" class="hidden">
+                <div class="flex justify-between items-center mb-3">
+                    <button id="tq-back" onclick="tqBack()" class="text-sm font-bold text-pink-600 bg-pink-50 hover:bg-pink-100 rounded-xl px-3 py-1.5">← Back</button>
+                    <button onclick="tqQuit()" class="text-xs font-bold text-gray-400 hover:text-gray-600">✕ Quit quiz</button>
+                </div>
+                <div class="flex justify-between text-xs font-bold text-gray-400 mb-1"><span id="tq-kind"></span><span id="tq-pos"></span></div>
+                <div class="h-2 bg-pink-50 rounded-full overflow-hidden mb-5"><div id="tq-bar" class="h-full bg-gradient-to-r from-pink-400 to-purple-400 transition-all" style="width:0%"></div></div>
+                <p class="text-xl font-bold text-gray-800 text-center mb-1" id="tq-q"></p>
+                <p class="text-sm text-gray-400 text-center mb-4 font-semibold" id="tq-hint"></p>
+                <div id="tq-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="tq-type" class="hidden">
+                    <input id="tq-in" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full border-2 border-pink-100 focus:border-pink-400 rounded-xl px-3 py-3 text-lg font-bold text-center outline-none" onkeydown="if(event.key==='Enter')tqSubmit()">
+                    <p class="text-xs text-gray-400 text-center mt-1 font-semibold">Accents don't count.</p>
+                    <button onclick="tqSubmit()" class="w-full mt-3 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-xl shadow-md">Siguiente ➡️</button>
+                </div>
+            </div>
+            <div id="tq-end" class="hidden text-center">
+                <div class="text-6xl mb-1" id="tq-emoji"></div>
+                <div class="text-5xl font-bold text-pink-600" id="tq-grade"></div>
+                <div class="text-lg font-bold text-gray-500" id="tq-score"></div>
+                <p class="font-semibold text-gray-600 my-3" id="tq-msg"></p>
+                <div id="tq-review" class="text-left text-sm space-y-2 my-4"></div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button id="tq-retry" onclick="tqRetryMissed()" class="bg-purple-500 hover:bg-purple-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">Retry the ones I missed 🔁</button>
+                    <button onclick="tqReset()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">New quiz 📝</button>
+                </div>
+            </div>
         </div>
 
         <!-- 2-Player Split-Screen Challenge Mode -->
@@ -1346,6 +1393,112 @@
     }
     cmdNext();
 
+
+    /* ---------- QUIZ: scored practice test for the selected unit ---------- */
+    let tqLen = 20, tqList = [], tqI = 0, tqAns = [];
+    const tqClean = x => plain(String(x).toLowerCase()).replace(/[¡!¿?.,]/g, '').replace(/\s+/g, ' ').trim();
+    chipRow($g('tq-len'), [[10, '10'], [20, '20'], [30, '30']], 20, v => { tqLen = v; });
+    function tqBestKey() { return 'spQuizBest_' + UNIT; }
+    function tqShowBest() {
+        let b = null; try { b = localStorage.getItem(tqBestKey()); } catch (e) {}
+        $g('tq-best').textContent = b ? `🏅 Your best on this unit: ${b}%` : '';
+    }
+    function tqReset() {
+        ['tq-run', 'tq-end'].forEach(id => $g(id).classList.add('hidden'));
+        $g('tq-start').classList.remove('hidden'); tqShowBest();
+    }
+    function tqMC(kind, q, hint, right, wrongs, why) { return { kind, q, hint, right, opts: shuf([right, ...wrongs.slice(0, 3)]), why }; }
+    function tqBuild(n) {
+        const vocab = ALL_VOCAB.filter(v => inUnit([v.u]));
+        const pick = (arr, k) => shuf(arr).slice(0, k);
+        const items = [];
+        // vocabulary both directions
+        pick(vocab, Math.ceil(n * .3)).forEach((v, i) => {
+            const others = shuf(vocab.filter(o => o.cat === v.cat && o !== v).concat(shuf(vocab.filter(o => o.cat !== v.cat))));
+            if (i % 2 === 0) items.push(tqMC('Vocabulario', `¿Qué significa «${v.es}»?`, v.cat, v.en, [...new Set(others.map(o => o.en))].filter(x => x !== v.en), `${v.es} = ${v.en}`));
+            else items.push(tqMC('Vocabulario', `How do you say "${v.en}"?`, v.cat, v.es, [...new Set(others.map(o => o.es))].filter(x => x !== v.es), `${v.en} = ${v.es}`));
+        });
+        // grammar multiple choice
+        pick(GQ.filter(q => inUnit(q[5])), Math.ceil(n * .4)).forEach(q => {
+            items.push({ kind: GTAG[q[0]][0], q: q[1], hint: q[2] ? `(${q[2]})` : '', right: q[3][0], opts: shuf(q[3]), why: q[4] });
+        });
+        // typed answers
+        const typed = [];
+        if (inUnit(['4.1'])) shuf(CMDS).slice(0, 12).forEach(c => {
+            const neg = Math.random() < .5;
+            typed.push({ kind: 'Mandatos · escribe', type: 1, q: `${neg ? "Don't " : ''}${c[1]}! (${c[0]})`, hint: neg ? 'Negative tú command: start with "no"' : 'Affirmative tú command', right: (neg ? 'no ' : '') + (neg ? c[3] : c[2]), why: neg ? 'Negative: yo form, drop -o, -ar → -es, -er/-ir → -as.' : 'Affirmative: él/ella present form (or one of the 8 irregulars).' });
+        });
+        const tenses = [];
+        if (inUnit(['3.1'])) tenses.push('imp');
+        if (inUnit(['2.2']) || inUnit(['3.2'])) tenses.push('pret');
+        if (inUnit(['4.1'])) tenses.push('pres');
+        tenses.forEach(t => shuf(VERBS.filter(vb => UNIT !== '3.2' || isIrr(vb, 'pret') || vb.g)).slice(0, 6).forEach(vb => {
+            const p = shuf([0, 1, 2, 3, 5])[0];
+            typed.push({ kind: TENSE[t][0] + ' · escribe', type: 1, q: `${PERS[p]} · ${vb.v}`, hint: `${TENSE[t][0]} (${vb.en})`, right: conj(vb, t)[p], why: `${vb.v} in the ${TENSE[t][0].toLowerCase()}: ${conj(vb, t).filter((_, i) => i !== 4).join(', ')}` });
+        }));
+        items.push(...pick(typed, n - items.length));
+        return shuf(items).slice(0, n);
+    }
+    function tqBegin(list) {
+        tqList = list || tqBuild(tqLen); tqI = 0; tqAns = [];
+        $g('tq-start').classList.add('hidden'); $g('tq-end').classList.add('hidden'); $g('tq-run').classList.remove('hidden');
+        tqShow();
+    }
+    function tqShow() {
+        const it = tqList[tqI];
+        $g('tq-kind').textContent = it.kind;
+        $g('tq-pos').textContent = `${tqI + 1} / ${tqList.length}`;
+        $g('tq-bar').style.width = (tqI / tqList.length * 100) + '%';
+        $g('tq-q').innerHTML = esc(it.q).replace('___', '<span class="text-pink-500">_____</span>');
+        $g('tq-hint').textContent = it.hint || '';
+        const box = $g('tq-opts'); box.innerHTML = '';
+        $g('tq-type').classList.toggle('hidden', !it.type); box.classList.toggle('hidden', !!it.type);
+        $g('tq-back').style.visibility = tqI ? 'visible' : 'hidden';
+        const prev = tqAns[tqI] && tqAns[tqI].given;
+        if (it.type) { const i = $g('tq-in'); i.value = prev || ''; i.focus({ preventScroll: true }); return; }
+        it.opts.forEach(o => {
+            const b = document.createElement('button');
+            b.className = 'p-3 rounded-xl border-2 border-gray-100 hover:border-pink-300 hover:bg-pink-50 font-bold text-gray-700 transition-all';
+            b.textContent = o; b.onclick = () => tqRecord(o);
+            if (o === prev) b.className = 'p-3 rounded-xl border-2 border-purple-400 bg-purple-50 font-bold text-purple-700 transition-all';
+            box.appendChild(b);
+        });
+    }
+    function esc(t) { return String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+    function tqBack() { if (tqI > 0) { tqI--; tqShow(); } }
+    function tqQuit() { tqReset(); }
+    function tqSubmit() { const v = $g('tq-in').value; if (!v.trim()) return $g('tq-in').focus(); tqRecord(v); }
+    function tqRecord(given) {
+        const it = tqList[tqI];
+        const ok = it.type ? tqClean(given).replace(/^no /, '') === tqClean(it.right).replace(/^no /, '') : given === it.right;
+        tqAns[tqI] = { it, given, ok };
+        tqI++;
+        if (tqI < tqList.length) tqShow(); else tqFinish();
+    }
+    function tqFinish() {
+        tqAns = tqAns.slice(0, tqList.length);
+        const n = tqList.length, right = tqAns.filter(a => a.ok).length, pct = Math.round(right / n * 100);
+        const grade = pct >= 93 ? 'A' : pct >= 90 ? 'A-' : pct >= 87 ? 'B+' : pct >= 83 ? 'B' : pct >= 80 ? 'B-' : pct >= 77 ? 'C+' : pct >= 73 ? 'C' : pct >= 70 ? 'C-' : pct >= 65 ? 'D' : 'F';
+        $g('tq-run').classList.add('hidden'); $g('tq-end').classList.remove('hidden');
+        $g('tq-emoji').textContent = pct >= 90 ? '🏆' : pct >= 80 ? '🌟' : pct >= 70 ? '👍' : '💪';
+        $g('tq-grade').textContent = grade;
+        $g('tq-score').textContent = `${right} / ${n} · ${pct}%`;
+        $g('tq-msg').textContent = pct >= 90 ? '¡Increíble, Marka! You are ready for this test.' : pct >= 80 ? '¡Muy bien! Look over the few below and you\'ve got it.' : pct >= 70 ? '¡Bien! Review the ones below, then try again.' : '¡Ánimo! Go back to the mini-lessons and flashcards, then retry the ones you missed. You can do it!';
+        if (pct >= 90) try { confetti({ particleCount: 140, spread: 80, origin: { y: .6 } }); } catch (e) {}
+        const full = !tqList.retry;
+        if (full) try { const k = tqBestKey(), b = +localStorage.getItem(k) || 0; if (pct > b) localStorage.setItem(k, pct); } catch (e) {}
+        const miss = tqAns.filter(a => !a.ok);
+        $g('tq-retry').classList.toggle('hidden', !miss.length);
+        $g('tq-review').innerHTML = miss.length ? '<p class="font-bold text-gray-700">📌 Review these:</p>' + miss.map(a => `<div class="p-3 rounded-xl bg-pink-50">
+            <b>${esc(a.it.q)}</b>${a.it.hint ? ` <span class="text-gray-400">${esc(a.it.hint)}</span>` : ''}<br>
+            <span class="text-red-500">✗ ${esc(a.given)}</span> → <span class="text-green-600 font-bold">✓ ${esc(a.it.right)}</span><br>
+            <span class="text-gray-500">${esc(a.it.why)}</span></div>`).join('') : '<p class="text-center font-bold text-green-600">Perfect, nothing to review! ✨</p>';
+    }
+    function tqRetryMissed() {
+        const l = shuf(tqAns.filter(a => !a.ok).map(a => a.it.type ? a.it : { ...a.it, opts: shuf(a.it.opts) }));
+        l.retry = true; tqBegin(l);
+    }
+
     /* unit selector: filters vocab, lessons, grammar practice and sets conjugation defaults */
     const UNITS = [['all', '📚 Todo'], ['2.2', '✈️ 2.2 Viajes'], ['3.1', '🧸 3.1 Antes y ahora'], ['3.2', '📖 3.2 Biografías'], ['4.1', '💬 4.1 Bienestar y mandatos']];
     const UNIT_NAME = { all: 'R2 · Repaso para el examen', '2.2': 'Unidad 2.2 · Viajes y el pretérito', '3.1': 'Unidad 3.1 · Antes y ahora · El imperfecto', '3.2': 'Unidad 3.2 · Biografías · Pretérito irregular', '4.1': 'Unidad 4.1 · Bienestar · Mandatos con tú' };
@@ -1365,6 +1518,7 @@
         fillVocabCats(); setVocabCat('');
         renderLessons(); gqFilters(); gqStart();
         $g('cmd-box').classList.toggle('hidden', !inUnit(['4.1']));
+        tqReset();
         [cjT, cjG] = UNIT_CONJ[u];
         chipRow($g('cj-tense'), TENSE_OPTS, cjT, TENSE_CB); chipRow($g('cj-group'), GROUP_OPTS, cjG, GROUP_CB); cjNext();
         if (!$g('view-versus').classList.contains('hidden')) renderVersus();

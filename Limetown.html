@@ -39,7 +39,9 @@ button:focus-visible,.redact:focus-visible{outline:3px solid var(--amber);outlin
 .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
 
 /* ---------- masthead ---------- */
-.mast{text-align:center;padding:26px 0 10px;position:relative}
+.mast{text-align:center;padding:40px 0 10px;position:relative}
+.hub{position:absolute;left:0;top:4px;font-family:var(--stamp);font-size:13px;letter-spacing:.1em;color:var(--dim);text-decoration:none;border:1px solid rgba(233,227,214,.25);border-radius:999px;padding:5px 12px}
+.hub:hover{color:var(--fog);border-color:var(--fog)}
 .onair{display:inline-flex;align-items:center;gap:8px;font-family:var(--stamp);font-size:13px;letter-spacing:.2em;color:var(--red2);
   border:1px solid rgba(212,57,47,.5);padding:3px 10px;border-radius:3px}
 .onair i{width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);animation:blink 1.6s infinite}
@@ -544,6 +546,7 @@ function home(){
   const bars=Array.from({length:28},(_,i)=>`<span style="height:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)}%;animation-delay:${(i%7)*.12}s"></span>`).join("");
   app.innerHTML=`
   <header class="mast">
+    <a class="hub" href="index.html">← hub</a>
     <span class="onair"><i></i>APR · INVESTIGATION</span>
     <h1 class="logo">LIMETOWN</h1>
     <p class="tag">Over 300 people vanished. <b>What happened?</b></p>
