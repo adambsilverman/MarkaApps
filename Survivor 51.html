@@ -150,6 +150,19 @@ html{touch-action:manipulation}
 .rocks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0;padding:16px;border-radius:50% 50% 24px 24px;background:#6b4423}
 .rock{width:74px;height:74px;border:0;border-radius:40%;background:#8a8378;font-size:34px;color:var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
 .rock small{display:block;font-size:11px;font-weight:900;color:#fff;line-height:1}.rock:disabled{opacity:1}
+.advl{display:block;font-weight:900;margin:8px 0 0}.advl select{display:block;margin-top:4px;width:100%;padding:8px;border-radius:10px;font:800 16px var(--body)}
+.act.wide{display:block;width:100%;margin-top:8px}.act.picked{outline:4px solid var(--leaf);background:linear-gradient(180deg,#e7f6dc,#cfe8a9)}
+.people.one{grid-template-columns:1fr}.who small+small{margin-top:3px}
+.steps{margin:0 0 10px;padding-left:22px;font-weight:700;font-size:14px}.steps li{margin:2px 0}
+.lane{position:relative;border:3px solid var(--bark2);border-radius:16px;padding:10px 12px 12px;margin:10px 0;background:linear-gradient(180deg,#3d2612,#5a3a1c);color:var(--sand);text-align:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:190px;cursor:pointer}
+.lane.npc{min-height:0;cursor:default;opacity:.92}.lane.good{box-shadow:0 0 0 4px var(--lime)}.lane.bad{box-shadow:0 0 0 4px var(--ember)}.lane.win{box-shadow:0 0 0 5px #ffd23f,0 0 30px var(--fire)}
+.lnh{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}.lnh .stg{color:var(--lime)}
+.lane .track{background:rgba(255,255,255,.15);border-color:#2a190b}
+.spark{display:none;position:relative;height:30px;border-radius:10px;background:rgba(0,0,0,.35);margin:6px 0;overflow:hidden}
+.spark .sz{position:absolute;top:0;bottom:0;background:rgba(155,225,93,.75)}.spark .sn{position:absolute;top:2px;bottom:2px;width:8px;margin-left:-4px;border-radius:4px;background:#ffd23f;box-shadow:0 0 10px #ffd23f}
+.flame{font-size:48px;line-height:1.2;transition:transform .1s}.flame.sm{font-size:28px}
+.hint{font-family:var(--head);font-size:20px;color:#ffd9a8;opacity:.9}
+.coin{font-size:44px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -731,11 +744,11 @@ function simHome(){
     grab().forEach((n,i)=>{n=(n.trim()||"Player "+(i+1)).slice(0,14);let m=n,k=2;while(list.includes(m)||CAST.some(c=>castName(c)===m&&false))m=n+" "+k++;list.push(m)});
     LS.set("surv51_names",list);LS.set("surv51_name",list[0]);LS.set("surv51_same",same);newGame(list,same)};
   $("#arc").onclick=arcade;
-  if(saved)$("#cont").onclick=()=>{G=saved;G.held=null;simRender()};
+  if(saved)$("#cont").onclick=()=>{G=saved;G.held=null;H().forEach(h=>{h.hist=h.hist||[];h.adv=h.adv||[];h.broke=h.broke||[];h.right=h.right||0;h.survived=h.survived||0});simRender()};
 }
 function newGame(names,same){
   const n=names.length,npcs=shuffle(CAST.map(castName).filter(c=>!names.includes(c))).slice(0,16-n);
-  const P=names.map((nm,i)=>({n:nm,h:1,id:i,energy:80,idol:0,wins:0,idolsPlayed:0,threat:8,fireWin:0,votedAgainst:{},acts:2,alive:1,log:[]}));
+  const P=names.map((nm,i)=>({n:nm,h:1,id:i,energy:80,idol:0,wins:0,idolsPlayed:0,threat:8,fireWin:0,votedAgainst:{},acts:2,alive:1,log:[],hist:[],adv:[],right:0,survived:0,broke:[],sitd:0}));
   npcs.forEach(nm=>{const p={n:nm,str:rnd(30,90),threat:rnd(5,30),r:{},a:{},alive:1,wins:0};names.forEach((_,i)=>p.r[i]=Math.round(rnd(40,62)));P.push(p)});
   const hs=shuffle(P.filter(p=>p.h));hs.forEach((h,i)=>h.tribe=same||i%2==0?"Toka":"Savu");
   let toka=hs.filter(h=>h.tribe=="Toka").length;
@@ -750,7 +763,7 @@ function simRender(){
   saveSim();
   app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="panel sim" id="pane"></div>`;
   $("#bk").onclick=()=>{saveSim();home()};
-  ({camp:campView,reward:rewardView,challenge:chalView,tribal:tribalView,read:readView,rocks:rocksView,fire4:fire4View,ftc:ftcView,ff:ffView,over:overView})[G.phase]();
+  ({journey:journeyView,exile:exileView,camp:campView,reward:rewardView,challenge:chalView,tribal:tribalView,read:readView,rocks:rocksView,fire4:fire4View,ftc:ftcView,ff:ffView,over:overView})[G.phase]();
   scrollTo(0,0);
 }
 function passIn(box,name,why,go){
@@ -762,22 +775,25 @@ const needPass=h=>multi()&&G.held!==h.id;
 function passScreen(h,why){passIn($("#pane"),h.n,why,()=>{G.held=h.id;simRender()})}
 const curH=()=>G.q&&G.q.length?G.P.find(p=>p.h&&p.id===G.q[0]):null;
 function hud(h){return `<div class="hud"><span class="pill">📅 Day ${G.day}</span>${h?`${multi()?`<span class="pill">🧑 ${esc(h.n)}</span>`:""}<span class="pill" style="background:${TRIBES[G.merged?"Tovuto":h.tribe]};color:#fff">${G.merged?"Tovuto (merged)":h.tribe}</span>
- <span class="pill">⚡ ${Math.round(h.energy)}</span><span class="pill">🗿 Idols ${h.idol}</span><span class="pill">🏅 Wins ${h.wins}</span>`:""}<span class="pill">👥 ${alive().length} left</span></div>`}
+ <span class="pill">⚡ ${Math.round(h.energy)}</span><span class="pill">🗿 Idols ${h.idol}</span><span class="pill">🏅 Wins ${h.wins}</span>${(h.adv||[]).length?`<span class="pill">🎒 ${h.adv.map(k=>ADV[k].i).join("")}</span>`:""}${h.noVote===G.round?`<span class="pill">🚫 No vote</span>`:""}`:""}<span class="pill">👥 ${alive().length} left</span></div>`}
 function logBox(extra){const L=G.log.slice(-4).concat(extra||[]);return L.length?`<div class="log">${L.map(l=>`<p>${l}</p>`).join("")}</div>`:""}
-function danger(h){
-  const T=campOf(h).filter(p=>!p.h);if(!T.length)return "🟠 Medium";
+function danger(h,atT){
+  const T=campOf(h).filter(p=>!p.h);if(!T.length)return "🟠 Medium";const bz=buzzTop(grpOf(h),p=>!atT||p.n!==G.immune)===h.n;
   const avg=T.reduce((s,p)=>s+R(p,h),0)/T.length,al=T.filter(p=>isAlly(p,h)).length/T.length,gun=T.filter(p=>p.plan&&p.plan.round===G.round&&p.plan.t===h.n).length;
-  const d=h.threat*.6+(60-avg)*.8-al*40+gun*12;return d>25?"🔴 High":d>5?"🟠 Medium":"🟢 Low"}
+  const d=h.threat*.6+(60-avg)*.8-al*40+gun*12+(bz?18:0);return d>25?"🔴 High":d>5?"🟠 Medium":"🟢 Low"}
 
 /* ---------- camp ---------- */
-function startCamp(){G.phase="camp";G.q=HA().map(h=>h.id);HA().forEach(h=>{h.acts=2;h.log=[]})}
+function startCamp(){G.phase="camp";G.q=HA().map(h=>h.id);HA().forEach(h=>{h.acts=2;h.log=[]});computeBuzz();
+  if(G.round>1&&G.round%3==1&&alive().length>5)startJourney()}
 function campView(){
   const h=curH();if(!h)return toChallenge();
   ME=h;if(needPass(h))return passScreen(h,"It's your turn at camp. No peeking, everybody else! 👀");
   const key=G.round+":"+h.id;
   if(G.apr!==key){G.apr=key;saveSim();if(h.acts==2&&mates(h).length>=2&&Math.random()<.45)return approachView(h)}
   const M=mates(h),others=campOf(h).filter(p=>p.h);
-  $("#pane").innerHTML=hud(h)+`<h3>🏕️ ${multi()?esc(h.n)+": ":""}${h.acts} camp action${h.acts==1?"":"s"} left</h3>${logBox(h.log.slice(-3))}
+  if(h.wr!==G.round&&h.acts==2){h.wr=G.round;h.wh=Math.random()<.8?whispers(h,0):[];saveSim()}
+  const wh=h.acts==2&&h.wr===G.round?h.wh||[]:[];
+  $("#pane").innerHTML=hud(h)+`<h3>🏕️ ${multi()?esc(h.n)+": ":""}${h.acts} camp action${h.acts==1?"":"s"} left</h3>${logBox(h.log.slice(-3))}${wh.length?`<div class="convo">${wh.join("")}</div>`:""}
    <div class="acts">
     <button class="act" data-a="bond"><b>🤝 Bond</b><small>Hang out with someone. They'll like you more.</small></button>
     <button class="act" data-a="strat"><b>🧠 Strategize</b><small>Ask someone to be your ally (needs ❤️❤️❤️).</small></button>
@@ -810,7 +826,7 @@ function doAct(h,a){
     if(R(p,h)>=60){p.a[h.id]=1;addR(p,h,5);useAct(h,`${B(p.n)} shook your hand. You have a new ally! 🤝`)}
     else{addR(p,h,4);useAct(h,`${B(p.n)} isn't ready to commit yet. Bond more first. (+4 ❤)`)}});
   if(a=="pitch")return pitchFlow(h);
-  if(a=="idol"){const found=h.idol<2&&Math.random()<(h.idolClue?.8:.28);h.idolClue=0;if(found){h.idol++;h.threat+=5}
+  if(a=="idol"){const found=h.idol<2&&Math.random()<(h.idolClue?.8:.28);h.idolClue=0;if(found){h.idol++;h.threat+=5;note(h,"find","Found a Hidden Immunity Idol at camp",3)}
     const seen=Math.random()<.3;if(seen){const p=pick(M);if(p)addR(p,h,-8)}
     h.energy=clamp(h.energy-8,0,100);
     return useAct(h,found?`🗿 <b>You found a Hidden Immunity Idol!</b> Keep it secret… You can play it on yourself or someone else.`:`You searched every tree root. Nothing this time.`+(seen?" And someone saw you sneaking around 👀 (−❤)":""))}
@@ -885,7 +901,7 @@ function approachView(h){
 /* ---------- challenges in the game ---------- */
 function toChallenge(){
   const final=G.merged&&alive().length==4;
-  G.ctype=final?"simmotion":G.corder[(G.round-1)%G.corder.length];G.perf={};G.smo={};
+  G.ctype=final?(Math.random()<.35?"simmotion":pick(["needle","tap","food","dig"])):G.corder[(G.round-1)%G.corder.length];G.final=final?1:0;G.perf={};G.smo={};
   G.q=HA().map(h=>h.id);
   G.phase=(!final&&HA().length>=2&&G.round%3==2&&G.rewardDone!==G.round)?"reward":"challenge";
   simRender();
@@ -900,7 +916,7 @@ function rewardView(){
     ()=>{G.rewardDone=G.round;G.phase="challenge";G.held=null;simRender()});
 }
 function chalView(){
-  const type=G.ctype,C=CH[type],final=type=="simmotion";
+  const type=G.ctype,C=CH[type],final=!!G.final;
   const h=curH();if(!h)return resolveChal();
   ME=h;if(needPass(h))return passScreen(h,`Your turn in the ${C.icon} ${C.name} challenge!`);
   const what=final?"🗿 Final Immunity":G.merged?"🏆 Individual Immunity":"🏁 Tribe Immunity";
@@ -915,7 +931,7 @@ function resolveChal(){
   const Hs=HA(),pf=h=>G.perf[h.id]||0;
   if(G.ctype=="simmotion"){
     const W=Hs.filter(h=>G.smo[h.id]&&G.smo[h.id].won);
-    if(W.length){const w=W.map(h=>[h,pf(h)+rnd(0,10)]).sort((a,b)=>b[1]-a[1])[0][0];w.wins++;w.threat+=10;G.immune=w.n;G.log=[`🏆 ${B(w.n)} WON SIMMOTION! Final immunity!`]}
+    if(W.length){const w=W.map(h=>[h,pf(h)+rnd(0,10)]).sort((a,b)=>b[1]-a[1])[0][0];w.wins++;w.threat+=10;G.immune=w.n;note(w,"imm","Won Simmotion for final immunity",6);G.log=[`🏆 ${B(w.n)} WON SIMMOTION! Final immunity!`]}
     else{const N=alive().filter(p=>!p.h),w=N.length?N.slice().sort((a,b)=>b.str+rnd(0,30)-(a.str+rnd(0,30)))[0]:pick(Hs);w.wins=(w.wins||0)+1;G.immune=w.n;G.log=[`${B(w.n)} outlasted everyone at Simmotion and won final immunity.`]}
     G.phase="fire4";G.f4=null;return simRender();
   }
@@ -926,14 +942,22 @@ function resolveChal(){
     Hs.forEach(h=>{const tm=mates(h),p=pf(h);if(h.tribe==win&&p>70){tm.forEach(q=>addR(q,h,3));G.log.push(`${B(h.n)} was a big help for ${win} 💪`)}
       if(h.tribe==lose&&p<40){tm.forEach(q=>addR(q,h,-3));G.log.push(`${lose} noticed ${B(h.n)} struggled… 😬`)}});
     G.tribe=lose;G.immune=null;
-    if(!alive().some(p=>p.h&&p.tribe==lose)){const out=pick(alive().filter(p=>p.tribe==lose).sort((x,y)=>x.str-y.str).slice(0,3));elim(out);G.log.push(`${lose} voted out ${B(out.n)}.`);return nextRound()}
+    Hs.filter(h=>h.tribe==win&&pf(h)>70).forEach(h=>note(h,"carry",`Carried ${win} to an immunity win`,2));
+    const ex=G.round%3==0&&alive().length>5;
+    if(!alive().some(p=>p.h&&p.tribe==lose)){const out=pick(alive().filter(p=>p.tribe==lose).sort((x,y)=>x.str-y.str).slice(0,3));elim(out);G.log.push(`${lose} voted out ${B(out.n)}.`);
+      if(ex){const s=alive().filter(p=>p.tribe==win),hs=s.filter(p=>p.h),snd=hs.length?pick(hs):pick(s),ew=pick(alive().filter(p=>p.tribe==lose));G.log.push(`🏝️ ${B(snd.n)} sent ${B(ew.n)} to Exile Island.`)}
+      return nextRound()}
+    if(ex&&startExile("tribal",win,alive().filter(p=>p.tribe==lose)))return;
     return startTribal();
   }
   const field=alive().map(p=>[p,p.h?pf(p)*.8+p.energy*.15+rnd(0,15):p.str*.7+rnd(0,40)]).sort((a,b)=>b[1]-a[1]);
   const w=field[0][0];w.wins=(w.wins||0)+1;G.immune=w.n;
-  if(w.h){w.threat+=10;G.log=[`🏅 ${B(w.n)} WON INDIVIDUAL IMMUNITY! The necklace is ${multi()?"theirs":"yours"} tonight.`]}
+  if(G.final){G.log=[`🏆 ${B(w.n)} won FINAL immunity!`];if(w.h){w.threat+=10;note(w,"imm","Won the final immunity challenge",6)}G.phase="fire4";G.f4=null;return simRender()}
+  if(w.h){w.threat+=10;note(w,"imm",`Won individual immunity on Day ${G.day}`,3);G.log=[`🏅 ${B(w.n)} WON INDIVIDUAL IMMUNITY! The necklace is ${multi()?"theirs":"yours"} tonight.`]}
   else{w.threat+=8;G.log=[`${B(w.n)} won immunity. ${multi()?"Everyone else is":"You're"} vulnerable tonight…`]}
-  G.tribe=null;startTribal();
+  G.tribe=null;
+  if(G.round%3==0&&alive().length>5&&startExile("tribal",w.n,alive().filter(p=>p!==w)))return;
+  startTribal();
 }
 function elim(p){p.alive=0;G.out.push(p.n);if(G.merged){G.jury.push(p.n);if(p.h)p.juror=1}if(p.h)p.place=alive().length+1}
 function nextRound(){
@@ -946,95 +970,163 @@ function nextRound(){
   simRender();
 }
 
+/* ---------- advantages, history, vote buzz ---------- */
+const ADV={
+  extra:{n:"Extra Vote",i:"🎟️",d:"Cast a second vote at Tribal."},
+  steal:{n:"Steal-a-Vote",i:"🫳",d:"Take someone's vote: they can't vote, and you vote twice."},
+  block:{n:"Block-a-Vote",i:"🚫",d:"Pick one person who can't vote tonight."},
+  safety:{n:"Safety Without Power",i:"🚪",d:"Leave Tribal before the vote. You're safe, but you don't vote."},
+  idol:{n:"Hidden Immunity Idol",i:"🗿",d:"Votes against whoever you play it on won't count."}
+};
+function giveAdv(h,k){if(k=="idol"){h.idol++;h.threat+=5}else{h.adv.push(k);h.threat+=3}note(h,"adv",`Found a ${ADV[k].n} ${ADV[k].i}`,4)}
+const randAdv=()=>pick(["extra","extra","steal","block","safety","idol"]);
+function note(h,k,t,v){if(h&&h.h){h.hist=h.hist||[];h.hist.push({k,t,v,day:G.day})}}
+function voteW(v,c){if(c===v)return -1e9;let w=(v.jit&&v.jit[c.n]!=null?v.jit[c.n]:rnd(0,25))+c.threat*.7;
+  if(c.h)w+=(54-R(v,c))*.9-(isAlly(v,c)?50:0)-(G.round<=2?8:0)+(G.merged?10+G.P.filter(q=>q.alive&&isAlly(q,c)).length*2.5:0);
+  if(!c.h&&HA().some(h=>isAlly(c,h)))w+=3;return w}
+function computeBuzz(){
+  G.buzz={};const groups=G.merged?["Tovuto"]:["Toka","Savu"];
+  G.P.forEach(p=>{if(!p.h&&p.alive){p.jit={};alive().forEach(c=>p.jit[c.n]=rnd(0,25))}});
+  groups.forEach(g=>{const grp=alive().filter(p=>G.merged||p.tribe===g),sum={};
+    grp.filter(v=>!v.h).forEach(v=>grp.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+voteW(v,c)}));
+    G.buzz[g]=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])});
+}
+const grpOf=p=>G.merged?"Tovuto":p.tribe;
+const buzzTop=(g,ok)=>(G.buzz&&G.buzz[g]||[]).find(n=>{const p=byN(n);return p&&p.alive&&(!ok||ok(p))});
+function whispers(h,atTribal){
+  const g=grpOf(h),top=buzzTop(g,p=>!atTribal||p.n!==G.immune);if(!top)return [];
+  const A=campOf(h).filter(p=>isAlly(p,h)),out=[];
+  const gunners=campOf(h).filter(p=>!p.h&&p.plan&&p.plan.round===G.round&&p.plan.t===h.n);
+  if(top===h.n){const w=A.length?pick(A):campOf(h).filter(p=>!p.h&&R(p,h)>=70)[0];
+    if(w)out.push(bubble(w.n,pick([`"Heads up… your name is coming up${atTribal?" tonight":""}. ${h.idol?"If you've got something, play it!":"Go talk to people!"}"`,`"I'm hearing YOUR name. Be careful."`,`"People are saying ${esc(h.n)}. I don't like it."`])))}
+  else if(A.length&&Math.random()<.75)out.push(bubble(pick(A).n,`"The plan is ${esc(top)}${atTribal?" tonight":""}. You with us?"`));
+  if(gunners.length&&A.length&&top!==h.n){const g2=pick(gunners);out.push(bubble(pick(A).n,`"Watch out for ${esc(g2.n)}. They're pushing your name."`))}
+  return out;
+}
+
 /* ---------- tribal council ---------- */
-function startTribal(){G.phase="tribal";G.votes={};G.read=null;G.q=attendees().filter(p=>p.h).map(p=>p.id);simRender()}
+function startTribal(){
+  G.phase="tribal";G.votes={};G.read=null;G.q=attendees().filter(p=>p.h).map(p=>p.id);
+  G.bloc=buzzTop(G.merged?"Tovuto":G.tribe,p=>p.n!==G.immune);simRender()}
+const sel=(id,label,opts,none)=>`<label class="advl">${label}<select id="${id}"><option value="">${none||"Don't use it"}</option>${opts.map(p=>`<option value="${esc(p.n)}">${esc(p.n)}</option>`).join("")}</select></label>`;
 function tribalView(){
   const h=curH();if(!h)return readVotes();
   ME=h;if(needPass(h))return passScreen(h,"Time to vote. Keep it secret! 🤫");
-  const att=attendees(),targets=att.filter(p=>p!==h&&p.n!==G.immune),safeable=att.filter(p=>p.n!==G.immune);
+  const att=attendees(),targets=att.filter(p=>p!==h&&p.n!==G.immune),safeable=att.filter(p=>p.n!==G.immune),others=att.filter(p=>p!==h);
   const coin=G.merged&&!G.coinDone&&alive().length<=8&&alive().length>=6&&G.immune!==h.n;
   const prom=h.promise&&h.promise.round===G.round&&targets.some(p=>p.n===h.promise.t)?h.promise:null;
+  const nov=h.noVote===G.round,wh=whispers(h,1),adv=h.adv||[];
   $("#pane").innerHTML=hud(h)+`<h3>🔥 Tribal Council${multi()?": "+esc(h.n):""}</h3>${logBox()}
-   <p style="font-weight:800">${G.immune?`🏅 Immune: ${B(G.immune)}. `:""}Your danger level: ${danger(h)}</p>
+   <p style="font-weight:800">${G.immune?`🏅 Immune: ${B(G.immune)}. `:""}Your danger level: ${danger(h,1)}</p>
+   ${wh.length?`<div class="convo">${wh.join("")}</div>`:""}
    ${prom?`<p style="font-weight:800">🤝 You promised ${B(prom.by)} you'd vote ${B(prom.t)}.</p>`:""}
-   ${h.idol?`<div class="log"><label style="font-weight:900">🗿 Play a Hidden Immunity Idol on:<br><select id="io" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;font:800 16px var(--body)"><option value="">Nobody (keep it)</option>${safeable.map(p=>`<option value="${esc(p.n)}">${p===h?"Myself":esc(p.n)}${isAlly(p,h)?" 🤝":""}</option>`).join("")}</select></label><small style="display:block;margin-top:4px;font-weight:700">Votes against that person won't count.</small></div>`:""}
-   <h3>Who are you voting for?</h3><div class="vote">${targets.map(p=>`<button class="who${isAlly(p,h)?" ally":""}" data-n="${esc(p.n)}">✍️ ${p.h?"🧑 ":""}${esc(p.n)}<small class="hearts">${p.h?"Real player":hearts(R(p,h))}</small></button>`).join("")}</div>
-   ${coin?`<div class="log" style="margin-top:12px"><b>🪙 Jeff brings out the coin.</b> Flip it instead of voting? Call it right: you're safe, get an idol, and add $1 million to the prize. Wrong: you're out!<div class="row"><button class="p" id="flip">🔥 Flip the coin!</button></div></div>`:""}`;
+   ${h.idol||adv.length||!h.sitd?`<div class="log"><b>🎒 Your secret moves</b>
+     ${h.idol?sel("io","🗿 Play a Hidden Immunity Idol on:",safeable.map(p=>p===h?{n:h.n}:p),"Nobody (keep it)"):""}
+     ${adv.includes("extra")?sel("ax","🎟️ Extra Vote: second vote for",targets):""}
+     ${adv.includes("steal")?sel("as","🫳 Steal-a-Vote: take the vote of",others)+sel("as2","…and use it to vote for",targets,"(pick someone)"):""}
+     ${adv.includes("block")?sel("ab","🚫 Block-a-Vote: block",others):""}
+     ${adv.includes("safety")&&G.immune!==h.n?`<button class="act wide" id="sw"><b>🚪 Use Safety Without Power</b><small>Leave right now. You're safe, but you don't vote.</small></button>`:""}
+     ${!h.sitd&&!nov&&G.immune!==h.n?`<button class="act wide" id="sd"><b>🎲 Play my Shot in the Dark</b><small>Give up your vote for a 1 in 6 chance to be safe. One use per game.</small></button>`:""}
+   </div>`:""}
+   ${nov?`<div class="log">🚫 You lost your vote on the Journey. You can still play idols and advantages.</div><button class="go" id="nv">Continue without voting</button>`:
+   `<h3>Who are you voting for?</h3><div class="vote">${targets.map(p=>`<button class="who${isAlly(p,h)?" ally":""}" data-n="${esc(p.n)}">✍️ ${p.h?"🧑 ":""}${esc(p.n)}<small class="hearts">${p.h?"Real player":hearts(R(p,h))}</small></button>`).join("")}</div>`}
+   ${coin?`<div class="log" style="margin-top:12px"><b>🪙 Jeff brings out the coin.</b> Flip it instead of voting? Call it right: you're safe, get an idol, and add $1 million to the prize. Wrong: you're out!<div class="row"><button class="p" id="flip">🪙 Flip the coin!</button></div></div>`:""}`;
   if(coin){G.coinDone=1;saveSim()}
-  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{G.votes[h.id]={pick:b.dataset.n,idolOn:$("#io")?$("#io").value:""};G.q.shift();
-    if(multi()&&G.q.length){$("#pane").innerHTML=`<div class="pass"><div style="font-size:60px">✅</div><h3>Vote locked in!</h3><button class="go" id="ok">Hide my screen</button></div>`;$("#ok").onclick=()=>{G.held=null;simRender()}}else simRender()});
+  const val=id=>$("#"+id)?$("#"+id).value:"";
+  const submit=(pick,extra)=>{const v=Object.assign({pick,idolOn:val("io"),extra:val("ax"),steal:val("as"),steal2:val("as2"),block:val("ab")},extra||{});
+    if(v.steal&&!v.steal2)v.steal2=pick||"";G.votes[h.id]=v;G.q.shift();
+    if(multi()&&G.q.length){$("#pane").innerHTML=`<div class="pass"><div style="font-size:60px">✅</div><h3>Locked in!</h3><button class="go" id="ok">Hide my screen</button></div>`;$("#ok").onclick=()=>{G.held=null;simRender()}}else simRender()};
+  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>submit(b.dataset.n));
+  if($("#nv"))$("#nv").onclick=()=>submit("");
+  if($("#sw"))$("#sw").onclick=()=>submit("",{safety:1});
+  if($("#sd"))$("#sd").onclick=()=>submit("",{sitd:1});
   if($("#flip"))$("#flip").onclick=()=>coinFlip(h);
 }
 function coinFlip(h){
-  const call=pick(["fire","water"]),land=Math.random()<.5?call:(call=="fire"?"water":"fire");
-  $("#pane").innerHTML=hud(h)+`<h3>🪙 The coin flip</h3><div class="mini"><p style="font-weight:900">${esc(h.n)} calls… <b>${call.toUpperCase()}</b> ${call=="fire"?"🔥":"🌊"}</p><div class="parch" style="font-size:44px" id="cn">🪙</div><div id="vr"></div></div>`;
-  let k=0;const sp=setInterval(()=>{$("#cn").textContent=k++%2?"🔥":"🌊"},120);
-  setTimeout(()=>{clearInterval(sp);$("#cn").textContent=land=="fire"?"🔥 FIRE":"🌊 WATER";G.read={done:1,idols:[],votes:[],top:["-"]};G.phase="read";
-    if(land==call){h.idol++;G.bonus+=1000000;h.threat+=8;const T=attendees().filter(p=>p!==h&&p.n!==G.immune),out=pick(T.sort((a,b)=>a.threat-b.threat).slice(0,3));elim(out);
-      G.log=[`🪙 It landed ${land}! ${B(h.n)} is safe, got an idol, and the prize is now $${1+G.bonus/1e6} million! With the vote canceled, the tribe sent ${B(out.n)} home.`]}
-    else{elim(h);G.log=[`🪙 It landed ${land}… the coin has spoken. ${B(h.n)} is out.`]}
-    $("#vr").innerHTML=`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`;$("#nx").onclick=nextRound;saveSim()},1800);
+  $("#pane").innerHTML=hud(h)+`<h3>🪙 The coin flip</h3><p style="font-weight:800;margin-top:0">${esc(h.n)}, call it in the air!</p><div class="duo"><button class="tap" data-c="fire">🔥 FIRE</button><button class="tap" data-c="water" style="background:linear-gradient(180deg,#5fb8e6,#2a74c9);box-shadow:0 5px 0 #17457a">🌊 WATER</button></div>
+   <div class="row"><button id="cx">Never mind, I'll vote</button></div>`;
+  $("#cx").onclick=()=>{G.coinDone=1;simRender()};
+  $("#pane").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const call=b.dataset.c,land=Math.random()<.5?"fire":"water";
+    $("#pane").innerHTML=hud(h)+`<h3>🪙 The coin flip</h3><div class="mini"><p style="font-weight:900">${esc(h.n)} calls… <b>${call.toUpperCase()}</b> ${call=="fire"?"🔥":"🌊"}</p><div class="parch coin" id="cn">🪙</div><div id="vr"></div></div>`;
+    let k=0;const sp=setInterval(()=>{$("#cn").textContent=k++%2?"🔥":"🌊"},120);
+    setTimeout(()=>{clearInterval(sp);$("#cn").textContent=land=="fire"?"🔥 FIRE":"🌊 WATER";G.read={done:1,idols:[],plays:[],votes:[],top:["-"]};G.phase="read";
+      if(land==call){h.idol++;G.bonus+=1000000;h.threat+=8;note(h,"coin","Called the coin flip right and added $1 million to the prize",8);
+        const T=attendees().filter(p=>p!==h&&p.n!==G.immune),out=pick(T.sort((a,b)=>a.threat-b.threat).slice(0,3));elim(out);
+        G.log=[`🪙 It landed ${land}! ${B(h.n)} is safe, got an idol, and the prize is now $${1+G.bonus/1e6} million! With the vote canceled, the tribe sent ${B(out.n)} home.`]}
+      else{elim(h);G.log=[`🪙 It landed ${land}… the coin has spoken. ${B(h.n)} is out.`]}
+      $("#vr").innerHTML=`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`;$("#nx").onclick=nextRound;saveSim()},1800)});
 }
 function readVotes(){
-  const att=attendees(),cand=att.filter(p=>p.n!==G.immune),V=G.votes||{},hAtt=att.filter(p=>p.h);
-  const pk=h=>V[h.id]&&V[h.id].pick;
-  const idols=[];hAtt.forEach(h=>{const o=V[h.id]&&V[h.id].idolOn;if(o&&h.idol>0){h.idol--;h.idolsPlayed++;h.threat+=5;idols.push({by:h.n,on:o})}});
-  const safe=new Set(idols.map(x=>x.on));
+  const V=G.votes||{},vh=h=>V[h.id]||{},plays=[];
+  const leftEarly=attendees().filter(p=>p.h&&vh(p).safety);
+  leftEarly.forEach(h=>{h.adv.splice(h.adv.indexOf("safety"),1);note(h,"adv","Used Safety Without Power to dodge a vote",5);plays.push(`🚪 ${B(h.n)} plays <b>Safety Without Power</b> and walks out of Tribal Council!`)});
+  const att=attendees().filter(p=>!leftEarly.includes(p)),cand=att.filter(p=>p.n!==G.immune),hAtt=att.filter(p=>p.h);
+  const pk=h=>vh(h).pick;
+  const idols=[];hAtt.forEach(h=>{const o=vh(h).idolOn;if(o&&h.idol>0&&cand.some(c=>c.n===o)){h.idol--;h.idolsPlayed++;h.threat+=5;idols.push({by:h.n,on:o})}});
+  const safe=new Set(idols.map(x=>x.on)),sitd=[];
+  hAtt.forEach(h=>{if(vh(h).sitd){h.sitd=1;const ok=Math.random()<1/6;sitd.push({n:h.n,ok});if(ok){safe.add(h.n);note(h,"sitd","Played a Shot in the Dark… and it WORKED",8)}}});
+  const blocked=new Set();
+  hAtt.forEach(h=>{const v=vh(h);
+    if(v.block&&h.adv.includes("block")){h.adv.splice(h.adv.indexOf("block"),1);blocked.add(v.block);plays.push(`🚫 ${B(h.n)} plays <b>Block-a-Vote</b> on ${B(v.block)}. They can't vote!`)}
+    if(v.steal&&h.adv.includes("steal")){h.adv.splice(h.adv.indexOf("steal"),1);blocked.add(v.steal);plays.push(`🫳 ${B(h.n)} plays <b>Steal-a-Vote</b> and takes ${B(v.steal)}'s vote!`)}});
   const plan=v=>v.plan&&v.plan.round===G.round&&cand.some(c=>c.n===v.plan.t&&c!==v)?v.plan.t:null;
-  const W=(v,c)=>{if(c===v)return -1e9;let w=rnd(0,25)+c.threat*.7;
-    if(c.h)w+=(54-R(v,c))*.9-(isAlly(v,c)?50:0)-(G.round<=2?8:0)+(G.merged?10+G.P.filter(q=>q.alive&&isAlly(q,c)).length*2.5:0);
-    if(!c.h&&HA().some(h=>isAlly(c,h)))w+=3;return w};
   const leaders=v=>hAtt.filter(h=>isAlly(v,h)&&pk(h)&&pk(h)!==v.n).sort((a,b)=>R(v,b)-R(v,a));
-  const free=att.filter(v=>!v.h&&!plan(v)&&!leaders(v).length),sum={};
-  free.forEach(v=>cand.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+W(v,c)}));
-  const bloc=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])[0]||(cand[0]&&cand[0].n);
-  const votes=[];
-  att.forEach(v=>{let t;
-    if(v.h)t=pk(v);
-    else{const pl=plan(v),ld=leaders(v)[0];
-      if(pl&&Math.random()<.85)t=pl;else if(ld&&Math.random()<.85)t=pk(ld);else if(Math.random()<.65&&bloc!==v.n)t=bloc;
-      else{const o=cand.filter(c=>c!==v).map(c=>[c.n,W(v,c)]).sort((a,b)=>b[1]-a[1])[0];t=o&&o[0]}}
-    if(!t||t===v.n||!cand.some(c=>c.n===t)){const o=cand.filter(c=>c!==v);t=o.length?pick(o).n:null}
-    if(t)votes.push(t)});
+  let bloc=G.bloc&&cand.some(c=>c.n===G.bloc)?G.bloc:null;
+  if(!bloc){const free=att.filter(v=>!v.h&&!plan(v)&&!leaders(v).length),sum={};free.forEach(v=>cand.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+voteW(v,c)}));bloc=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])[0]||(cand[0]&&cand[0].n)}
+  const votes=[],cast=(v,t)=>{if(!t||t===v.n||!cand.some(c=>c.n===t)){const o=cand.filter(c=>c!==v);t=o.length?pick(o).n:null}if(t)votes.push(t)};
+  att.forEach(v=>{if(blocked.has(v.n))return;
+    if(v.h){const x=vh(v);if(v.noVote===G.round||x.sitd||!x.pick)return;cast(v,x.pick);
+      if(x.extra&&v.adv.includes("extra")){v.adv.splice(v.adv.indexOf("extra"),1);plays.push(`🎟️ ${B(v.n)} plays an <b>Extra Vote</b>!`);cast(v,x.extra)}
+      if(x.steal&&x.steal2&&blocked.has(x.steal))cast(v,x.steal2);return}
+    const pl=plan(v),ld=leaders(v)[0];let t;
+    if(pl&&Math.random()<.85)t=pl;else if(ld&&Math.random()<.85)t=pk(ld);else if(Math.random()<.7&&bloc!==v.n)t=bloc;
+    else{const o=cand.filter(c=>c!==v).map(c=>[c.n,voteW(v,c)]).sort((a,b)=>b[1]-a[1])[0];t=o&&o[0]}
+    cast(v,t)});
   const tally={};votes.forEach(t=>{if(!safe.has(t))tally[t]=(tally[t]||0)+1});
-  let note="";
-  if(!Object.keys(tally).length){const c=cand.filter(p=>!safe.has(p.n));const t=(c.length?pick(c):pick(cand)).n;tally[t]=1;note=`Every vote was canceled by idols! Jeff calls a quick revote… ${B(t)} gets the votes.`}
+  let note2="";
+  if(!Object.keys(tally).length){const c=cand.filter(p=>!safe.has(p.n));const t=(c.length?pick(c):pick(cand)).n;tally[t]=1;note2=`Every vote was canceled! Jeff calls a quick revote… ${B(t)} gets the votes.`}
+  idols.forEach(x=>{const n=votes.filter(t=>t===x.on).length,h=byN(x.by);
+    note(h,"idol",n?`Played an idol ${x.by===x.on?"on myself":"for "+x.on} and canceled ${n} vote${n>1?"s":""}`:`Played an idol ${x.by===x.on?"on myself":"for "+x.on} (no votes, but no risk)`,n?(x.by===x.on?9:12):2)});
   const max=Math.max(...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]==max);
   const notes=[];
   hAtt.forEach(h=>{const pr=h.promise;if(pr&&pr.round===G.round&&byN(pr.by)&&byN(pr.by).alive&&cand.some(c=>c.n===pr.t)){const P=byN(pr.by);
-    if(pk(h)===pr.t){addR(P,h,6);notes.push(`${B(P.n)} saw that ${multi()?B(h.n):"you"} kept ${multi()?"their":"your"} word 🤝 (+6 ❤)`)}else{addR(P,h,-15);notes.push(`${B(P.n)} noticed ${multi()?B(h.n):"you"} didn't vote with them 😬 (−15 ❤)`)}}});
-  G.read={idols,votes:shuffle(votes),tally,top,note,notes,picks:Object.fromEntries(hAtt.map(h=>[h.n,pk(h)]))};
+    if(pk(h)===pr.t){addR(P,h,6);notes.push(`${B(P.n)} saw that ${multi()?B(h.n):"you"} kept ${multi()?"their":"your"} word 🤝 (+6 ❤)`)}else{addR(P,h,-15);h.broke=(h.broke||[]).concat(P.n);notes.push(`${B(P.n)} noticed ${multi()?B(h.n):"you"} didn't vote with them 😬 (−15 ❤)`)}}});
+  H().forEach(h=>{const n=votes.filter(t=>t===h.n).length;if(h.alive&&n&&!top.includes(h.n)||(n&&top.length>1&&top.includes(h.n)))h.survived=(h.survived||0)+n});
+  G.read={idols,plays,sitd,votes:shuffle(votes),tally,top,note:note2,notes,picks:Object.fromEntries(hAtt.map(h=>[h.n,pk(h)]))};
   G.phase="read";simRender();
 }
 function readView(){
   const r=G.read;
-  $("#pane").innerHTML=hud()+`<h3>🗳️ I'll read the votes…</h3>${r.idols.map(x=>`<div class="log">🗿 ${B(x.by)} plays a Hidden Immunity Idol… ${x.by===x.on?"for themselves!":`for ${B(x.on)}!`} Any votes for ${B(x.on)} will not count.</div>`).join("")}<div id="vs"></div><div id="vr"></div>`;
-  const safe=new Set(r.idols.map(x=>x.on));let i=r.done?r.votes.length:0;
+  $("#pane").innerHTML=hud()+`<h3>🗳️ I'll read the votes…</h3>${(r.plays||[]).map(p=>`<div class="log">${p}</div>`).join("")}
+   ${(r.sitd||[]).map(s=>`<div class="log">🎲 ${B(s.n)} plays a <b>Shot in the Dark</b>… ${s.ok?"<b>SAFE!</b> 🎉 Votes for them won't count!":"Not safe. 😬"}</div>`).join("")}
+   ${r.idols.map(x=>`<div class="log">🗿 ${B(x.by)} plays a Hidden Immunity Idol… ${x.by===x.on?"for themselves!":`for ${B(x.on)}!`} Any votes for ${B(x.on)} will not count.</div>`).join("")}<div id="vs"></div><div id="vr"></div>`;
+  const safe=new Set(r.idols.map(x=>x.on).concat((r.sitd||[]).filter(s=>s.ok).map(s=>s.n)));let i=r.done?r.votes.length:0;
   const show=t=>`<div class="parch">${esc(t)}${safe.has(t)?" ❌ <small>(doesn't count)</small>":""}</div>`;
   if(r.done)$("#vs").innerHTML=r.votes.map(show).join("");
   const fin=()=>{
     if(r.note)$("#vr").insertAdjacentHTML("beforeend",`<div class="log">${r.note}</div>`);
     if(r.top.length>1&&!r.done){
       $("#vr").insertAdjacentHTML("beforeend",`<div class="log">⚖️ It's a tie between ${r.top.map(B).join(" and ")}! Deadlock… the rocks come out. 🪨<br><small>Tied players are safe. Everyone else (except anyone immune) draws a rock. Whoever draws the purple rock is out!</small></div><div class="row"><button class="p" id="rk">🪨 Draw rocks</button></div>`);
-      $("#rk").onclick=()=>{const tied=r.top,dr=attendees().filter(p=>!tied.includes(p.n)&&p.n!==G.immune&&!safe.has(p.n)).map(p=>p.n);const D=dr.length?dr:tied.slice();
+      $("#rk").onclick=()=>{const tied=r.top,dr=attendees().filter(p=>!tied.includes(p.n)&&p.n!==G.immune&&!safe.has(p.n)&&!(p.h&&G.votes&&G.votes[p.id]&&G.votes[p.id].safety)).map(p=>p.n);const D=dr.length?dr:tied.slice();
         G.rocks={drawers:D,purple:Math.random()*D.length|0,picks:{},tied};G.phase="rocks";simRender()};return}
     if(!r.done)boot(byN(r.top[0]));
     $("#vr").insertAdjacentHTML("beforeend",`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`);$("#nx").onclick=nextRound;
   };
   if(r.done)return fin();
-  const tick=setInterval(()=>{if(i<r.votes.length){$("#vs").insertAdjacentHTML("beforeend",show(r.votes[i++]));return}clearInterval(tick);fin()},700);
+  const tick=setInterval(()=>{if(!$("#vs")){clearInterval(tick);return}if(i<r.votes.length){$("#vs").insertAdjacentHTML("beforeend",show(r.votes[i++]));return}clearInterval(tick);fin()},700);
 }
 function boot(p,how){
-  elim(p);G.read.done=1;
-  if(G.merged)H().forEach(h=>{if(G.read.picks&&h.n in G.read.picks)h.votedAgainst[p.n]=G.read.picks[h.n]===p.n});
+  elim(p);G.read.done=1;const pk=G.read.picks||{};
+  H().forEach(h=>{if(!(h.n in pk))return;if(G.merged)h.votedAgainst[p.n]=pk[h.n]===p.n;if(pk[h.n]===p.n&&h!==p)h.right=(h.right||0)+1});
+  G.P.forEach(q=>{if(!q.h&&q.plan&&q.plan.round===G.round&&q.plan.t===p.n&&q.plan.by){const h=byN(q.plan.by);if(h&&h!==p&&!(h.hist||[]).some(x=>x.k=="pitch"&&x.day===G.day))note(h,"pitch",`Got ${q.n} on board to vote out ${p.n}`,9)}});
   const lost=HA().filter(h=>isAlly(p,h));
-  G.log=[`${how||"The tribe has spoken"}: ${B(p.n)} is out.${G.merged?" They join the jury ⚖️":""}`].concat(G.read.notes||[]);
-  if(p.h)G.log.push(G.merged?`⚖️ ${B(p.n)} finished ${ordinal(p.place)} and will sit on the jury. ${multi()?"They'll":"You'll"} vote for the winner at the end!`:`🕯️ ${B(p.n)} finished ${ordinal(p.place)} out of 16.`);
+  G.log=[`${how||"The tribe has spoken"}: ${B(p.n)} is out.${G.merged?" They join the jury ⚖️":" (Voted out before the merge, so no jury seat.)"}`].concat(G.read.notes||[]);
+  if(p.h)G.log.push(G.merged?`⚖️ ${B(p.n)} finished ${ordinal(p.place)} and will sit on the jury. ${multi()?"They'll":"You'll"} vote for the winner at the end!`:`🕯️ ${B(p.n)} finished ${ordinal(p.place)} out of 16. Only people voted out after the merge are on the jury.`);
   lost.forEach(h=>G.log.push(`${multi()?B(h.n)+" lost":"You lost"} an ally. 💔`));
   saveSim();
 }
 function rocksView(){
-  const K=G.rocks,taken=Object.values(K.picks);
+  const K=G.rocks;
   const next=K.drawers.map(byN).find(p=>p.h&&p.alive&&!(p.n in K.picks));
   const bag=`<div class="rocks">${K.drawers.map((_,i)=>{const who=Object.keys(K.picks).find(n=>K.picks[n]===i);return `<button class="rock" data-i="${i}" ${who||!next?"disabled":""}>${K.reveal?(i===K.purple?"🟣":"⚪"):"🪨"}<small>${who?esc(who):""}</small></button>`}).join("")}</div>`;
   if(next){ME=next;
@@ -1047,6 +1139,85 @@ function rocksView(){
   $("#pane").insertAdjacentHTML("beforeend",`<div class="row"><button class="p" id="rv">✋ Reveal the rocks</button></div>`);
   $("#rv").onclick=()=>{K.reveal=1;const loser=byN(Object.keys(K.picks).find(n=>K.picks[n]===K.purple));boot(loser,"🟣 The purple rock");simRender()};
   function showOut(){$("#vr").innerHTML=`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`;$("#nx").onclick=nextRound}
+}
+
+/* ---------- Exile Island ---------- */
+function exileView(){
+  const E=G.exile,h=byN(E.who);
+  const cont=()=>{G.exile=null;G.held=null;if(E.after=="tribal")startTribal();else nextRound()};
+  if(!h.h){$("#pane").innerHTML=hud()+`<h3>🏝️ Exile Island</h3>${logBox()}<div class="row"><button class="p" id="ok">Continue</button></div>`;$("#ok").onclick=cont;return}
+  ME=h;if(needPass(h))return passScreen(h,"You've been sent to Exile Island… alone. 🏝️");
+  if(E.done){$("#pane").innerHTML=hud(h)+`<h3>🏝️ Exile Island</h3><div class="log">${E.done}</div><button class="go" id="ok">⛵ Head back${E.after=="tribal"?" for Tribal Council":""}</button>`;$("#ok").onclick=cont;return}
+  $("#pane").innerHTML=hud(h)+`<h3>🏝️ Exile Island</h3><p style="font-weight:800;margin-top:0">${B(E.by)} sent you to Exile Island. It's just you, a tarp, and a note: <i>"Somewhere on this island is an advantage."</i></p>
+   <p style="font-weight:800">Where do you search?</p>
+   <div class="acts"><button class="act" data-s="0"><b>🌴 The palm grove</b><small>Check the tree roots.</small></button><button class="act" data-s="1"><b>🪨 The rocky point</b><small>Look under the big rocks.</small></button>
+    <button class="act" data-s="2"><b>🕳️ The cave</b><small>Dark and creepy… but maybe!</small></button><button class="act" data-s="r"><b>😴 Just rest</b><small>Skip the search. ⚡ +35 energy.</small></button></div>`;
+  $("#pane").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.s=="r"){h.energy=clamp(h.energy+35,0,100);E.done="You slept under the stars and came back rested. ⚡ +35";}
+    else if(Math.random()<.6){const k=randAdv();giveAdv(h,k);E.done=`🎉 You found something! <b>${ADV[k].i} ${ADV[k].n}</b>: ${ADV[k].d}${k=="idol"?"":" You'll see it at Tribal Council."}`}
+    else{h.energy=clamp(h.energy-5,0,100);E.done=`You searched for hours and found… a crab. 🦀 Nothing this time.`}
+    saveSim();simRender()});
+}
+function startExile(after,sender,pool){
+  if(!pool.length)return false;
+  const hs=pool.filter(p=>p.h),who=hs.length&&Math.random()<.6?pick(hs):pick(pool);
+  G.exile={by:sender,who:who.n,after};G.log.push(`🏝️ ${B(sender)} sent ${B(who.n)} to Exile Island.`);
+  if(!who.h&&Math.random()<.3){who.threat+=4}
+  G.phase="exile";G.held=null;simRender();return true;
+}
+
+/* ---------- Journeys ---------- */
+const SYMS=["🐚","🦀","🥥","🔥","🗿","🌺","🐢","⭐"];
+function journeyView(){
+  const J=G.journey,h=G.P.find(p=>p.h&&p.id===J.q[0]);
+  if(!h){G.journey=null;G.phase="camp";G.held=null;return simRender()}
+  ME=h;if(needPass(h))return passScreen(h,"You've been picked to go on a Journey! ⛵");
+  const P=byN(J.partner[h.id]);
+  const finish=msg=>{J.res[h.id]=msg;saveSim();$("#pane").innerHTML=hud(h)+`<h3>⛵ Journey</h3><div class="log">${msg}</div><button class="go" id="ok">⛵ Back to camp</button>`;$("#ok").onclick=()=>{J.q.shift();G.held=null;simRender()}};
+  if(J.res[h.id])return finish(J.res[h.id]);
+  const win=()=>{const k=randAdv();giveAdv(h,k);note(h,"journey","Won a Journey game",3);return `🎉 You won <b>${ADV[k].i} ${ADV[k].n}</b>! ${ADV[k].d}`};
+  const lose=()=>{h.noVote=G.round;return `😬 You lost your vote at the next Tribal Council.`};
+  const type=J.type;
+  $("#pane").innerHTML=hud(h)+`<h3>⛵ Journey with ${esc(P.n)}</h3><p style="font-weight:800;margin-top:0">${esc(P.n)} ${P.tribe!==h.tribe&&!G.merged?`(from ${P.tribe}) `:""}is here too. A table sits on a quiet beach with a note…</p><div id="jb"></div>`;
+  const jb=$("#jb");
+  if(type=="bags"){
+    jb.innerHTML=`<div class="log"><i>"Risk your vote for a chance at an advantage. Pick one of four bags. Two hold an advantage. Two hold nothing… and you lose your vote."</i></div>
+     <div class="acts"><button class="act" id="rk"><b>🎲 Risk my vote</b><small>50/50 chance.</small></button><button class="act" id="sf"><b>🛡️ Play it safe</b><small>Walk away with nothing, keep your vote.</small></button></div>`;
+    $("#sf").onclick=()=>finish(`🛡️ You played it safe. ${esc(P.n)} ${Math.random()<.5?"risked it and looked happy after 😏":"played it safe too"}.`);
+    $("#rk").onclick=()=>{const good=shuffle([1,1,0,0]);jb.innerHTML=`<p style="font-weight:800">Pick a bag:</p><div class="rocks">${good.map((_,i)=>`<button class="rock" data-i="${i}">👜</button>`).join("")}</div>`;
+      jb.querySelectorAll(".rock").forEach(b=>b.onclick=()=>{const ok=good[+b.dataset.i];jb.querySelectorAll(".rock").forEach((x,i)=>{x.disabled=true;x.textContent=good[i]?"🎁":"💨"});setTimeout(()=>finish(ok?win():lose()),900)})};
+  }
+  if(type=="share"){
+    jb.innerHTML=`<div class="log"><i>"You and ${esc(P.n)} each secretly choose SHARE or STEAL.<br>Both share: you both get an advantage. One steals: the stealer gets it and the sharer loses their vote. Both steal: you BOTH lose your vote."</i></div>
+     <div class="convo">${bubble(P.n,pick([`"Let's both share. I trust you."`,`"I'm sharing. Promise."`,`"We both win if we share…"`]))}</div>
+     <div class="acts"><button class="act" data-x="share"><b>🤝 Share</b><small>Trust ${esc(P.n)}.</small></button><button class="act" data-x="steal"><b>😈 Steal</b><small>Go for it alone.</small></button></div>`;
+    jb.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const me=b.dataset.x,them=Math.random()<clamp(.35+R(P,h)/150,.3,.85)?"share":"steal";
+      let m=`You chose <b>${me.toUpperCase()}</b>. ${esc(P.n)} chose <b>${them.toUpperCase()}</b>! `;
+      if(me=="share"&&them=="share"){addR(P,h,8);m+=win()+` ${esc(P.n)} got one too. (+8 ❤)`}
+      else if(me=="steal"&&them=="share"){addR(P,h,-15);m+=win()+` ${esc(P.n)} is NOT happy. (−15 ❤)`}
+      else if(me=="share"&&them=="steal"){addR(P,h,-5);m+=lose()}
+      else{addR(P,h,-5);m+=lose()+" So did they."}
+      finish(m)});
+  }
+  if(type=="memory"){
+    const seq=shuffle(SYMS).slice(0,5);
+    jb.innerHTML=`<div class="log"><i>"Memorize the order of five symbols. Get it right: advantage. Get it wrong: you lose your vote. Or walk away."</i></div>
+     <div class="acts"><button class="act" id="go2"><b>🧠 I'll try it</b><small>Risk your vote.</small></button><button class="act" id="sf"><b>🛡️ Walk away</b><small>Keep your vote.</small></button></div>`;
+    $("#sf").onclick=()=>finish("🛡️ You walked away. Nothing gained, nothing lost.");
+    $("#go2").onclick=()=>{jb.innerHTML=`<p style="font-weight:900">Memorize! 👀</p><div class="parch" style="font-size:40px;letter-spacing:6px">${seq.join("")}</div><p id="ct" style="font-weight:900">5</p>`;
+      let c=5;const iv=setInterval(()=>{c--;if($("#ct"))$("#ct").textContent=c;if(c>0)return;clearInterval(iv);if(!$("#jb"))return;const got=[];
+        const draw=()=>{jb.innerHTML=`<p style="font-weight:900">Tap them in order: ${got.join("")}${"＿".repeat(5-got.length)}</p><div class="rocks">${shuffle(SYMS).map(s=>`<button class="rock" data-s="${s}">${s}</button>`).join("")}</div>`;
+          jb.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{got.push(b.dataset.s);const ok=got.every((s,i)=>s===seq[i]);if(!ok)return finish(`It was ${seq.join("")}. ${lose()}`);if(got.length==5)return finish(`🧠 Perfect memory! ${win()}`);draw()})};draw()},1000)};
+  }
+}
+function startJourney(){
+  const Hs=HA();if(!Hs.length)return false;
+  let go=multi()?shuffle(Hs).slice(0,Math.random()<.5&&Hs.length>1?2:1):(Math.random()<.75?[Hs[0]]:[]);
+  if(!go.length){const a=pick(alive().filter(p=>!p.h));G.log.push(`⛵ ${B(a.n)} went on a Journey and came back with a poker face… 🤐`);a.threat+=3;return false}
+  const partner={};go.forEach(h=>{const o=alive().filter(p=>!p.h&&(G.merged||p.tribe!==h.tribe));partner[h.id]=(o.length?pick(o):pick(alive().filter(p=>!p.h))).n});
+  G.journey={q:go.map(h=>h.id),partner,res:{},type:pick(["bags","share","memory"])};
+  G.log.push(`⛵ Journey time! ${go.map(h=>B(h.n)).join(" & ")} ${go.length>1?"were":"was"} picked to go.`);
+  G.phase="journey";G.held=null;return true;
 }
 
 /* ---------- final four: fire-making ---------- */
@@ -1063,25 +1234,44 @@ function fire4View(){
   const pair=G.f4.pair.map(byN);
   if(G.f4.done)return fireDone();
   if(!pair.some(p=>p.h)){const L=pick(pair);elim(L);G.f4.done=1;G.log.push(`${B(pair.find(p=>p!==L).n)} built fire first! ${B(L.n)} is out.`);return fireDone()}
-  fireView(pair);
+  $("#pane").innerHTML=hud()+`<h3>🔥 Fire-making: ${esc(pair[0].n)} vs. ${esc(pair[1].n)}</h3>${logBox()}<div id="fbx"></div>`;
+  fireGame($("#fbx"),pair,wi=>{const W=pair[wi],L=pair[1-wi];if(W.h){W.wins++;W.fireWin=1;note(W,"fire",`Beat ${L.n} at fire-making`,10)}elim(L);G.f4.done=1;
+    G.log.push(`🔥🔥 ${B(W.n)} MADE FIRE! ${B(L.n)} is out${L.h?` and finished ${ordinal(L.place)}${G.merged?". They'll vote on the jury":""}`:""}.`);saveSim();setTimeout(fireDone,1100)});
 }
 function fireDone(){$("#pane").innerHTML=hud()+`<h3>🔥 Fire-making</h3>${logBox()}<div class="row"><button class="p" id="nx">⚖️ On to the end</button></div>`;$("#nx").onclick=nextRound}
-function fireView(pair){
-  const hs=pair.filter(p=>p.h),two=hs.length==2,me=hs[0],opp=pair.find(p=>p!==me);
-  $("#pane").innerHTML=hud()+`<h3>🔥 Fire-making: ${esc(pair[0].n)} vs. ${esc(pair[1].n)}</h3>${logBox()}
-   <p style="font-weight:700">${two?"Put the phone between you. Each player taps their OWN button as fast as possible!":"Tap <b>STRIKE</b> as fast as you can! Fill your flame first."}</p>
-   <div class="mini">${pair.map((p,i)=>`<p style="font-weight:900;margin:6px 0 0">${esc(p.n)}</p><div class="track"><div class="zone ${i?"":"core"}" id="fb${i}" style="left:0;width:0"></div></div>`).join("")}
-   <div id="fz">${two?`<div class="duo">${pair.map((p,i)=>`<button class="tap mash" data-i="${i}">🔥 ${esc(p.n)}</button>`).join("")}</div>`:`<button class="tap mash" data-i="${pair.indexOf(me)}">🔥 STRIKE!</button>`}</div>
-   <button class="go" id="fs">Ready? Start!</button></div>`;
-  const prog=[0,0];let done=false,t=null;
-  $("#fz").style.visibility="hidden";
-  $("#fs").onclick=()=>{$("#fs").remove();$("#fz").style.visibility="visible";
-    if(!two){const oi=pair.indexOf(opp),rate=rnd(9,14);t=setInterval(()=>{prog[oi]+=rate*.1*rnd(.6,1.4);upd(oi)},100)}
-    $("#pane").querySelectorAll(".mash").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();if(done)return;const i=+b.dataset.i;prog[i]+=rnd(3,4.6);upd(i)}))};
-  function upd(i){const el=$("#fb"+i);if(el)el.style.width=Math.min(prog[i],100)+"%";if(prog[i]>=100)end(i)}
-  function end(wi){if(done)return;done=true;clearInterval(t);
-    const W=pair[wi],L=pair[1-wi];if(W.h){W.wins++;W.fireWin=1}elim(L);G.f4.done=1;
-    G.log.push(`🔥🔥 ${B(W.n)} MADE FIRE! ${B(L.n)} is out${L.h?` and finished ${ordinal(L.place)}. ${L.h&&G.merged?"They'll vote on the jury.":""}`:"."}`);saveSim();setTimeout(fireDone,900)}
+/* fire-making mini-game: 1) shave kindling (tap)  2) strike flint (tap when the spark is in the green)  3) blow the flame up to burn the rope (tap) */
+function fireGame(box,pair,done){
+  const two=pair.filter(p=>p.h).length==2;
+  box.innerHTML=`<p style="font-weight:700;margin:4px 0 8px">${two?"Put the phone between you. Each player taps ONLY their own fire pit!":"Tap inside your fire pit. Race to burn through the rope!"}</p>
+   <ol class="steps"><li>🪓 <b>Shave kindling</b>: tap fast</li><li>✨ <b>Strike the flint</b>: tap when the spark is in the green (3 sparks)</li><li>🌬️ <b>Blow on the flame</b>: tap fast to burn the rope</li></ol>
+   ${pair.map((p,i)=>p.h?`<div class="lane" id="ln${i}" role="button" aria-label="${esc(p.n)}'s fire pit"><div class="lnh"><b>${esc(p.n)}</b><span class="stg">Get ready…</span></div>
+     <div class="track slim"><div class="zone core prog" style="left:0;width:0"></div></div><div class="spark"><i class="sz"></i><i class="sn"></i></div><div class="flame">🪵</div><div class="hint">TAP HERE</div></div>`:
+     `<div class="lane npc" id="ln${i}"><div class="lnh"><b>${esc(p.n)}</b><span class="stg">Get ready…</span></div><div class="track slim"><div class="zone prog" style="left:0;width:0"></div></div><div class="flame sm">🪵</div></div>`).join("")}
+   <button class="go" id="fs">🔥 Ready? Start!</button>`;
+  let over=false,raf;const S=pair.map((p,i)=>({p,i,st:0,taps:0,sparks:0,pos:0,dir:1,cool:0,prog:0,el:$("#ln"+i),zone:rnd(25,60),T:rnd(14,21)}));
+  S.forEach(s=>{s.el.addEventListener("dblclick",e=>e.preventDefault())});
+  const STG=["🪓 Shave the kindling!","✨ Strike! Tap in the green","🌬️ Blow on it! Tap tap tap!"];
+  function paint(s){const el=s.el;el.querySelector(".prog").style.width=Math.min(100,s.prog)+"%";
+    const f=el.querySelector(".flame");f.textContent=s.prog>=100?"🔥🔥🔥":s.st>=2?"🔥":s.st==1?"🪵✨":"🪵";if(s.st>=2)f.style.transform=`scale(${1+(s.prog-60)/40})`;
+    if(!s.p.h){el.querySelector(".stg").textContent=s.prog>=100?"BURNED THE ROPE!":["Shaving kindling…","Striking flint…","Blowing on the flame…"][Math.min(2,s.prog/34|0)];return}
+    el.querySelector(".stg").textContent=s.prog>=100?"YOU BURNED THE ROPE!":STG[s.st];el.querySelector(".spark").style.display=s.st==1?"block":"none";
+    if(s.st==1){el.querySelector(".sz").style.cssText=`left:${s.zone}%;width:16%`;el.querySelector(".sn").style.left=s.pos+"%"}}
+  S.forEach(paint);
+  function hit(s){if(over||!started)return;
+    if(s.st==0){s.taps++;s.prog=Math.min(30,s.taps*2.2);if(s.prog>=30){s.st=1;s.taps=0}}
+    else if(s.st==1){if(performance.now()<s.cool)return;const inZ=s.pos>=s.zone-2&&s.pos<=s.zone+18;
+      if(inZ){s.sparks++;s.prog=30+s.sparks*10;s.zone=rnd(10,74);s.el.classList.add("good");setTimeout(()=>s.el.classList.remove("good"),200);if(s.sparks>=3){s.st=2;s.taps=0}}
+      else{s.cool=performance.now()+450;s.el.classList.add("bad");setTimeout(()=>s.el.classList.remove("bad"),300)}}
+    else{s.taps++;s.prog=60+s.taps*2.4;if(s.prog>=100)return finish(s)}
+    paint(s)}
+  S.filter(s=>s.p.h).forEach(s=>s.el.addEventListener("pointerdown",e=>{e.preventDefault();hit(s)}));
+  let started=false,t0=0,last=0;
+  function loop(t){if(over||!$("#fbx")&&!box.isConnected)return;const dt=Math.min(.05,(t-last)/1000);last=t;
+    S.forEach(s=>{if(s.p.h){if(s.st==1){s.pos+=s.dir*85*dt;if(s.pos>96){s.pos=96;s.dir=-1}if(s.pos<0){s.pos=0;s.dir=1}paint(s)}}
+      else{s.prog=Math.min(100,(t-t0)/1000/s.T*100*rnd(.8,1.2));paint(s);if(s.prog>=100)finish(s)}});
+    if(!over)raf=requestAnimationFrame(loop)}
+  function finish(s){if(over)return;over=true;cancelAnimationFrame(raf);s.prog=100;paint(s);s.el.classList.add("win");done(s.i)}
+  $("#fs").onclick=()=>{$("#fs").remove();started=true;t0=last=performance.now();S.forEach(s=>{if(s.p.h)s.el.querySelector(".hint").textContent="TAP HERE 👆"});raf=requestAnimationFrame(loop)};
 }
 
 /* ---------- jury fast-forward + final tribal ---------- */
@@ -1096,29 +1286,71 @@ function ffView(){
    <p style="font-weight:800">Final three: ${alive().map(p=>B(p.n)).join(", ")}. Time for ${J.length>1?"the jurors":"you"} to help pick the winner!</p><button class="go" id="go">⚖️ Go to Final Tribal Council</button>`;
   $("#go").onclick=()=>{G.phase="ftc";G.jv={};G.held=null;simRender()};
 }
-const SPEECH={social:["❤️ My relationships","I connected with every one of you."],strategy:["🧠 My strategy","I planned every vote."],comp:["💪 My challenge wins","I fought for my spot."]};
-function resume(p){return p.h?(p.wins*8+p.idolsPlayed*6+G.P.filter(q=>isAlly(q,p)).length*3+(p.fireWin?10:0)+(G.bonus?6:0)):p.threat*.6+(p.wins||0)*5}
+function talkingPoints(h){
+  const pts=(h.hist||[]).filter(x=>x.v>=3).map(x=>({t:x.t,v:x.v,k:x.k}));
+  const wins=h.wins||0,al=G.P.filter(q=>isAlly(q,h)),J=G.jury.map(byN);
+  if(wins>=1)pts.push({t:`Won ${wins} immunity challenge${wins>1?"s":""}`,v:wins*5,k:"comp"});
+  if((h.right||0)>=2)pts.push({t:`Was on the right side of ${h.right} votes`,v:Math.min(12,h.right*2),k:"strat"});
+  if((h.survived||0)>=2)pts.push({t:`Survived ${h.survived} votes cast against me`,v:Math.min(12,h.survived*2),k:"strat"});
+  if(al.length)pts.push({t:`Built an alliance with ${al.map(a=>a.n).slice(0,3).join(", ")}`,v:al.length*3,k:"social"});
+  const jr=J.filter(j=>!j.h);const avg=jr.length?jr.reduce((s,j)=>s+R(j,h),0)/jr.length:50;
+  pts.push({t:"Was a good friend to every single one of you",v:Math.round((avg-45)/3),k:"social"});
+  pts.push({t:"Played under the radar the whole game",v:h.threat<15?4:-2,k:"radar"});
+  const seen=new Set();return pts.filter(p=>!seen.has(p.t)&&seen.add(p.t)).sort((a,b)=>b.v-a.v).slice(0,7);
+}
+function juryQs(h){
+  const J=G.jury.map(byN).filter(j=>!j.h),F=alive().filter(p=>p!==h),Q=[];
+  const bitter=J.filter(j=>h.votedAgainst[j.n]);
+  if(bitter.length){const j=pick(bitter);Q.push({j:j.n,q:`"You wrote my name down. Why should I give you a million dollars?"`,o:[
+    ["💪 Own it","\"It was strategy, nothing personal. I'd do it again.\"",{j:6,a:3}],["🙏 Apologize","\"I'm sorry. That was the hardest vote I cast.\"",{j:R(j,h)>55?10:2,a:0}],["👉 Blame someone","\"Honestly, it wasn't my idea.\"",{j:-8,a:-4}]]})}
+  const br=J.filter(j=>(h.broke||[]).includes(j.n));
+  if(br.length){const j=br[0];Q.push({j:j.n,q:`"You promised me your vote and you broke it. Did you lie to me?"`,o:[
+    ["😤 Yes, and here's why","\"I did. I had to, to get here.\"",{j:4,a:2}],["🙅 Deny it","\"I never lied to you.\"",{j:-12,a:-3}],["😅 Laugh it off","\"Ha… it's Survivor!\"",{j:-5,a:0}]]})}
+  const tp=talkingPoints(h).filter(p=>p.v>0).slice(0,3);const j2=pick(J.filter(j=>!Q.some(q=>q.j===j.n)))||pick(J);
+  if(j2)Q.push({j:j2.n,q:`"What was your single biggest move?"`,o:tp.map(p=>[p.k=="comp"?"💪":p.k=="social"?"❤️":"🧠",`"${p.t}."`,{j:Math.round(p.v/2),a:Math.round(p.v/4)}]).concat([["🤷 Shrug","\"I didn't really need big moves.\"",{j:-4,a:-3}]])});
+  const o=pick(F),j3=pick(J.filter(j=>!Q.some(q=>q.j===j.n)))||pick(J);
+  if(o&&j3&&Q.length<3){const ow=o.wins||0,hw=h.wins||0,hs=(h.hist||[]).filter(x=>x.k=="pitch"||x.k=="idol"||x.k=="sitd").length;
+    Q.push({j:j3.n,q:`"Why should you win over ${esc(o.n)}?"`,o:[
+      ["💪 More challenge wins",`"I won ${hw}. ${esc(o.n)} won ${ow}."`,{j:hw>ow?7:-4,a:hw>ow?3:-2}],
+      ["🧠 Bigger moves","\"I made the moves that decided this game.\"",{j:hs>=2?7:hs?2:-5,a:hs>=2?3:-2}],
+      ["❤️ Better friend","\"I was there for people when it mattered.\"",{j:R(j3,h)>60?7:0,a:1}]]})}
+  return Q.slice(0,3);
+}
 function ftcView(){
-  const F=alive(),J=G.jury.map(byN);G.jv=G.jv||{};
-  const hf=F.find(p=>p.h&&!p.speech);
-  if(hf){ME=hf;
-    $("#pane").innerHTML=hud(hf)+`<h3>⚖️ Final Tribal Council</h3><p style="font-weight:800;margin-top:0">Final three: ${F.map(p=>B(p.n)).join(", ")}. The jury of ${J.length} will vote for the Sole Survivor.</p>
-     <p style="font-weight:800">${multi()?B(hf.n)+", make":"Make"} your final speech. What will you tell the jury?</p>
-     <div class="acts">${Object.entries(SPEECH).map(([k,s])=>`<button class="act" data-s="${k}"><b>${s[0]}</b><small>"${s[1]}"</small></button>`).join("")}</div>`;
-    $("#pane").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{hf.speech=b.dataset.s;simRender()});return}
+  const F=alive(),J=G.jury.map(byN);G.jv=G.jv||{};G.fts=G.fts||{};
+  const hf=F.find(p=>p.h&&!(G.fts[p.n]&&G.fts[p.n].fin));
+  if(hf){ME=hf;let st=G.fts[hf.n];
+    if(!st){const tp=talkingPoints(hf);
+      $("#pane").innerHTML=hud(hf)+`<h3>⚖️ Final Tribal Council</h3><p style="font-weight:800;margin-top:0">Final three: ${F.map(p=>B(p.n)).join(", ")}. The jury: ${J.map(j=>esc(j.n)).join(", ")}.</p>
+       <p style="font-weight:900">🎤 ${multi()?esc(hf.n)+", pick":"Pick"} TWO things to tell the jury in your opening speech:</p>
+       <div class="acts">${tp.map((p,i)=>`<button class="act tp" data-i="${i}"><b>${p.k=="comp"?"💪":p.k=="social"?"❤️":p.k=="radar"?"🙈":"🧠"}</b><small>"${esc(p.t)}"</small></button>`).join("")}</div>
+       <button class="go" id="sp" disabled>Give my speech</button>`;
+      const chosen=new Set();$("#pane").querySelectorAll(".tp").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;chosen.has(i)?chosen.delete(i):chosen.size<2&&chosen.add(i);
+        $("#pane").querySelectorAll(".tp").forEach(x=>x.classList.toggle("picked",chosen.has(+x.dataset.i)));$("#sp").disabled=chosen.size<1});
+      $("#sp").onclick=()=>{const P=[...chosen].map(i=>tp[i]);G.fts[hf.n]={pts:P.map(p=>p.t),val:P.reduce((s,p)=>s+p.v,0),qs:juryQs(hf),qi:0,ans:[],all:0,per:{}};simRender()};return}
+    const q=st.qs[st.qi];
+    if(!q){st.fin=1;return simRender()}
+    $("#pane").innerHTML=hud(hf)+`<h3>⚖️ Jury question ${st.qi+1} of ${st.qs.length}</h3><div class="convo">${bubble(q.j,q.q)}</div><p style="font-weight:800">${multi()?esc(hf.n)+", how":"How"} do you answer?</p>
+     <div class="acts">${q.o.map((o,i)=>`<button class="act" data-i="${i}"><b>${o[0]}</b><small>${esc(o[1])}</small></button>`).join("")}</div>`;
+    $("#pane").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.i];st.per[q.j]=(st.per[q.j]||0)+o[2].j;st.all+=o[2].a;st.ans.push(`${q.j} asked ${q.q} ${hf.n}: ${o[1]}`);st.qi++;simRender()});return}
   const hj=J.find(j=>j.h&&!G.jv[j.n]);
   if(hj){ME=null;
     if(multi()&&G.held!==hj.id)return passIn($("#pane"),hj.n,"You're on the jury. Vote for who should win! 🤫",()=>{G.held=hj.id;simRender()});
-    $("#pane").innerHTML=hud()+`<h3>⚖️ ${multi()?esc(hj.n)+", cast":"Cast"} your jury vote</h3><p style="font-weight:800;margin-top:0">Who played the best game? Here's each finalist's résumé:</p>
-     <div class="people">${F.map(p=>`<button class="who" data-n="${esc(p.n)}" style="padding:12px">${p.h?"🧑 ":""}<b>${esc(p.n)}</b><small>🏅 ${p.wins||0} immunity win${p.wins==1?"":"s"}${p.h?` · 🗿 ${p.idolsPlayed} idol${p.idolsPlayed==1?"":"s"} played${p.fireWin?" · 🔥 won fire":""}`:""}</small>${p.speech?`<small>🎤 "${SPEECH[p.speech][1]}"</small>`:""}${hj.votedAgainst&&hj.votedAgainst[p.n]?"":""}</button>`).join("")}</div>`;
+    $("#pane").innerHTML=hud()+`<h3>⚖️ ${multi()?esc(hj.n)+", cast":"Cast"} your jury vote</h3><p style="font-weight:800;margin-top:0">Who played the best game? Here's what each finalist did and said:</p>
+     <div class="people one">${F.map(p=>{const s=G.fts[p.n];return `<button class="who" data-n="${esc(p.n)}" style="padding:12px">${p.h?"🧑 ":""}<b>${esc(p.n)}</b>
+      <small>🏅 ${p.wins||0} immunity win${p.wins==1?"":"s"}${p.h?` · 🗿 ${p.idolsPlayed} idol${p.idolsPlayed==1?"":"s"} played${p.fireWin?" · 🔥 won fire":""} · 🎯 ${p.right||0} correct votes`:""}</small>
+      ${s?s.pts.map(t=>`<small>🎤 "${esc(t)}"</small>`).join(""):`<small>🎤 "${pick(["I stayed loyal to my people.","I was in every big decision.","I played a quiet, smart game."])}"</small>`}
+      ${p.h&&hj.votedAgainst&&hj.votedAgainst[p.n]?`<small>✍️ Voted YOU out</small>`:""}</button>`}).join("")}</div>`;
     $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{G.jv[hj.n]=b.dataset.n;G.held=null;simRender()});return}
   if(!G.fv){
-    const boost=f=>!f.h?0:f.speech=="social"?(J.length?J.filter(j=>!j.h).reduce((s,j)=>s+R(j,f),0)/Math.max(1,J.filter(j=>!j.h).length):50)*.25:f.speech=="strategy"?G.P.filter(q=>isAlly(q,f)).length*4+f.idolsPlayed*4:f.wins*6+(f.fireWin?8:0);
     G.fv=J.map(j=>{if(j.h)return G.jv[j.n];
-      return F.map(f=>{let v=resume(f)+rnd(0,20);if(f.h){v+=R(j,f)*.5+boost(f);if(f.votedAgainst[j.n])v-=12}else v+=rnd(20,45);return [f.n,v]}).sort((a,b)=>b[1]-a[1])[0][0]});
+      return F.map(f=>{let v=resume(f)+rnd(0,20);const s=G.fts[f.n];
+        if(f.h){v+=R(j,f)*.45+(s?s.val*.8+s.all+(s.per[j.n]||0):0);if(f.votedAgainst[j.n])v-=10}else v+=rnd(25,45);return [f.n,v]}).sort((a,b)=>b[1]-a[1])[0][0]});
     saveSim()}
   showFinal(G.fv);
 }
+function resume(p){return p.h?((p.wins||0)*6+(p.hist||[]).reduce((s,x)=>s+x.v,0)*.6+G.P.filter(q=>isAlly(q,p)).length*3+(p.right||0)*1.5+(p.survived||0)*1.5+(G.bonus?6:0)):p.threat*.6+(p.wins||0)*5}
+
 function showFinal(votes){
   const shown=shuffle(votes);let i=0;const t={};
   $("#pane").innerHTML=`<h3>🗳️ Reading the jury votes…</h3><div id="vs"></div><div id="vr"></div>`;
@@ -1275,9 +1507,10 @@ function arcade(){
   const best=LS.get("surv51_arc",{});
   app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="fh"><div class="k">PRACTICE ANY CHALLENGE</div><h2>Challenge Arcade</h2><p>Play solo against 4 castaways, or grab friends for Who Knows Who?</p></div><div class="panel sim" id="pane">
    <div class="acts">${Object.entries(CH).map(([k,c])=>`<button class="act" data-k="${k}"><b>${c.icon} ${c.name}</b><small>${k=="simmotion"?"The final immunity challenge.":c.how.replace(/<[^>]+>/g,"")}${best[k]!=null?`<br>⭐ Best: ${Math.round(best[k])}`:""}</small></button>`).join("")}
+    <button class="act" data-k="fire"><b>🔥 Fire-making</b><small>Shave, strike, blow! Race a castaway to burn the rope.</small></button>
     <button class="act" data-k="guess"><b>🧑‍🤝‍🧑 Who Knows Who?</b><small>2+ players: guess what your friends say about themselves!</small></button></div></div>`;
   $("#bk").onclick=home;
-  $("#pane").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>b.dataset.k=="guess"?guessSetup():b.dataset.k=="simmotion"?simmotionSolo():arcadePlay(b.dataset.k));
+  $("#pane").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>b.dataset.k=="fire"?fireArcade():b.dataset.k=="guess"?guessSetup():b.dataset.k=="simmotion"?simmotionSolo():arcadePlay(b.dataset.k));
 }
 function arcadePlay(k){
   const C=CH[k],me=LS.get("surv51_name","Marka"),ops=shuffle(CAST.map(castName)).slice(0,4);
@@ -1293,6 +1526,14 @@ function arcadePlay(k){
      <div class="row"><button class="p" id="ag">🔁 Again</button><button id="hm">Arcade</button></div></div>`;
     if(place==1)celebrate();$("#ag").onclick=()=>arcadePlay(k);$("#hm").onclick=arcade;
   });
+}
+function fireArcade(){
+  const me=LS.get("surv51_name","Marka"),op=castName(pick(CAST));
+  app.innerHTML=`<button class="back" id="bk">← Arcade</button><div class="fh"><div class="k">CHALLENGE ARCADE</div><h2>🔥 Fire-making</h2><p>The final four showdown. First to burn through the rope wins!</p></div><div class="panel sim" id="pane"><div id="fbx"></div></div>`;
+  $("#bk").onclick=arcade;
+  fireGame($("#fbx"),[{n:me,h:1},{n:op}],wi=>{const rec=LS.get("surv51_fire",{w:0,g:0});rec.g++;if(wi==0)rec.w++;LS.set("surv51_fire",rec);
+    setTimeout(()=>{$("#fbx").insertAdjacentHTML("beforeend",`<div class="result"><h3>${wi==0?"🔥 You made fire first!":`${esc(op)} made fire first. 😬`}</h3><p style="font-weight:800">Fire record: ${rec.w} win${rec.w==1?"":"s"} / ${rec.g}</p><div class="row"><button class="p" id="ag">🔁 Again</button><button id="hm">Arcade</button></div></div>`);
+      if(wi==0)celebrate();$("#ag").onclick=fireArcade;$("#hm").onclick=arcade},700)});
 }
 function guessSetup(){
   let names=LS.get("surv51_names",null)||[LS.get("surv51_name","Marka")];while(names.length<2)names.push("Player "+(names.length+1));
@@ -1318,7 +1559,7 @@ function simmotion(box,opps,onDone){
     <button class="tap" id="smGo">▶ Start</button></div>`;
   const cv=$("#smC"),ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
   let W,H;const size=()=>{W=cv.clientWidth;H=Math.round(W*.62);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)};size();
-  const ROUND_T=10, MAXB=5;
+  const ROUND_T=8, MAXB=5;
   let round=1,balls=[],tilt=0,target=0,t=0,run=false,over=false,jolt=3,last=0,keyDir=0;
   const field=opps.map(p=>({n:p.n,skill:clamp((p.str||60)/100,.3,.95),out:false,at:0}));
   const L=()=>W*.86, R=()=>W*.028+3;
@@ -1336,12 +1577,12 @@ function simmotion(box,opps,onDone){
   function step(dt){
     if(keyDir)target=clamp(target+keyDir*dt*.8,-.26,.26);
     tilt+=(target-tilt)*Math.min(1,dt*9);
-    const g=620, half=L()/2, r=R();
-    jolt-=dt;if(jolt<=0){jolt=rnd(2.6,4)-round*.12;const b=pick(balls);b.v+=(Math.random()<.5?-1:1)*rnd(45,80+round*14)}
-    balls.forEach(b=>{b.v+=g*Math.sin(tilt)*b.k*dt;b.v*=1-.9*dt;b.u+=b.v*dt});
+    const g=560, half=L()/2, r=R();
+    jolt-=dt;if(jolt<=0){jolt=rnd(3,4.5)-round*.1;const b=pick(balls);b.v+=(Math.random()<.5?-1:1)*rnd(35,60+round*10)}
+    balls.forEach(b=>{b.v+=g*Math.sin(tilt)*b.k*dt;b.v*=1-1.2*dt;b.u+=b.v*dt});
     balls.sort((a,b)=>a.u-b.u);for(let i=0;i<balls.length-1;i++){const a=balls[i],c=balls[i+1];if(c.u-a.u<r*2){const m=(a.u+c.u)/2;a.u=m-r;c.u=m+r;const tv=a.v;a.v=c.v*.9;c.v=tv*.9}}
     if(balls.some(b=>Math.abs(b.u)>half+r*1.1))return lose();
-    t+=dt;const hazard=dt*(.012+round*.02);
+    t+=dt;const hazard=dt*(.02+round*.03);
     field.forEach(o=>{if(!o.out&&Math.random()<hazard*(1.6-o.skill*1.2)){o.out=true;o.at=round;opRender()}});
     if(field.length&&field.every(o=>o.out))return win(true);
     if(t>=ROUND_T){if(round>=MAXB)return win(false);round++;startRound()}
