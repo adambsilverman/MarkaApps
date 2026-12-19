@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Survivor 51 Trivia: Jungle Edition</title>
-<meta name="description" content="Spoiler-safe Survivor 51 trivia by episode, plus a play-it-yourself Survivor simulation game. No winner spoilers!">
+<meta name="description" content="Spoiler-safe Survivor 51 trivia by episode, plus a Survivor game you can play solo or pass-the-phone with friends, and a challenge arcade. No winner spoilers!">
 <meta name="marka-icon" content="🌴">
 <meta name="marka-subject" content="TV Trivia">
 <meta name="theme-color" content="#0c2a18">
@@ -127,6 +127,29 @@ h1 small{display:block;font-size:.36em;letter-spacing:.2em;color:var(--lime);tex
 .vote{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .parch{background:#fbf1d6;border:2px dashed var(--bark2);border-radius:10px;padding:10px;text-align:center;font-family:var(--head);font-size:22px;margin:6px 0;animation:pop .35s}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
+html{touch-action:manipulation}
+.tap,.mash,.mashbig,.cell,.rock,.opt,.who,.act{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chips{display:flex;gap:8px;margin:8px 0 10px}.chips button{flex:1;border:3px solid var(--bark2);background:#fffaf0;border-radius:12px;padding:9px 0;font-weight:900;font-size:18px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--lime);border-color:#2d6b1d}
+.nm{width:100%;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:3px solid var(--bark2);font:800 18px var(--body)}
+.pass{text-align:center;padding:24px 6px}.pass h3{font-size:24px}
+.convo{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.bub{max-width:85%;background:#fffaf0;border:2px solid rgba(107,68,35,.3);border-radius:16px 16px 16px 4px;padding:9px 12px;font-weight:700;line-height:1.4}
+.bub b{display:block;font-size:12.5px;color:var(--bark)}.bub.me{align-self:flex-end;background:#dff3d4;border-color:#2f8f4e;border-radius:16px 16px 4px 16px}
+.duo{display:flex;gap:10px}.duo .tap{flex:1;padding:22px 6px;font-size:22px}
+.track.slim{height:22px;margin:4px 0 8px}.zone.gag{background:linear-gradient(90deg,#9be15d,#e8451e)}
+.lab{margin:6px 0 0;font-weight:900;font-size:14px;text-align:left}
+.plate{font-size:72px;line-height:1.1}
+.bigcount{font-family:var(--head);font-size:72px;line-height:1;color:var(--bark)}
+.mashbig{display:block;width:min(260px,80vw);height:min(260px,80vw);margin:12px auto;border-radius:50%;border:0;font-family:var(--head);font-size:40px;color:#fff;background:radial-gradient(circle at 40% 35%,#ffb36b,var(--fire) 45%,var(--ember));box-shadow:0 8px 0 #8a2a10,0 14px 26px rgba(0,0,0,.35)}
+.mashbig:disabled{filter:grayscale(.5);opacity:.85}.mashbig.bump{animation:bump .12s}@keyframes bump{50%{transform:scale(.94) translateY(4px)}}
+.sand{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:380px;margin:10px auto}
+.cell{aspect-ratio:1;border:0;border-radius:10px;background:#e9c98a;box-shadow:inset 0 -4px 0 #c9a25e;font:900 20px var(--body);color:var(--bark)}
+.cell.d1{background:#d8b06c;box-shadow:inset 0 -3px 0 #b08745}.cell.d0{background:#a77c45;box-shadow:inset 0 3px 6px rgba(0,0,0,.35);color:#fff5d8}
+.cell.bag{background:#2f8f4e}.cell.miss{background:#e8451e;color:#fff}.cell[data-n="0"]{color:transparent}
+.rocks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0;padding:16px;border-radius:50% 50% 24px 24px;background:#6b4423}
+.rock{width:74px;height:74px;border:0;border-radius:40%;background:#8a8378;font-size:34px;color:var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.rock small{display:block;font-size:11px;font-weight:900;color:#fff;line-height:1}.rock:disabled{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -659,253 +682,633 @@ function celebrate(){const c=document.createElement("div");c.setAttribute("aria-
   c.innerHTML=Array.from({length:26},()=>`<span style="position:absolute;left:${rnd(0,100)}%;top:-30px;font-size:${rnd(18,30)}px;animation:fall ${rnd(1.6,3)}s linear forwards">${pick(["🍃","🌴","🔥","🥥","🍃"])}</span>`).join("")+"<style>@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}</style>";
   document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
 
-/* ================= SIMULATION GAME ================= */
-let G=null;
+/* ================= SIMULATION GAME (v2: pass-the-phone multiplayer) ================= */
+let G=null, ME=null;
 const TRIBES={Toka:"#d9a21b",Savu:"#7b4bb3",Tovuto:"#2a74c9"};
 const FLAVOR=["{a} caught a fish for the tribe 🐟","It rained all night. Everyone is soggy 🌧️","{a} and {b} argued about the fire 🔥","{a} told a story that had the whole tribe laughing 😂","{a} found a coconut stash 🥥","A crab stole {a}'s sock 🦀","{a} reorganized the shelter (again) 🛖","{a} and {b} went on a long \"water walk\" 👀"];
-function simHome(){
-  const saved=LS.get("surv51_sim",null), rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});
-  $("#body").innerHTML=`<div class="panel sim"><h3>🔥 Play Survivor yourself</h3>
-   <p style="font-weight:700;margin-top:0">You're the 16th castaway, dropped into a game with 15 of the Season 51 cast. Bond, build alliances, hunt for idols, win challenges and survive Tribal Council. The jury decides if you're the Sole Survivor!</p>
-   <p style="font-size:13.5px;font-weight:700;color:#5b4428">Everything here is random and made up. It has nothing to do with the real season, so no spoilers.</p>
-   <label style="font-weight:900">Your castaway name<br><input id="nm" maxlength="16" value="${esc(LS.get("surv51_name","Marka"))}" style="width:100%;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:3px solid var(--bark2);font:800 18px var(--body)"></label>
-   <button class="go" id="new">🌴 Start a new game</button>
-   <button class="go" id="smo" style="background:linear-gradient(180deg,#2f8f4e,#1d5e32);box-shadow:0 5px 0 #0f3620">🎯 Play Simmotion</button>
-   ${saved?'<div class="row"><button class="p" id="cont">Continue saved game</button></div>':""}
-   <p style="text-align:center;font-weight:800;margin:14px 0 0">🏆 Wins: ${rec.wins} · Games: ${rec.games}${rec.bestPlace?` · Best finish: ${ordinal(rec.bestPlace)}`:""}</p></div>`;
-  $("#new").onclick=()=>{const n=($("#nm").value.trim()||"Marka").slice(0,16);LS.set("surv51_name",n);newGame(n)};
-  $("#smo").onclick=simmotionSolo;
-  if(saved)$("#cont").onclick=()=>{G=saved;simRender()};
-}
 const ordinal=n=>n+(n%10==1&&n!=11?"st":n%10==2&&n!=12?"nd":n%10==3&&n!=13?"rd":"th");
-function newGame(name){
-  const names=shuffle(CAST.map(c=>c[0].replace(/^Danny "Kilby" Kilby$/,"Kilby"))).slice(0,15);
-  const P=[{n:name,you:1,str:0}].concat(names.map(n=>({n,str:rnd(30,90),rel:Math.round(rnd(40,62)),threat:rnd(5,30)})));
-  const sh=shuffle(P.slice(1));P.slice(1).forEach(p=>p.tribe=sh.indexOf(p)<7?"Toka":"Savu");P[0].tribe="Toka";
-  P.forEach(p=>{p.alive=1;p.ally=0});
-  G={P,day:1,round:1,energy:80,idol:0,wins:0,idolsPlayed:0,threat:8,merged:0,coinDone:0,actsLeft:2,phase:"camp",log:[`Welcome to the island, ${name}! You're on <b>Toka</b> 🟡.`],jury:[],out:[],votedAgainst:{},bonus:0};
-  simRender();
-}
-const you=()=>G.P[0], alive=()=>G.P.filter(p=>p.alive), mates=()=>alive().filter(p=>!p.you&&(G.merged||p.tribe==you().tribe));
+const castName=c=>c[0].replace(/^Danny "Kilby" Kilby$/,"Kilby");
+const H=()=>G.P.filter(p=>p.h), HA=()=>H().filter(p=>p.alive), alive=()=>G.P.filter(p=>p.alive);
+const byN=n=>G.P.find(p=>p.n===n), you=()=>ME, multi=()=>H().length>1;
+const R=(p,h)=>p.h?50:(p.r[h.id]==null?50:p.r[h.id]);
+const addR=(p,h,d)=>{if(!p.h)p.r[h.id]=clamp(Math.round(R(p,h)+d),0,100)};
+const isAlly=(p,h)=>!p.h&&!!p.a[h.id];
+const campOf=h=>alive().filter(p=>p!==h&&(G.merged||p.tribe===h.tribe));
+const mates=h=>campOf(h).filter(p=>!p.h);
+const attendees=()=>alive().filter(p=>G.merged||p.tribe===G.tribe);
 const hearts=r=>"❤️".repeat(clamp(Math.round(r/20),0,5))||"🖤";
+const B=n=>`<b>${esc(n)}</b>`;
 function saveSim(){LS.set("surv51_sim",G)}
-function hud(){const y=you();return `<div class="hud"><span class="pill">📅 Day ${G.day}</span><span class="pill" style="background:${TRIBES[G.merged?"Tovuto":y.tribe]};color:#fff">${G.merged?"Tovuto (merged)":y.tribe}</span>
- <span class="pill">⚡ Energy ${Math.round(G.energy)}</span><span class="pill">🗿 Idols ${G.idol}</span><span class="pill">🏅 Wins ${G.wins}</span><span class="pill">👥 ${alive().length} left</span></div>`}
+
+/* ---------- setup ---------- */
+function simHome(){
+  let saved=LS.get("surv51_sim",null);if(saved&&saved.v!==2)saved=null;
+  const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});
+  let names=LS.get("surv51_names",null)||[LS.get("surv51_name","Marka")];
+  let count=names.length, same=LS.get("surv51_same",false);
+  $("#body").innerHTML=`<div class="panel sim"><h3>🔥 Play Survivor yourself</h3>
+   <p style="font-weight:700;margin-top:0">16 castaways: you (and your friends) plus Season 51 cast members. Bond, build alliances, pitch names, hunt for idols, win challenges and survive Tribal Council. The jury decides who's the Sole Survivor!</p>
+   <p style="font-size:13.5px;font-weight:700;color:#5b4428">Everything here is random and made up. It has nothing to do with the real season, so no spoilers.</p>
+   <div style="font-weight:900">How many real players? <small style="font-weight:700;color:#5b4428">(pass the phone around)</small></div>
+   <div class="chips" id="cnt">${[1,2,3,4,5,6].map(n=>`<button data-c="${n}">${n}</button>`).join("")}</div>
+   <div id="nms"></div>
+   <label id="sameL" style="display:none;font-weight:800;margin:4px 0 8px"><input type="checkbox" id="same"> 👯 Start everyone on the same tribe</label>
+   <button class="go" id="new">🌴 Start a new game</button>
+   <button class="go" id="arc" style="background:linear-gradient(180deg,#2f8f4e,#1d5e32);box-shadow:0 5px 0 #0f3620">🎮 Challenge Arcade</button>
+   ${saved?'<div class="row"><button class="p" id="cont">Continue saved game</button></div>':""}
+   <p style="text-align:center;font-weight:800;margin:14px 0 0">🏆 Solo wins: ${rec.wins} · Games: ${rec.games}${rec.bestPlace?` · Best finish: ${ordinal(rec.bestPlace)}`:""}</p></div>`;
+  const grab=()=>[...document.querySelectorAll("#nms input")].map(i=>i.value);
+  const draw=()=>{
+    $("#cnt").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===count));
+    while(names.length<count)names.push("Player "+(names.length+1));
+    $("#nms").innerHTML=names.slice(0,count).map((n,i)=>`<input class="nm" maxlength="14" aria-label="Player ${i+1} name" value="${esc(n)}">`).join("");
+    $("#sameL").style.display=count>1?"block":"none";$("#same").checked=same;
+  };
+  draw();
+  $("#cnt").querySelectorAll("button").forEach(b=>b.onclick=()=>{names=grab().concat(names.slice(count));count=+b.dataset.c;draw()});
+  $("#new").onclick=()=>{
+    same=$("#same").checked;const list=[];
+    grab().forEach((n,i)=>{n=(n.trim()||"Player "+(i+1)).slice(0,14);let m=n,k=2;while(list.includes(m)||CAST.some(c=>castName(c)===m&&false))m=n+" "+k++;list.push(m)});
+    LS.set("surv51_names",list);LS.set("surv51_name",list[0]);LS.set("surv51_same",same);newGame(list,same)};
+  $("#arc").onclick=arcade;
+  if(saved)$("#cont").onclick=()=>{G=saved;G.held=null;simRender()};
+}
+function newGame(names,same){
+  const n=names.length,npcs=shuffle(CAST.map(castName).filter(c=>!names.includes(c))).slice(0,16-n);
+  const P=names.map((nm,i)=>({n:nm,h:1,id:i,energy:80,idol:0,wins:0,idolsPlayed:0,threat:8,fireWin:0,votedAgainst:{},acts:2,alive:1,log:[]}));
+  npcs.forEach(nm=>{const p={n:nm,str:rnd(30,90),threat:rnd(5,30),r:{},a:{},alive:1,wins:0};names.forEach((_,i)=>p.r[i]=Math.round(rnd(40,62)));P.push(p)});
+  const hs=shuffle(P.filter(p=>p.h));hs.forEach((h,i)=>h.tribe=same||i%2==0?"Toka":"Savu");
+  let toka=hs.filter(h=>h.tribe=="Toka").length;
+  shuffle(P.filter(p=>!p.h)).forEach(p=>{p.tribe=toka<8?"Toka":"Savu";if(p.tribe=="Toka")toka++});
+  G={v:2,P,day:1,round:1,merged:0,coinDone:0,bonus:0,jury:[],out:[],immune:null,corder:shuffle(["needle","tap","food","dig"]),held:null,
+     log:[n>1?`Welcome to the island! ${hs.map(h=>`${B(h.n)} is on <b>${h.tribe}</b> ${h.tribe=="Toka"?"🟡":"🟣"}`).join(", ")}.`:`Welcome to the island, ${B(names[0])}! You're on <b>Toka</b> 🟡.`]};
+  startCamp();simRender();
+}
+
+/* ---------- render + pass screen ---------- */
 function simRender(){
   saveSim();
   app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="panel sim" id="pane"></div>`;
   $("#bk").onclick=()=>{saveSim();home()};
-  ({camp:campView,challenge:chalView,tribal:tribalView,end:endView,fire:fireView})[G.phase]();
+  ({camp:campView,reward:rewardView,challenge:chalView,tribal:tribalView,read:readView,rocks:rocksView,fire4:fire4View,ftc:ftcView,ff:ffView,over:overView})[G.phase]();
   scrollTo(0,0);
 }
-function logBox(){return `<div class="log">${G.log.slice(-4).map(l=>`<p>${l}</p>`).join("")}</div>`}
+function passIn(box,name,why,go){
+  box.innerHTML=`<div class="pass"><div style="font-size:64px">📱</div><h3>Pass the phone to<br><span style="font-size:34px">${esc(name)}</span></h3>
+   <p style="font-weight:700">${why}</p><button class="go" id="pgo">I'm ${esc(name)}, let's go!</button></div>`;
+  $("#pgo").onclick=go;
+}
+const needPass=h=>multi()&&G.held!==h.id;
+function passScreen(h,why){passIn($("#pane"),h.n,why,()=>{G.held=h.id;simRender()})}
+const curH=()=>G.q&&G.q.length?G.P.find(p=>p.h&&p.id===G.q[0]):null;
+function hud(h){return `<div class="hud"><span class="pill">📅 Day ${G.day}</span>${h?`${multi()?`<span class="pill">🧑 ${esc(h.n)}</span>`:""}<span class="pill" style="background:${TRIBES[G.merged?"Tovuto":h.tribe]};color:#fff">${G.merged?"Tovuto (merged)":h.tribe}</span>
+ <span class="pill">⚡ ${Math.round(h.energy)}</span><span class="pill">🗿 Idols ${h.idol}</span><span class="pill">🏅 Wins ${h.wins}</span>`:""}<span class="pill">👥 ${alive().length} left</span></div>`}
+function logBox(extra){const L=G.log.slice(-4).concat(extra||[]);return L.length?`<div class="log">${L.map(l=>`<p>${l}</p>`).join("")}</div>`:""}
+function danger(h){
+  const T=campOf(h).filter(p=>!p.h);if(!T.length)return "🟠 Medium";
+  const avg=T.reduce((s,p)=>s+R(p,h),0)/T.length,al=T.filter(p=>isAlly(p,h)).length/T.length,gun=T.filter(p=>p.plan&&p.plan.round===G.round&&p.plan.t===h.n).length;
+  const d=h.threat*.6+(60-avg)*.8-al*40+gun*12;return d>25?"🔴 High":d>5?"🟠 Medium":"🟢 Low"}
+
+/* ---------- camp ---------- */
+function startCamp(){G.phase="camp";G.q=HA().map(h=>h.id);HA().forEach(h=>{h.acts=2;h.log=[]})}
 function campView(){
-  const M=mates();
-  $("#pane").innerHTML=hud()+`<h3>🏕️ Camp life: ${G.actsLeft} action${G.actsLeft==1?"":"s"} left</h3>${logBox()}
+  const h=curH();if(!h)return toChallenge();
+  ME=h;if(needPass(h))return passScreen(h,"It's your turn at camp. No peeking, everybody else! 👀");
+  const key=G.round+":"+h.id;
+  if(G.apr!==key){G.apr=key;saveSim();if(h.acts==2&&mates(h).length>=2&&Math.random()<.45)return approachView(h)}
+  const M=mates(h),others=campOf(h).filter(p=>p.h);
+  $("#pane").innerHTML=hud(h)+`<h3>🏕️ ${multi()?esc(h.n)+": ":""}${h.acts} camp action${h.acts==1?"":"s"} left</h3>${logBox(h.log.slice(-3))}
    <div class="acts">
     <button class="act" data-a="bond"><b>🤝 Bond</b><small>Hang out with someone. They'll like you more.</small></button>
     <button class="act" data-a="strat"><b>🧠 Strategize</b><small>Ask someone to be your ally (needs ❤️❤️❤️).</small></button>
-    <button class="act" data-a="idol"><b>🗿 Idol hunt</b><small>Sneak off to search. Risky if spotted!</small></button>
+    <button class="act" data-a="pitch"><b>🗣️ Pitch a name</b><small>Pull someone aside and pick a target for tonight.</small></button>
+    <button class="act" data-a="idol"><b>🗿 Idol hunt</b><small>Sneak off to search. Risky if spotted!${h.idolClue?" <b>You have a clue!</b>":""}</small></button>
     <button class="act" data-a="work"><b>🪵 Work at camp</b><small>Everyone appreciates it a little.</small></button>
     <button class="act" data-a="rest"><b>😴 Rest</b><small>Get energy back for the challenge.</small></button>
    </div>
    <h3 style="margin-top:14px">Your ${G.merged?"tribe":"tribemates"}</h3>
-   <div class="people">${M.map(p=>`<div class="who${p.ally?" ally":""}">${esc(p.n)}${p.ally?" 🤝":""}<small class="hearts">${hearts(p.rel)}</small></div>`).join("")}</div>`;
-  $("#pane").querySelectorAll(".act").forEach(b=>b.onclick=()=>doAct(b.dataset.a));
+   <div class="people">${M.map(p=>`<div class="who${isAlly(p,h)?" ally":""}">${esc(p.n)}${isAlly(p,h)?" 🤝":""}<small class="hearts">${hearts(R(p,h))}</small></div>`).join("")}
+   ${others.map(p=>`<div class="who" style="background:#e7f6dc">🧑 ${esc(p.n)}<small>Real player: talk in person!</small></div>`).join("")}</div>`;
+  $("#pane").querySelectorAll(".act").forEach(b=>b.onclick=()=>doAct(h,b.dataset.a));
 }
-function choosePerson(title,cb){
-  const M=mates();
-  $("#pane").innerHTML=hud()+`<h3>${title}</h3><div class="people">${M.map((p,i)=>`<button class="who${p.ally?" ally":""}" data-i="${G.P.indexOf(p)}">${esc(p.n)}${p.ally?" 🤝":""}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div><div class="row"><button id="cx">Cancel</button></div>`;
-  $("#pane").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>cb(G.P[+b.dataset.i]));$("#cx").onclick=simRender;
+function choosePerson(h,title,list,cb,back){
+  $("#pane").innerHTML=hud(h)+`<h3>${title}</h3><div class="people">${list.map(p=>`<button class="who${isAlly(p,h)?" ally":""}" data-n="${esc(p.n)}">${p.h?"🧑 ":""}${esc(p.n)}${isAlly(p,h)?" 🤝":""}<small class="hearts">${p.h?"Real player":hearts(R(p,h))}</small></button>`).join("")}</div><div class="row"><button id="cx">${back?"Back":"Cancel"}</button></div>`;
+  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>cb(byN(b.dataset.n)));$("#cx").onclick=back||simRender;
 }
-function useAct(msg){G.log.push(msg);G.actsLeft--;if(Math.random()<.35){const M=mates();if(M.length>1){const [a,b]=shuffle(M);G.log.push(pick(FLAVOR).replace("{a}",esc(a.n)).replace("{b}",esc(b.n)))}}
-  if(G.actsLeft<=0){G.phase="challenge"}simRender()}
-function doAct(a){
-  if(a=="bond")return choosePerson("🤝 Who do you want to hang out with?",p=>{const g=Math.round(rnd(10,20));p.rel=clamp(p.rel+g,0,100);useAct(`You spent time with <b>${esc(p.n)}</b>. ${pick(["You talked about home.","You laughed about the rain.","You looked for crabs together.","You shared your rice."])} (+${g} ❤)`)});
-  if(a=="strat")return choosePerson("🧠 Who do you want as an ally?",p=>{
-    if(p.ally)return useAct(`You and <b>${esc(p.n)}</b> confirmed your plan. You're solid. 🤝`);
-    if(p.rel>=60){p.ally=1;p.rel=clamp(p.rel+5,0,100);useAct(`<b>${esc(p.n)}</b> shook your hand. You have a new ally! 🤝`)}
-    else{p.rel=clamp(p.rel+4,0,100);useAct(`<b>${esc(p.n)}</b> isn't ready to commit yet. Bond more first. (+4 ❤)`)}});
-  if(a=="idol"){const found=G.idol<2&&Math.random()<.28;if(found){G.idol++;G.threat+=5}
-    const seen=Math.random()<.3;if(seen){const p=pick(mates());if(p)p.rel=clamp(p.rel-8,0,100)}
-    G.energy=clamp(G.energy-8,0,100);
-    return useAct(found?`🗿 <b>You found a Hidden Immunity Idol!</b> Keep it secret…`:`You searched every tree root. Nothing this time.`+(seen?" And someone saw you sneaking around 👀 (−❤)":""))}
-  if(a=="work"){mates().forEach(p=>p.rel=clamp(p.rel+4,0,100));G.energy=clamp(G.energy-6,0,100);return useAct("You hauled water and chopped firewood. The tribe noticed! (+4 ❤ everyone)")}
-  if(a=="rest"){G.energy=clamp(G.energy+30,0,100);return useAct("You napped in the shelter. ⚡ +30 energy")}
+function useAct(h,msg){h.log.push(msg);h.acts--;
+  if(Math.random()<.35){const M=mates(h);if(M.length>1){const [a,b]=shuffle(M);G.log.push(pick(FLAVOR).replace("{a}",esc(a.n)).replace("{b}",esc(b.n)))}}
+  if(h.acts<=0){G.q.shift();saveSim();
+    $("#pane").innerHTML=hud(h)+`<h3>🌙 That's camp for today${multi()?", "+esc(h.n):""}</h3><div class="log">${h.log.slice(-3).map(l=>`<p>${l}</p>`).join("")}</div>${logBox()}
+     <button class="go" id="dn">${multi()&&G.q.length?"Done! Hide my screen 🙈":"⚔️ Head to the challenge"}</button>`;
+    $("#dn").onclick=()=>{if(multi())G.held=null;simRender()};return}
+  simRender()}
+function doAct(h,a){
+  const M=mates(h);
+  if(a=="bond")return choosePerson(h,"🤝 Who do you want to hang out with?",M,p=>{const g=Math.round(rnd(10,20));addR(p,h,g);useAct(h,`You spent time with ${B(p.n)}. ${pick(["You talked about home.","You laughed about the rain.","You looked for crabs together.","You shared your rice."])} (+${g} ❤)`)});
+  if(a=="strat")return choosePerson(h,"🧠 Who do you want as an ally?",M,p=>{
+    if(isAlly(p,h))return useAct(h,`You and ${B(p.n)} confirmed your plan. You're solid. 🤝`);
+    if(R(p,h)>=60){p.a[h.id]=1;addR(p,h,5);useAct(h,`${B(p.n)} shook your hand. You have a new ally! 🤝`)}
+    else{addR(p,h,4);useAct(h,`${B(p.n)} isn't ready to commit yet. Bond more first. (+4 ❤)`)}});
+  if(a=="pitch")return pitchFlow(h);
+  if(a=="idol"){const found=h.idol<2&&Math.random()<(h.idolClue?.8:.28);h.idolClue=0;if(found){h.idol++;h.threat+=5}
+    const seen=Math.random()<.3;if(seen){const p=pick(M);if(p)addR(p,h,-8)}
+    h.energy=clamp(h.energy-8,0,100);
+    return useAct(h,found?`🗿 <b>You found a Hidden Immunity Idol!</b> Keep it secret… You can play it on yourself or someone else.`:`You searched every tree root. Nothing this time.`+(seen?" And someone saw you sneaking around 👀 (−❤)":""))}
+  if(a=="work"){M.forEach(p=>addR(p,h,4));h.energy=clamp(h.energy-6,0,100);return useAct(h,"You hauled water and chopped firewood. The tribe noticed! (+4 ❤ everyone)")}
+  if(a=="rest"){h.energy=clamp(h.energy+30,0,100);return useAct(h,"You napped in the shelter. ⚡ +30 energy")}
 }
-/* ---- challenge mini-game: stop the needle in the green, 3 tries ---- */
-function chalView(){
-  if(G.merged&&alive().length==4){
-    $("#pane").innerHTML=hud()+`<h3>🗿 Final Immunity: SIMMOTION</h3><p style="font-weight:700;margin-top:0">The legendary final challenge! Win, and you pick who sits next to you in the final three.</p><div id="smBox"></div>`;
-    simmotion($("#smBox"),alive().filter(p=>!p.you),(won,info)=>{
-      G.energy=clamp(G.energy-12,0,100);
-      if(won){G.wins++;G.threat+=10;G.immune=you().n;G.log=[`🏆 <b>YOU WON SIMMOTION!</b> Final immunity is yours!`]}
-      else{const st=info.field.filter(o=>!o.out);const w=st.length?pick(st):info.field.slice().sort((a,b)=>b.at-a.at)[0];G.immune=w.n;G.log=[`<b>${esc(w.n)}</b> outlasted everyone at Simmotion and won final immunity.`]}
-      G.phase="tribal";G.tStep="pre";simRender()});
-    return;
-  }
-  const indiv=G.merged;
-  $("#pane").innerHTML=hud()+`<h3>${indiv?"🏆 Individual Immunity":"🏁 Tribe Immunity Challenge"}</h3>
-   <p style="font-weight:700;margin-top:0">${indiv?"Win and you're safe tonight. Everyone else is fair game.":"Help your tribe win or you're going to Tribal Council."} Tap <b>STOP</b> when the marker is in the bright green. 3 tries!</p>
-   <div class="mini"><div class="track" id="trk"><div class="zone" id="z"></div><div class="zone core" id="zc"></div><div class="needle" id="nd"></div></div>
-   <p style="font-weight:900" id="ms">Try 1 of 3</p><button class="tap" id="tap">STOP!</button></div>`;
-  const W=G.merged?14:18, z=rnd(15,85-W);$("#z").style.cssText=`left:${z-6}%;width:${W+12}%`;$("#zc").style.cssText=`left:${z}%;width:${W}%`;
-  let pos=0,dir=1,tries=0,score=0,run=true,last=performance.now();const speed=55+G.round*4+(100-G.energy)*.4;
-  const step=t=>{if(!run)return;const dt=(t-last)/1000;last=t;pos+=dir*speed*dt;if(pos>98){pos=98;dir=-1}if(pos<0){pos=0;dir=1}const n=$("#nd");if(n)n.style.left=pos+"%";requestAnimationFrame(step)};requestAnimationFrame(step);
-  $("#tap").onclick=()=>{const c=z+W/2,d=Math.abs(pos+1-c);const s=d<=W/2?100-d*3:d<=W/2+6?55-(d-W/2)*5:clamp(30-d,0,30);score+=s;tries++;
-    $("#ms").textContent=s>=85?`🔥 Perfect! (${Math.round(s)})`:s>=50?`👍 Good (${Math.round(s)})`:`😬 Missed (${Math.round(s)})`;
-    if(tries>=3){run=false;$("#tap").disabled=true;setTimeout(()=>finishChal(score/3),900)}};
-}
-function finishChal(perf){
-  const y=you();G.energy=clamp(G.energy-12,0,100);
-  if(!G.merged){
-    const my=alive().filter(p=>p.tribe==y.tribe&&!p.you), th=alive().filter(p=>p.tribe!=y.tribe);
-    const mine=(my.reduce((s,p)=>s+p.str,0)+perf*1.4)/(my.length+1.4)+rnd(-12,12), theirs=th.reduce((s,p)=>s+p.str,0)/th.length+rnd(-12,12)-(th.length<my.length+1?4:0);
-    if(mine>=theirs){G.log=[`🎉 <b>${y.tribe} wins immunity!</b> ${perf>70?"You were a big help.":"Phew!"}`];if(perf>70)my.forEach(p=>p.rel=clamp(p.rel+3,0,100));otherTribal(th);return}
-    G.log=[`💔 ${y.tribe} lost. ${perf<40?"Your tribe noticed you struggled…":"It was close!"} Tonight: Tribal Council.`];if(perf<40)my.forEach(p=>p.rel=clamp(p.rel-3,0,100));
-    G.immune=null;G.phase="tribal";G.tStep="pre";return simRender();
-  }
-  const others=alive().filter(p=>!p.you).map(p=>({p,s:p.str*.7+rnd(0,40)}));const top=others.sort((a,b)=>b.s-a.s)[0];
-  const mine=perf*.8+G.energy*.15+rnd(0,15);
-  if(mine>=top.s){G.wins++;G.threat+=10;G.immune=y.n;G.log=[`🏅 <b>YOU WON INDIVIDUAL IMMUNITY!</b> The necklace is yours tonight.`]}
-  else{G.immune=top.p.n;top.p.threat+=8;G.log=[`<b>${esc(top.p.n)}</b> won immunity. You're vulnerable tonight…`]}
-  G.phase="tribal";G.tStep="pre";simRender();
-}
-function otherTribal(th){
-  const out=pick(th.slice().sort((a,b)=>a.str-b.str).slice(0,3));elim(out,false);
-  G.log.push(`The other tribe voted out <b>${esc(out.n)}</b>.`);nextRound();
-}
-function elim(p,mine){p.alive=0;G.out.push(p.n);if(G.merged)G.jury.push(p.n)}
-function nextRound(){
-  G.round++;G.day+=2;G.actsLeft=2;G.energy=clamp(G.energy+8,0,100);G.immune=null;
-  if(!G.merged&&alive().length<=10){G.merged=1;alive().forEach(p=>p.tribe="Tovuto");G.log.push(`🎊 <b>MERGE!</b> Everyone is now on <b>Tovuto</b> 🔵. From here on, it's every castaway for themselves, and everyone voted out joins the jury.`)}
-  const n=alive().length;
-  if(n<=3){G.phase="end";G.endStep="ftc"}else if(n==4&&G.merged){G.phase="challenge";G.final4=1}else G.phase="camp";
-  simRender();
-}
-/* ---- tribal council ---- */
-function eligible(){return alive().filter(p=>G.merged||p.tribe==you().tribe)}
-function tribalView(){
-  const T=eligible(),y=you(),targets=T.filter(p=>!p.you&&p.n!==G.immune);
-  if(G.final4&&G.tStep=="pre"&&alive().length==4)return fireSetup();
-  const coin=G.merged&&!G.coinDone&&alive().length<=8&&alive().length>=6;
-  $("#pane").innerHTML=hud()+`<h3>🔥 Tribal Council</h3>${logBox()}
-   <p style="font-weight:800">${G.immune?`🏅 Immune: <b>${esc(G.immune)}</b>. `:""}Your danger level: ${danger()}</p>
-   <h3>Who are you voting for?</h3><div class="vote">${targets.map(p=>`<button class="who${p.ally?" ally":""}" data-n="${esc(p.n)}">✍️ ${esc(p.n)}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div>
-   ${G.idol&&G.immune!==y.n?`<label style="display:block;margin-top:12px;font-weight:900"><input type="checkbox" id="pi"> 🗿 Play my Hidden Immunity Idol tonight</label>`:""}
-   ${coin&&G.immune!==y.n?`<div class="log" style="margin-top:12px"><b>🪙 Jeff brings out the coin.</b> Flip it instead of voting? Call it right: you're safe, get an idol, and add $1 million to the prize. Wrong: you're out!<div class="row"><button class="p" id="flip">🔥 Flip the coin!</button></div></div>`:""}`;
-  if(coin)G.coinDone=1;
-  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>readVotes(b.dataset.n,$("#pi")&&$("#pi").checked));
-  if($("#flip"))$("#flip").onclick=coinFlip;
-}
-function danger(){const y=you(),T=eligible().filter(p=>!p.you);const avg=T.reduce((s,p)=>s+p.rel,0)/T.length,al=T.filter(p=>p.ally).length/T.length;
-  const d=G.threat*.6+(60-avg)*.8-al*40;return d>25?"🔴 High":d>5?"🟠 Medium":"🟢 Low"}
-function coinFlip(){
-  const call=pick(["fire","water"]),land=Math.random()<.5?call:(call=="fire"?"water":"fire");
-  $("#pane").innerHTML=hud()+`<h3>🪙 The coin flip</h3><div class="mini"><p style="font-weight:900">You call… <b>${call.toUpperCase()}</b> ${call=="fire"?"🔥":"🌊"}</p><div class="parch" style="font-size:44px" id="cn">🪙</div></div>`;
-  let k=0;const sp=setInterval(()=>{$("#cn").textContent=k++%2?"🔥":"🌊"},120);
-  setTimeout(()=>{clearInterval(sp);$("#cn").textContent=land=="fire"?"🔥 FIRE":"🌊 WATER";
-    if(land==call){G.idol++;G.bonus+=1000000;G.threat+=8;G.log=[`🪙 <b>It landed ${land}!</b> You're safe, you got an idol, and the prize is now $${(1+G.bonus/1e6)} million!`];
-      setTimeout(()=>{const T=eligible().filter(p=>!p.you&&p.n!==G.immune);const out=pick(T.sort((a,b)=>a.threat-b.threat).slice(0,3));elim(out);G.log.push(`With the vote canceled, the tribe picked <b>${esc(out.n)}</b> to go home.`);nextRound()},1600)}
-    else{G.log=[`🪙 It landed ${land}… the coin has spoken.`];setTimeout(()=>loseGame("the coin flip"),1600)}},1800);
-}
-function readVotes(myPick,playIdol){
-  const y=you(),T=eligible(),voters=T.filter(p=>p.alive);
-  const cand=T.filter(p=>p.n!==G.immune);
-  const weight=(v,c)=>{if(c===v)return -1e9;let w=rnd(0,25)+(c.you?G.threat*.5+(G.merged?G.P.filter(q=>q.ally&&q.alive).length*4:0):c.threat)*.7;if(c.you)w+=(54-v.rel)*.9-(v.ally?50:0)-(G.round<=2?8:0)+(G.merged?10:0);if(v.ally&&c.n===myPick)w+=45;if(c.ally&&!v.you)w+=6;return w};
-  const others=voters.filter(v=>!v.you&&!v.ally);const sum={};
-  others.forEach(v=>cand.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+weight(v,c)}));
-  let plan=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])[0];if(!plan)plan=pick(cand.filter(c=>!c.you&&c.n!==myPick).concat(cand.filter(c=>!c.you))).n;
-  const votes=[];voters.forEach(v=>{let t;
-    if(v.you)t=myPick;else if(v.ally&&Math.random()<.85)t=(myPick===v.n?plan:myPick);
-    else{t=Math.random()<.65&&plan!==v.n?plan:cand.filter(c=>c!==v).map(c=>[c.n,weight(v,c)]).sort((a,b)=>b[1]-a[1])[0][0]}
-    if(t===v.n)t=cand.find(c=>c!==v).n;votes.push(t)});
-  if(playIdol){G.idol--;G.idolsPlayed++}
-  const tally={};votes.forEach(t=>{if(!(playIdol&&t===y.n))tally[t]=(tally[t]||0)+1});
-  let max=Math.max(...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]==max),rocks=false;
-  if(top.length>1){rocks=true}
-  const out=top.length>1?pick(top):top[0];
-  const shown=shuffle(votes);let i=0;
-  $("#pane").innerHTML=hud()+`<h3>🗳️ I'll read the votes…</h3>${playIdol?`<div class="log">🗿 You played your idol! Any votes for <b>${esc(y.n)}</b> will not count.</div>`:""}<div id="vs"></div><div id="vr"></div>`;
-  const tick=setInterval(()=>{if(i<shown.length){const t=shown[i++];$("#vs").insertAdjacentHTML("beforeend",`<div class="parch">${esc(t)}${playIdol&&t===y.n?" ❌ <small>(doesn't count)</small>":""}</div>`);return}
-    clearInterval(tick);
-    if(rocks)$("#vr").insertAdjacentHTML("beforeend",`<div class="log">It's a tie! The tied players draw rocks… 🪨</div>`);
-    const outP=G.P.find(p=>p.n===out);
-    if(outP.you){setTimeout(()=>loseGame("the vote"),1200);return}
-    const myVoters=votes.filter(t=>t===y.n).length;
-    if(myVoters&&!playIdol)voters.forEach((v,k)=>{});
-    if(G.merged)G.votedAgainst[out]=(myPick===out);
-    if(myVoters)G.threat=Math.max(0,G.threat-2);
-    elim(outP);G.log=[`The tribe has spoken: <b>${esc(out)}</b> is out.${G.merged?" They join the jury ⚖️":""}${myVoters?` (${myVoters} vote${myVoters>1?"s":""} had your name… 👀)`:""}`];
-    if(outP.ally)G.log.push("You lost an ally. 💔");
-    $("#vr").insertAdjacentHTML("beforeend",`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`);
-    $("#nx").onclick=nextRound;saveSim()},700);
-}
-/* ---- final 4: fire-making ---- */
-function fireSetup(){
-  const y=you(),A=alive();
-  if(G.immune===y.n){
-    $("#pane").innerHTML=hud()+`<h3>🔥 Final Four</h3><p style="font-weight:800">You won the last immunity! Pick ONE person to sit beside you in the final three. The other two make fire.</p>
-     <div class="vote">${A.filter(p=>!p.you).map(p=>`<button class="who" data-n="${esc(p.n)}">${esc(p.n)}<small class="hearts">${hearts(p.rel)}</small></button>`).join("")}</div>`;
-    $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const keep=G.P.find(p=>p.n===b.dataset.n);keep.rel=clamp(keep.rel+10,0,100);
-      const pair=A.filter(p=>!p.you&&p!==keep);const loser=pick(pair);elim(loser);G.log=[`<b>${esc(pair.find(p=>p!==loser).n)}</b> built fire first! <b>${esc(loser.n)}</b> is out.`];nextRound()});
-    return;
-  }
-  const imm=G.P.find(p=>p.n===G.immune);const sendYou=Math.random()<.55;
-  if(sendYou){G.phase="fire";G.log=[`<b>${esc(imm.n)}</b> won immunity and sent YOU to fire-making! 🔥`];return simRender()}
-  const others=A.filter(p=>!p.you&&p!==imm);const loser=pick(others);elim(loser);
-  G.log=[`<b>${esc(imm.n)}</b> won immunity and chose you for the final three! <b>${esc(loser.n)}</b> lost at fire-making.`];nextRound();
-}
-function fireView(){
-  const opp=alive().find(p=>!p.you&&p.n!==G.immune);
-  $("#pane").innerHTML=hud()+`<h3>🔥 Fire-making vs. ${esc(opp.n)}</h3>${logBox()}<p style="font-weight:700">Tap <b>STRIKE</b> as fast as you can! Fill your flame before ${esc(opp.n)} does.</p>
-   <div class="mini"><p style="font-weight:900">You</p><div class="track"><div class="zone core" id="me" style="left:0;width:0"></div></div>
-   <p style="font-weight:900">${esc(opp.n)}</p><div class="track"><div class="zone" id="op" style="left:0;width:0"></div></div><button class="tap" id="tap">🔥 STRIKE!</button></div>`;
-  let me=0,op=0,done=false;const rate=rnd(9,14);
-  const t=setInterval(()=>{op+=rate*.1*rnd(.6,1.4);$("#op").style.width=Math.min(op,100)+"%";if(op>=100)end(false)},100);
-  $("#tap").onclick=()=>{me+=rnd(3,4.6);$("#me").style.width=Math.min(me,100)+"%";if(me>=100)end(true)};
-  function end(win){if(done)return;done=true;clearInterval(t);$("#tap").disabled=true;
-    setTimeout(()=>{if(win){G.wins++;G.fireWin=1;elim(opp);G.log=[`🔥🔥 <b>YOU MADE FIRE!</b> ${esc(opp.n)} is out, and the jury was impressed.`];G.phase="camp";nextRound()}else loseGame("fire-making")},900)}
-}
-/* ---- endings ---- */
-function loseGame(how){
-  const place=alive().length;const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(!rec.bestPlace||place<rec.bestPlace)rec.bestPlace=place;LS.set("surv51_simrec",rec);
-  LS.set("surv51_sim",null);
-  $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">🕯️</div><h3>${esc(you().n)}, the tribe has spoken.</h3>
-   <p style="font-weight:800">You were eliminated by ${how} on Day ${G.day}, finishing <b>${ordinal(place)}</b> out of 16.</p>
-   <p style="font-weight:700">${place<=8?"You made the jury! That's a strong game.":"Every great player learns from an early exit. Bond more and build allies sooner!"}</p>
-   <div class="row"><button class="p" id="again">🌴 Play again</button><button id="hm">Menu</button></div></div>`;
-  $("#again").onclick=()=>newGame(you().n);$("#hm").onclick=home;
-}
-function endView(){
-  const y=you(),F=alive(),jurors=G.jury.map(n=>G.P.find(p=>p.n===n));
-  const resume=p=>p.you?(G.wins*8+G.idolsPlayed*6+G.P.filter(q=>q.ally).length*3+(G.fireWin?10:0)+(G.bonus?6:0)):p.threat*.6+rnd(0,15);
-  $("#pane").innerHTML=hud()+`<h3>⚖️ Final Tribal Council</h3><p style="font-weight:800">Final three: ${F.map(p=>"<b>"+esc(p.n)+"</b>").join(", ")}. The jury of ${jurors.length} will now vote for the Sole Survivor.</p>
-   <p style="font-weight:700">Make your final speech. What will you tell the jury?</p>
-   <div class="acts"><button class="act" data-s="social"><b>❤️ My relationships</b><small>"I connected with every one of you."</small></button>
-    <button class="act" data-s="strategy"><b>🧠 My strategy</b><small>"I planned every vote."</small></button>
-    <button class="act" data-s="comp"><b>💪 My challenge wins</b><small>"I fought for my spot."</small></button></div>`;
-  $("#pane").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
-    const s=b.dataset.s,boost=s=="social"?avgJuryRel(jurors)*.25:s=="strategy"?G.P.filter(q=>q.ally).length*4+G.idolsPlayed*4:G.wins*6+(G.fireWin?8:0);
-    const votes=jurors.map(j=>{const sc=F.map(f=>{let v=resume(f)+rnd(0,20);if(f.you){v+=j.rel*.5+boost;if(G.votedAgainst[j.n])v-=12}else v+=rnd(20,45);return [f.n,v]}).sort((a,b)=>b[1]-a[1]);return sc[0][0]});
-    showFinal(votes);
+
+/* ---------- conversations: you pitch a name / someone pitches to you ---------- */
+const bubble=(who,text,me)=>`<div class="bub${me?" me":""}"><b>${esc(who)}</b>${text}</div>`;
+const ANGLES=[["💪","is going to win every challenge after the merge.","str"],["🧠","is secretly running this whole game.","threat"],["😴","never helps around camp.","lazy"],["🐍","has been lying to people.","snake"]];
+function pitchFlow(h){
+  const M=mates(h);
+  choosePerson(h,"🗣️ Who do you want to talk to?",M,L=>{
+    const T=campOf(h).filter(p=>p!==L);
+    choosePerson(h,`🗣️ Whose name do you pitch to ${esc(L.n)}?`,T,t=>{
+      $("#pane").innerHTML=hud(h)+`<h3>🗣️ Pitching ${esc(t.n)} to ${esc(L.n)}</h3><p style="font-weight:800;margin-top:0">How do you sell it?</p>
+       <div class="acts">${ANGLES.map((a,i)=>`<button class="act" data-g="${i}"><b>${a[0]}</b><small>"${esc(t.n)} ${a[1]}"</small></button>`).join("")}</div><div class="row"><button id="cx">Cancel</button></div>`;
+      $("#cx").onclick=simRender;
+      $("#pane").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+        const g=ANGLES[+b.dataset.g];let ch=.25+(R(L,h)-50)/80+(isAlly(L,h)?.3:0);
+        if(g[2]=="str")ch+=t.h?(t.wins>=1?.2:-.05):(t.str>65?.2:-.1);
+        if(g[2]=="threat")ch+=t.threat>18?.2:-.05;
+        if(g[2]=="lazy")ch+=rnd(-.15,.15);
+        if(g[2]=="snake")ch+=t.h?.05:(R(t,h)<45?.15:-.05);
+        if(t.h)ch+=0.05;else if(isAlly(t,h))ch-=.1;
+        const ok=Math.random()<clamp(ch,.08,.92);let msg;
+        if(ok){L.plan={t:t.n,round:G.round,by:h.n};addR(L,h,2);
+          msg=bubble(h.n,`"${esc(t.n)} ${g[1]} I think it's time."`,1)+bubble(L.n,pick([`"Honestly? I was thinking the same thing. I'm in."`,`"Okay… yeah. ${esc(t.n)} has to go. Let's do it."`,`"You might be right. Count me in tonight."`]));
+          useActLater(h,`🗣️ ${B(L.n)} agreed to vote ${B(t.n)} if you go to Tribal tonight.`,msg)}
+        else{addR(L,h,-4);let leak="";if(!t.h&&Math.random()<.3){addR(t,h,-10);leak=` …and it got back to ${B(t.n)} 😬 (−10 ❤)`}
+          msg=bubble(h.n,`"${esc(t.n)} ${g[1]} I think it's time."`,1)+bubble(L.n,pick([`"Hmm. I don't know. ${esc(t.n)} has been good to me."`,`"Whoa. That's a big move. I'm not ready for that."`,`"Why are you coming after ${esc(t.n)}? That's kind of sus."`]));
+          useActLater(h,`🗣️ ${B(L.n)} didn't go for your pitch (−4 ❤).${leak}`,msg)}
+      });
+    },()=>pitchFlow(h));
   });
 }
-const avgJuryRel=J=>J.length?J.reduce((s,j)=>s+j.rel,0)/J.length:50;
+function useActLater(h,logMsg,scene){
+  $("#pane").innerHTML=hud(h)+`<h3>🗣️ The conversation</h3><div class="convo">${scene}</div><div class="log">${logMsg}</div><div class="row"><button class="p" id="ok">Back to camp</button></div>`;
+  $("#ok").onclick=()=>useAct(h,logMsg);
+}
+function approachView(h){
+  const M=mates(h).sort((a,b)=>R(b,h)-R(a,h)),P=pick(M.slice(0,3));
+  const pool=campOf(h).filter(p=>p!==P),allyT=pool.filter(p=>isAlly(p,h)),T=allyT.length&&Math.random()<.3?pick(allyT):pick(pool);
+  const where=pick(["by the water well","on the beach","while collecting firewood","behind the shelter","on a \"walk\" to the tree mail"]);
+  const done=(msg,scene)=>{h.log.push(msg);$("#pane").innerHTML=hud(h)+`<h3>🗣️ ${esc(P.n)} pulled you aside</h3><div class="convo">${scene}</div><div class="log">${msg}</div><div class="row"><button class="p" id="ok">Back to camp</button></div>`;$("#ok").onclick=simRender};
+  const open=bubble(P.n,`"Between us… I think we vote out ${T===h?"":esc(T.n)}${T===h?"…":""} tonight. You in?"`);
+  $("#pane").innerHTML=hud(h)+`<h3>🗣️ Psst! ${esc(P.n)} pulls you aside ${where}</h3><div class="convo">${open}</div>
+   ${isAlly(T,h)?`<p style="font-weight:800;color:var(--ember)">😳 That's YOUR ally!</p>`:""}
+   <div class="acts">
+    <button class="act" data-c="in"><b>🤝 "I'm in."</b><small>${esc(P.n)} will like you more, but they'll expect your vote.</small></button>
+    <button class="act" data-c="ctr"><b>🔀 "What about someone else?"</b><small>Counter-pitch a different name.</small></button>
+    <button class="act" data-c="no"><b>🙅 "No way."</b><small>Protect ${esc(T.n)}. ${esc(P.n)} won't love it.</small></button>
+    ${T.h?"":`<button class="act" data-c="tell"><b>🤫 Warn ${esc(T.n)}</b><small>${esc(T.n)} will owe you one… if ${esc(P.n)} doesn't find out.</small></button>`}
+   </div>`;
+  $("#pane").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;
+    if(c=="in"){P.plan={t:T.n,round:G.round};addR(P,h,8);h.promise={by:P.n,t:T.n,round:G.round};
+      done(`🤝 You told ${B(P.n)} you'd vote ${B(T.n)} (+8 ❤). Keep your word if you go to Tribal!`,open+bubble(h.n,`"I'm in. ${esc(T.n)} goes tonight."`,1)+bubble(P.n,`"Perfect. Don't tell anyone."`))}
+    if(c=="no"){P.plan={t:T.n,round:G.round};addR(P,h,-6);if(!T.h)addR(T,h,3);
+      done(`🙅 You shut ${B(P.n)} down (−6 ❤). They might still vote ${B(T.n)}.`,open+bubble(h.n,`"No way. ${esc(T.n)} is good with me."`,1)+bubble(P.n,`"Okay… forget I said anything."`))}
+    if(c=="tell"){addR(T,h,12);P.plan={t:T.n,round:G.round};let caught=Math.random()<.4;if(caught)addR(P,h,-15);
+      done(`🤫 You warned ${B(T.n)} (+12 ❤).${caught?` But ${B(P.n)} saw you two whispering 😬 (−15 ❤)`:""}`,open+bubble(h.n,`(later, to ${esc(T.n)}) "Heads up… your name is out there."`,1)+bubble(T.n,`"Thank you. I won't forget this."`))}
+    if(c=="ctr")choosePerson(h,`🔀 Who do you pitch to ${esc(P.n)} instead?`,pool.filter(p=>p!==T&&p!==h),X=>{
+      const ok=isAlly(P,h)||(R(P,h)>=55&&Math.random()<.7)||Math.random()<.2;
+      if(ok){P.plan={t:X.n,round:G.round};addR(P,h,2);h.promise={by:P.n,t:X.n,round:G.round};
+        done(`🔀 ${B(P.n)} switched to ${B(X.n)}! Now you owe them that vote.`,open+bubble(h.n,`"What about ${esc(X.n)} instead?"`,1)+bubble(P.n,`"…Ooh. Yeah. That's actually smarter."`))}
+      else{P.plan={t:T.n,round:G.round};addR(P,h,-3);
+        done(`🔀 ${B(P.n)} wasn't convinced (−3 ❤). They're still on ${B(T.n)}.`,open+bubble(h.n,`"What about ${esc(X.n)} instead?"`,1)+bubble(P.n,`"Nah. I'm sticking with ${esc(T.n)}."`))}
+    },()=>approachView(h));
+  });
+}
+
+/* ---------- challenges in the game ---------- */
+function toChallenge(){
+  const final=G.merged&&alive().length==4;
+  G.ctype=final?"simmotion":G.corder[(G.round-1)%G.corder.length];G.perf={};G.smo={};
+  G.q=HA().map(h=>h.id);
+  G.phase=(!final&&HA().length>=2&&G.round%3==2&&G.rewardDone!==G.round)?"reward":"challenge";
+  simRender();
+}
+function rewardView(){
+  const P=HA();
+  $("#pane").innerHTML=hud()+`<h3>🎁 Reward Challenge: Who Knows Who?</h3><p style="font-weight:700;margin-top:0">Each player secretly answers a question about themselves. Everyone else guesses! Most points wins <b>⚡ +30 energy and a secret idol clue</b>.</p><button class="go" id="st">Let's play!</button>`;
+  $("#st").onclick=()=>guessGame($("#pane"),P.map(p=>p.n),P.length>=3?P.length:4,sc=>{
+    const top=Math.max(...Object.values(sc)),W=P.filter(p=>sc[p.n]===top);
+    W.forEach(w=>{w.energy=clamp(w.energy+30,0,100);w.idolClue=1});
+    G.log=[`🎁 ${W.map(w=>B(w.n)).join(" & ")} won the reward! (⚡ +30 and an idol clue 🗺️)`];G.rewardDone=G.round;G.held=null;G.phase="challenge";simRender()},
+    ()=>{G.rewardDone=G.round;G.phase="challenge";G.held=null;simRender()});
+}
+function chalView(){
+  const type=G.ctype,C=CH[type],final=type=="simmotion";
+  const h=curH();if(!h)return resolveChal();
+  ME=h;if(needPass(h))return passScreen(h,`Your turn in the ${C.icon} ${C.name} challenge!`);
+  const what=final?"🗿 Final Immunity":G.merged?"🏆 Individual Immunity":"🏁 Tribe Immunity";
+  $("#pane").innerHTML=hud(h)+`<h3>${what}: ${C.icon} ${C.name}</h3><p style="font-weight:700;margin-top:0">${final?"The legendary final challenge! Win, and you pick who sits next to you in the final three. ":G.merged?"Win and you're safe tonight. ":"Help your tribe win or you're going to Tribal Council. "}${C.how}</p><div id="cbox"></div>`;
+  C.play($("#cbox"),{energy:h.energy,round:G.round,merged:G.merged,opps:alive().filter(p=>!p.h)},(perf,info)=>{
+    G.perf[h.id]=perf;if(info)G.smo[h.id]=info;h.energy=clamp(h.energy-12,0,100);G.q.shift();saveSim();
+    $("#cbox").insertAdjacentHTML("beforeend",`<div class="log" style="text-align:center">Your score: <b>${Math.round(perf)}</b> / 100 ${perf>=80?"🔥":perf>=50?"👍":"😬"}</div><div class="row"><button class="p" id="cn">${G.q.length?"Next player ➜":"See who won ➜"}</button></div>`);
+    $("#cn").onclick=simRender;
+  });
+}
+function resolveChal(){
+  const Hs=HA(),pf=h=>G.perf[h.id]||0;
+  if(G.ctype=="simmotion"){
+    const W=Hs.filter(h=>G.smo[h.id]&&G.smo[h.id].won);
+    if(W.length){const w=W.map(h=>[h,pf(h)+rnd(0,10)]).sort((a,b)=>b[1]-a[1])[0][0];w.wins++;w.threat+=10;G.immune=w.n;G.log=[`🏆 ${B(w.n)} WON SIMMOTION! Final immunity!`]}
+    else{const N=alive().filter(p=>!p.h),w=N.length?N.slice().sort((a,b)=>b.str+rnd(0,30)-(a.str+rnd(0,30)))[0]:pick(Hs);w.wins=(w.wins||0)+1;G.immune=w.n;G.log=[`${B(w.n)} outlasted everyone at Simmotion and won final immunity.`]}
+    G.phase="fire4";G.f4=null;return simRender();
+  }
+  if(!G.merged){
+    const sc=t=>{const m=alive().filter(p=>p.tribe==t),hu=m.filter(p=>p.h),np=m.filter(p=>!p.h);return (np.reduce((s,p)=>s+p.str,0)+hu.reduce((s,h)=>s+pf(h)*1.4,0))/(np.length+hu.length*1.4)+rnd(-12,12)+m.length*.8};
+    const a=sc("Toka"),b=sc("Savu"),win=a>=b?"Toka":"Savu",lose=win=="Toka"?"Savu":"Toka";
+    G.log=[`🎉 <b>${win}</b> wins immunity! <b>${lose}</b> is going to Tribal Council.`];
+    Hs.forEach(h=>{const tm=mates(h),p=pf(h);if(h.tribe==win&&p>70){tm.forEach(q=>addR(q,h,3));G.log.push(`${B(h.n)} was a big help for ${win} 💪`)}
+      if(h.tribe==lose&&p<40){tm.forEach(q=>addR(q,h,-3));G.log.push(`${lose} noticed ${B(h.n)} struggled… 😬`)}});
+    G.tribe=lose;G.immune=null;
+    if(!alive().some(p=>p.h&&p.tribe==lose)){const out=pick(alive().filter(p=>p.tribe==lose).sort((x,y)=>x.str-y.str).slice(0,3));elim(out);G.log.push(`${lose} voted out ${B(out.n)}.`);return nextRound()}
+    return startTribal();
+  }
+  const field=alive().map(p=>[p,p.h?pf(p)*.8+p.energy*.15+rnd(0,15):p.str*.7+rnd(0,40)]).sort((a,b)=>b[1]-a[1]);
+  const w=field[0][0];w.wins=(w.wins||0)+1;G.immune=w.n;
+  if(w.h){w.threat+=10;G.log=[`🏅 ${B(w.n)} WON INDIVIDUAL IMMUNITY! The necklace is ${multi()?"theirs":"yours"} tonight.`]}
+  else{w.threat+=8;G.log=[`${B(w.n)} won immunity. ${multi()?"Everyone else is":"You're"} vulnerable tonight…`]}
+  G.tribe=null;startTribal();
+}
+function elim(p){p.alive=0;G.out.push(p.n);if(G.merged){G.jury.push(p.n);if(p.h)p.juror=1}if(p.h)p.place=alive().length+1}
+function nextRound(){
+  G.round++;G.day+=2;G.immune=null;G.votes={};G.f4=null;G.rocks=null;G.read=null;G.tribe=null;
+  HA().forEach(h=>{h.energy=clamp(h.energy+8,0,100)});
+  if(!G.merged&&alive().length<=10){G.merged=1;alive().forEach(p=>p.tribe="Tovuto");G.log.push(`🎊 <b>MERGE!</b> Everyone is now on <b>Tovuto</b> 🔵. It's every castaway for themselves, and everyone voted out from now on joins the jury.`)}
+  if(!HA().length){G.phase=H().some(h=>h.juror)?"ff":"over";G.held=null;return simRender()}
+  const n=alive().length;
+  if(n<=3){G.phase="ftc";G.jv={};G.held=null}else if(n==4&&G.merged)return toChallenge();else startCamp();
+  simRender();
+}
+
+/* ---------- tribal council ---------- */
+function startTribal(){G.phase="tribal";G.votes={};G.read=null;G.q=attendees().filter(p=>p.h).map(p=>p.id);simRender()}
+function tribalView(){
+  const h=curH();if(!h)return readVotes();
+  ME=h;if(needPass(h))return passScreen(h,"Time to vote. Keep it secret! 🤫");
+  const att=attendees(),targets=att.filter(p=>p!==h&&p.n!==G.immune),safeable=att.filter(p=>p.n!==G.immune);
+  const coin=G.merged&&!G.coinDone&&alive().length<=8&&alive().length>=6&&G.immune!==h.n;
+  const prom=h.promise&&h.promise.round===G.round&&targets.some(p=>p.n===h.promise.t)?h.promise:null;
+  $("#pane").innerHTML=hud(h)+`<h3>🔥 Tribal Council${multi()?": "+esc(h.n):""}</h3>${logBox()}
+   <p style="font-weight:800">${G.immune?`🏅 Immune: ${B(G.immune)}. `:""}Your danger level: ${danger(h)}</p>
+   ${prom?`<p style="font-weight:800">🤝 You promised ${B(prom.by)} you'd vote ${B(prom.t)}.</p>`:""}
+   ${h.idol?`<div class="log"><label style="font-weight:900">🗿 Play a Hidden Immunity Idol on:<br><select id="io" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;font:800 16px var(--body)"><option value="">Nobody (keep it)</option>${safeable.map(p=>`<option value="${esc(p.n)}">${p===h?"Myself":esc(p.n)}${isAlly(p,h)?" 🤝":""}</option>`).join("")}</select></label><small style="display:block;margin-top:4px;font-weight:700">Votes against that person won't count.</small></div>`:""}
+   <h3>Who are you voting for?</h3><div class="vote">${targets.map(p=>`<button class="who${isAlly(p,h)?" ally":""}" data-n="${esc(p.n)}">✍️ ${p.h?"🧑 ":""}${esc(p.n)}<small class="hearts">${p.h?"Real player":hearts(R(p,h))}</small></button>`).join("")}</div>
+   ${coin?`<div class="log" style="margin-top:12px"><b>🪙 Jeff brings out the coin.</b> Flip it instead of voting? Call it right: you're safe, get an idol, and add $1 million to the prize. Wrong: you're out!<div class="row"><button class="p" id="flip">🔥 Flip the coin!</button></div></div>`:""}`;
+  if(coin){G.coinDone=1;saveSim()}
+  $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{G.votes[h.id]={pick:b.dataset.n,idolOn:$("#io")?$("#io").value:""};G.q.shift();
+    if(multi()&&G.q.length){$("#pane").innerHTML=`<div class="pass"><div style="font-size:60px">✅</div><h3>Vote locked in!</h3><button class="go" id="ok">Hide my screen</button></div>`;$("#ok").onclick=()=>{G.held=null;simRender()}}else simRender()});
+  if($("#flip"))$("#flip").onclick=()=>coinFlip(h);
+}
+function coinFlip(h){
+  const call=pick(["fire","water"]),land=Math.random()<.5?call:(call=="fire"?"water":"fire");
+  $("#pane").innerHTML=hud(h)+`<h3>🪙 The coin flip</h3><div class="mini"><p style="font-weight:900">${esc(h.n)} calls… <b>${call.toUpperCase()}</b> ${call=="fire"?"🔥":"🌊"}</p><div class="parch" style="font-size:44px" id="cn">🪙</div><div id="vr"></div></div>`;
+  let k=0;const sp=setInterval(()=>{$("#cn").textContent=k++%2?"🔥":"🌊"},120);
+  setTimeout(()=>{clearInterval(sp);$("#cn").textContent=land=="fire"?"🔥 FIRE":"🌊 WATER";G.read={done:1,idols:[],votes:[],top:["-"]};G.phase="read";
+    if(land==call){h.idol++;G.bonus+=1000000;h.threat+=8;const T=attendees().filter(p=>p!==h&&p.n!==G.immune),out=pick(T.sort((a,b)=>a.threat-b.threat).slice(0,3));elim(out);
+      G.log=[`🪙 It landed ${land}! ${B(h.n)} is safe, got an idol, and the prize is now $${1+G.bonus/1e6} million! With the vote canceled, the tribe sent ${B(out.n)} home.`]}
+    else{elim(h);G.log=[`🪙 It landed ${land}… the coin has spoken. ${B(h.n)} is out.`]}
+    $("#vr").innerHTML=`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`;$("#nx").onclick=nextRound;saveSim()},1800);
+}
+function readVotes(){
+  const att=attendees(),cand=att.filter(p=>p.n!==G.immune),V=G.votes||{},hAtt=att.filter(p=>p.h);
+  const pk=h=>V[h.id]&&V[h.id].pick;
+  const idols=[];hAtt.forEach(h=>{const o=V[h.id]&&V[h.id].idolOn;if(o&&h.idol>0){h.idol--;h.idolsPlayed++;h.threat+=5;idols.push({by:h.n,on:o})}});
+  const safe=new Set(idols.map(x=>x.on));
+  const plan=v=>v.plan&&v.plan.round===G.round&&cand.some(c=>c.n===v.plan.t&&c!==v)?v.plan.t:null;
+  const W=(v,c)=>{if(c===v)return -1e9;let w=rnd(0,25)+c.threat*.7;
+    if(c.h)w+=(54-R(v,c))*.9-(isAlly(v,c)?50:0)-(G.round<=2?8:0)+(G.merged?10+G.P.filter(q=>q.alive&&isAlly(q,c)).length*2.5:0);
+    if(!c.h&&HA().some(h=>isAlly(c,h)))w+=3;return w};
+  const leaders=v=>hAtt.filter(h=>isAlly(v,h)&&pk(h)&&pk(h)!==v.n).sort((a,b)=>R(v,b)-R(v,a));
+  const free=att.filter(v=>!v.h&&!plan(v)&&!leaders(v).length),sum={};
+  free.forEach(v=>cand.forEach(c=>{if(c!==v)sum[c.n]=(sum[c.n]||0)+W(v,c)}));
+  const bloc=Object.keys(sum).sort((a,b)=>sum[b]-sum[a])[0]||(cand[0]&&cand[0].n);
+  const votes=[];
+  att.forEach(v=>{let t;
+    if(v.h)t=pk(v);
+    else{const pl=plan(v),ld=leaders(v)[0];
+      if(pl&&Math.random()<.85)t=pl;else if(ld&&Math.random()<.85)t=pk(ld);else if(Math.random()<.65&&bloc!==v.n)t=bloc;
+      else{const o=cand.filter(c=>c!==v).map(c=>[c.n,W(v,c)]).sort((a,b)=>b[1]-a[1])[0];t=o&&o[0]}}
+    if(!t||t===v.n||!cand.some(c=>c.n===t)){const o=cand.filter(c=>c!==v);t=o.length?pick(o).n:null}
+    if(t)votes.push(t)});
+  const tally={};votes.forEach(t=>{if(!safe.has(t))tally[t]=(tally[t]||0)+1});
+  let note="";
+  if(!Object.keys(tally).length){const c=cand.filter(p=>!safe.has(p.n));const t=(c.length?pick(c):pick(cand)).n;tally[t]=1;note=`Every vote was canceled by idols! Jeff calls a quick revote… ${B(t)} gets the votes.`}
+  const max=Math.max(...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]==max);
+  const notes=[];
+  hAtt.forEach(h=>{const pr=h.promise;if(pr&&pr.round===G.round&&byN(pr.by)&&byN(pr.by).alive&&cand.some(c=>c.n===pr.t)){const P=byN(pr.by);
+    if(pk(h)===pr.t){addR(P,h,6);notes.push(`${B(P.n)} saw that ${multi()?B(h.n):"you"} kept ${multi()?"their":"your"} word 🤝 (+6 ❤)`)}else{addR(P,h,-15);notes.push(`${B(P.n)} noticed ${multi()?B(h.n):"you"} didn't vote with them 😬 (−15 ❤)`)}}});
+  G.read={idols,votes:shuffle(votes),tally,top,note,notes,picks:Object.fromEntries(hAtt.map(h=>[h.n,pk(h)]))};
+  G.phase="read";simRender();
+}
+function readView(){
+  const r=G.read;
+  $("#pane").innerHTML=hud()+`<h3>🗳️ I'll read the votes…</h3>${r.idols.map(x=>`<div class="log">🗿 ${B(x.by)} plays a Hidden Immunity Idol… ${x.by===x.on?"for themselves!":`for ${B(x.on)}!`} Any votes for ${B(x.on)} will not count.</div>`).join("")}<div id="vs"></div><div id="vr"></div>`;
+  const safe=new Set(r.idols.map(x=>x.on));let i=r.done?r.votes.length:0;
+  const show=t=>`<div class="parch">${esc(t)}${safe.has(t)?" ❌ <small>(doesn't count)</small>":""}</div>`;
+  if(r.done)$("#vs").innerHTML=r.votes.map(show).join("");
+  const fin=()=>{
+    if(r.note)$("#vr").insertAdjacentHTML("beforeend",`<div class="log">${r.note}</div>`);
+    if(r.top.length>1&&!r.done){
+      $("#vr").insertAdjacentHTML("beforeend",`<div class="log">⚖️ It's a tie between ${r.top.map(B).join(" and ")}! Deadlock… the rocks come out. 🪨<br><small>Tied players are safe. Everyone else (except anyone immune) draws a rock. Whoever draws the purple rock is out!</small></div><div class="row"><button class="p" id="rk">🪨 Draw rocks</button></div>`);
+      $("#rk").onclick=()=>{const tied=r.top,dr=attendees().filter(p=>!tied.includes(p.n)&&p.n!==G.immune&&!safe.has(p.n)).map(p=>p.n);const D=dr.length?dr:tied.slice();
+        G.rocks={drawers:D,purple:Math.random()*D.length|0,picks:{},tied};G.phase="rocks";simRender()};return}
+    if(!r.done)boot(byN(r.top[0]));
+    $("#vr").insertAdjacentHTML("beforeend",`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`);$("#nx").onclick=nextRound;
+  };
+  if(r.done)return fin();
+  const tick=setInterval(()=>{if(i<r.votes.length){$("#vs").insertAdjacentHTML("beforeend",show(r.votes[i++]));return}clearInterval(tick);fin()},700);
+}
+function boot(p,how){
+  elim(p);G.read.done=1;
+  if(G.merged)H().forEach(h=>{if(G.read.picks&&h.n in G.read.picks)h.votedAgainst[p.n]=G.read.picks[h.n]===p.n});
+  const lost=HA().filter(h=>isAlly(p,h));
+  G.log=[`${how||"The tribe has spoken"}: ${B(p.n)} is out.${G.merged?" They join the jury ⚖️":""}`].concat(G.read.notes||[]);
+  if(p.h)G.log.push(G.merged?`⚖️ ${B(p.n)} finished ${ordinal(p.place)} and will sit on the jury. ${multi()?"They'll":"You'll"} vote for the winner at the end!`:`🕯️ ${B(p.n)} finished ${ordinal(p.place)} out of 16.`);
+  lost.forEach(h=>G.log.push(`${multi()?B(h.n)+" lost":"You lost"} an ally. 💔`));
+  saveSim();
+}
+function rocksView(){
+  const K=G.rocks,taken=Object.values(K.picks);
+  const next=K.drawers.map(byN).find(p=>p.h&&p.alive&&!(p.n in K.picks));
+  const bag=`<div class="rocks">${K.drawers.map((_,i)=>{const who=Object.keys(K.picks).find(n=>K.picks[n]===i);return `<button class="rock" data-i="${i}" ${who||!next?"disabled":""}>${K.reveal?(i===K.purple?"🟣":"⚪"):"🪨"}<small>${who?esc(who):""}</small></button>`}).join("")}</div>`;
+  if(next){ME=next;
+    $("#pane").innerHTML=hud()+`<h3>🪨 Rock draw</h3><p style="font-weight:800;margin-top:0">Safe because they're tied: ${K.tied.map(B).join(", ")}.<br>Drawing: ${K.drawers.map(B).join(", ")}.</p>
+     <p style="font-weight:900;font-size:18px">${multi()?B(next.n)+", r":"R"}each into the bag and pick a rock. 🤞</p>${bag}`;
+    $("#pane").querySelectorAll(".rock").forEach(b=>b.onclick=()=>{K.picks[next.n]=+b.dataset.i;simRender()});return}
+  K.drawers.forEach(n=>{if(!(n in K.picks)){const free=K.drawers.map((_,i)=>i).filter(i=>!Object.values(K.picks).includes(i));K.picks[n]=pick(free)}});
+  $("#pane").innerHTML=hud()+`<h3>🪨 Rock draw</h3><p style="font-weight:800;margin-top:0">Everyone has a rock. Open your hands on three… 1… 2… 3!</p>${bag}<div id="vr"></div>`;
+  if(G.read.done)return showOut();
+  $("#pane").insertAdjacentHTML("beforeend",`<div class="row"><button class="p" id="rv">✋ Reveal the rocks</button></div>`);
+  $("#rv").onclick=()=>{K.reveal=1;const loser=byN(Object.keys(K.picks).find(n=>K.picks[n]===K.purple));boot(loser,"🟣 The purple rock");simRender()};
+  function showOut(){$("#vr").innerHTML=`<div class="log">${G.log.join("<br>")}</div><div class="row"><button class="p" id="nx">🌅 Next day</button></div>`;$("#nx").onclick=nextRound}
+}
+
+/* ---------- final four: fire-making ---------- */
+function fire4View(){
+  const A=alive(),imm=byN(G.immune),others=A.filter(p=>p!==imm);
+  if(!G.f4){
+    if(imm.h){ME=imm;if(needPass(imm))return passScreen(imm,"You won final immunity! Time to choose.");
+      $("#pane").innerHTML=hud(imm)+`<h3>🔥 Final Four</h3>${logBox()}<p style="font-weight:800">${multi()?esc(imm.n)+", you":"You"} won the last immunity! Pick ONE person to sit beside you in the final three. The other two make fire.</p>
+       <div class="vote">${others.map(p=>`<button class="who" data-n="${esc(p.n)}">${p.h?"🧑 ":""}${esc(p.n)}<small class="hearts">${p.h?"Real player":hearts(R(p,imm))}</small></button>`).join("")}</div>`;
+      $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=byN(b.dataset.n);addR(k,imm,10);G.f4={pair:others.filter(p=>p!==k).map(p=>p.n)};G.log=[`${B(imm.n)} chose ${B(k.n)} to sit in the final three.`];simRender()});return}
+    const hs=others.filter(p=>p.h),k=hs.length&&Math.random()<.5?pick(hs):pick(others);
+    G.f4={pair:others.filter(p=>p!==k).map(p=>p.n)};G.log=[`${B(imm.n)} won final immunity and chose ${B(k.n)} to sit beside them.`];
+  }
+  const pair=G.f4.pair.map(byN);
+  if(G.f4.done)return fireDone();
+  if(!pair.some(p=>p.h)){const L=pick(pair);elim(L);G.f4.done=1;G.log.push(`${B(pair.find(p=>p!==L).n)} built fire first! ${B(L.n)} is out.`);return fireDone()}
+  fireView(pair);
+}
+function fireDone(){$("#pane").innerHTML=hud()+`<h3>🔥 Fire-making</h3>${logBox()}<div class="row"><button class="p" id="nx">⚖️ On to the end</button></div>`;$("#nx").onclick=nextRound}
+function fireView(pair){
+  const hs=pair.filter(p=>p.h),two=hs.length==2,me=hs[0],opp=pair.find(p=>p!==me);
+  $("#pane").innerHTML=hud()+`<h3>🔥 Fire-making: ${esc(pair[0].n)} vs. ${esc(pair[1].n)}</h3>${logBox()}
+   <p style="font-weight:700">${two?"Put the phone between you. Each player taps their OWN button as fast as possible!":"Tap <b>STRIKE</b> as fast as you can! Fill your flame first."}</p>
+   <div class="mini">${pair.map((p,i)=>`<p style="font-weight:900;margin:6px 0 0">${esc(p.n)}</p><div class="track"><div class="zone ${i?"":"core"}" id="fb${i}" style="left:0;width:0"></div></div>`).join("")}
+   <div id="fz">${two?`<div class="duo">${pair.map((p,i)=>`<button class="tap mash" data-i="${i}">🔥 ${esc(p.n)}</button>`).join("")}</div>`:`<button class="tap mash" data-i="${pair.indexOf(me)}">🔥 STRIKE!</button>`}</div>
+   <button class="go" id="fs">Ready? Start!</button></div>`;
+  const prog=[0,0];let done=false,t=null;
+  $("#fz").style.visibility="hidden";
+  $("#fs").onclick=()=>{$("#fs").remove();$("#fz").style.visibility="visible";
+    if(!two){const oi=pair.indexOf(opp),rate=rnd(9,14);t=setInterval(()=>{prog[oi]+=rate*.1*rnd(.6,1.4);upd(oi)},100)}
+    $("#pane").querySelectorAll(".mash").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();if(done)return;const i=+b.dataset.i;prog[i]+=rnd(3,4.6);upd(i)}))};
+  function upd(i){const el=$("#fb"+i);if(el)el.style.width=Math.min(prog[i],100)+"%";if(prog[i]>=100)end(i)}
+  function end(wi){if(done)return;done=true;clearInterval(t);
+    const W=pair[wi],L=pair[1-wi];if(W.h){W.wins++;W.fireWin=1}elim(L);G.f4.done=1;
+    G.log.push(`🔥🔥 ${B(W.n)} MADE FIRE! ${B(L.n)} is out${L.h?` and finished ${ordinal(L.place)}. ${L.h&&G.merged?"They'll vote on the jury.":""}`:"."}`);saveSim();setTimeout(fireDone,900)}
+}
+
+/* ---------- jury fast-forward + final tribal ---------- */
+function ffView(){
+  if(!G.ff){const L=[];
+    while(alive().length>3){const A=alive();G.day+=2;
+      if(A.length==4){const imm=A.slice().sort((a,b)=>b.str+rnd(0,40)-(a.str+rnd(0,40)))[0],o=A.filter(p=>p!==imm),k=pick(o),pr=o.filter(p=>p!==k),l=pick(pr);elim(l);L.push(`Day ${G.day}: ${B(imm.n)} won final immunity. ${B(l.n)} lost fire-making to ${B(pr.find(p=>p!==l).n)}.`)}
+      else{const imm=A.slice().sort((a,b)=>b.str+rnd(0,40)-(a.str+rnd(0,40)))[0],c=A.filter(p=>p!==imm),o=pick(c.sort((a,b)=>b.threat-a.threat).slice(0,3));elim(o);L.push(`Day ${G.day}: ${B(imm.n)} won immunity. ${B(o.n)} was voted out.`)}}
+    G.ff=L;saveSim()}
+  const J=H().filter(h=>h.juror);
+  $("#pane").innerHTML=hud()+`<h3>⚖️ From the jury bench</h3><p style="font-weight:800;margin-top:0">${J.map(j=>B(j.n)).join(" & ")} ${J.length>1?"watch":"watches"} the rest of the game from Ponderosa 🏡:</p><div class="log">${G.ff.map(l=>`<p>${l}</p>`).join("")}</div>
+   <p style="font-weight:800">Final three: ${alive().map(p=>B(p.n)).join(", ")}. Time for ${J.length>1?"the jurors":"you"} to help pick the winner!</p><button class="go" id="go">⚖️ Go to Final Tribal Council</button>`;
+  $("#go").onclick=()=>{G.phase="ftc";G.jv={};G.held=null;simRender()};
+}
+const SPEECH={social:["❤️ My relationships","I connected with every one of you."],strategy:["🧠 My strategy","I planned every vote."],comp:["💪 My challenge wins","I fought for my spot."]};
+function resume(p){return p.h?(p.wins*8+p.idolsPlayed*6+G.P.filter(q=>isAlly(q,p)).length*3+(p.fireWin?10:0)+(G.bonus?6:0)):p.threat*.6+(p.wins||0)*5}
+function ftcView(){
+  const F=alive(),J=G.jury.map(byN);G.jv=G.jv||{};
+  const hf=F.find(p=>p.h&&!p.speech);
+  if(hf){ME=hf;
+    $("#pane").innerHTML=hud(hf)+`<h3>⚖️ Final Tribal Council</h3><p style="font-weight:800;margin-top:0">Final three: ${F.map(p=>B(p.n)).join(", ")}. The jury of ${J.length} will vote for the Sole Survivor.</p>
+     <p style="font-weight:800">${multi()?B(hf.n)+", make":"Make"} your final speech. What will you tell the jury?</p>
+     <div class="acts">${Object.entries(SPEECH).map(([k,s])=>`<button class="act" data-s="${k}"><b>${s[0]}</b><small>"${s[1]}"</small></button>`).join("")}</div>`;
+    $("#pane").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{hf.speech=b.dataset.s;simRender()});return}
+  const hj=J.find(j=>j.h&&!G.jv[j.n]);
+  if(hj){ME=null;
+    if(multi()&&G.held!==hj.id)return passIn($("#pane"),hj.n,"You're on the jury. Vote for who should win! 🤫",()=>{G.held=hj.id;simRender()});
+    $("#pane").innerHTML=hud()+`<h3>⚖️ ${multi()?esc(hj.n)+", cast":"Cast"} your jury vote</h3><p style="font-weight:800;margin-top:0">Who played the best game? Here's each finalist's résumé:</p>
+     <div class="people">${F.map(p=>`<button class="who" data-n="${esc(p.n)}" style="padding:12px">${p.h?"🧑 ":""}<b>${esc(p.n)}</b><small>🏅 ${p.wins||0} immunity win${p.wins==1?"":"s"}${p.h?` · 🗿 ${p.idolsPlayed} idol${p.idolsPlayed==1?"":"s"} played${p.fireWin?" · 🔥 won fire":""}`:""}</small>${p.speech?`<small>🎤 "${SPEECH[p.speech][1]}"</small>`:""}${hj.votedAgainst&&hj.votedAgainst[p.n]?"":""}</button>`).join("")}</div>`;
+    $("#pane").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{G.jv[hj.n]=b.dataset.n;G.held=null;simRender()});return}
+  if(!G.fv){
+    const boost=f=>!f.h?0:f.speech=="social"?(J.length?J.filter(j=>!j.h).reduce((s,j)=>s+R(j,f),0)/Math.max(1,J.filter(j=>!j.h).length):50)*.25:f.speech=="strategy"?G.P.filter(q=>isAlly(q,f)).length*4+f.idolsPlayed*4:f.wins*6+(f.fireWin?8:0);
+    G.fv=J.map(j=>{if(j.h)return G.jv[j.n];
+      return F.map(f=>{let v=resume(f)+rnd(0,20);if(f.h){v+=R(j,f)*.5+boost(f);if(f.votedAgainst[j.n])v-=12}else v+=rnd(20,45);return [f.n,v]}).sort((a,b)=>b[1]-a[1])[0][0]});
+    saveSim()}
+  showFinal(G.fv);
+}
 function showFinal(votes){
-  const shown=shuffle(votes),y=you();let i=0;const t={};
+  const shown=shuffle(votes);let i=0;const t={};
   $("#pane").innerHTML=`<h3>🗳️ Reading the jury votes…</h3><div id="vs"></div><div id="vr"></div>`;
   const tick=setInterval(()=>{if(i<shown.length){const v=shown[i++];t[v]=(t[v]||0)+1;$("#vs").insertAdjacentHTML("beforeend",`<div class="parch">${esc(v)}</div>`);return}
-    clearInterval(tick);const win=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],me=win===y.n;
-    const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(me)rec.wins++;const place=me?1:2;if(!rec.bestPlace||place<rec.bestPlace)rec.bestPlace=place;LS.set("surv51_simrec",rec);LS.set("surv51_sim",null);
-    $("#vr").innerHTML=`<div class="result">${me?`<div style="font-size:64px">🏆</div><h3>${esc(y.n)}, you are the SOLE SURVIVOR!</h3><p style="font-weight:800">You win $${(1+G.bonus/1e6)} million (in pretend money 😉) with ${t[win]} jury vote${t[win]>1?"s":""}!</p>`:`<div style="font-size:60px">⚖️</div><h3>${esc(win)} wins with ${t[win]} votes.</h3><p style="font-weight:800">You made it to the final three. Amazing game! You got ${t[y.n]||0} vote${t[y.n]==1?"":"s"}.</p>`}
+    clearInterval(tick);const mx=Math.max(...Object.values(t)),top=alive().filter(p=>t[p.n]===mx);
+    const win=top.length>1?top.sort((a,b)=>resume(b)-resume(a))[0].n:top[0].n,W=byN(win);
+    const F=alive().map(p=>p.n).sort((a,b)=>(t[b]||0)-(t[a]||0));
+    if(!multi()&&!G.recorded){const h=H()[0];const place=h.alive?F.indexOf(h.n)+1:h.place;const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(win===h.n)rec.wins++;if(!rec.bestPlace||place<rec.bestPlace)rec.bestPlace=place;LS.set("surv51_simrec",rec);G.recorded=1}
+    LS.set("surv51_sim",null);
+    const humans=H().map(h=>`${B(h.n)}: ${h.n===win?"🏆 Sole Survivor!":h.alive?`${ordinal(F.indexOf(h.n)+1)} place`:`${ordinal(h.place)}${h.juror?" (juror)":""}`}`);
+    $("#vr").innerHTML=`<div class="result">${W.h?`<div style="font-size:64px">🏆</div><h3>${esc(win)}, you are the SOLE SURVIVOR!</h3><p style="font-weight:800">${esc(win)} wins $${1+G.bonus/1e6} million (in pretend money 😉) with ${t[win]} jury vote${t[win]>1?"s":""}!</p>`:`<div style="font-size:60px">⚖️</div><h3>${esc(win)} wins with ${t[win]} vote${t[win]>1?"s":""}.</h3>`}
+     ${tie(top)}<div class="log" style="text-align:left">${humans.join("<br>")}</div>
      <div class="row"><button class="p" id="again">🌴 Play again</button><button id="hm">Menu</button></div></div>`;
-    if(me)celebrate();$("#again").onclick=()=>newGame(y.n);$("#hm").onclick=home},800);
+    if(W.h)celebrate();$("#again").onclick=()=>newGame(H().map(h=>h.n),LS.get("surv51_same",false));$("#hm").onclick=home},800);
+  function tie(top){return top.length>1?`<p style="font-weight:700">(It was a tie! The finalist with the stronger résumé got the win.)</p>`:""}
 }
-home();
+function overView(){
+  const Hs=H();
+  if(!multi()&&!G.recorded){const rec=LS.get("surv51_simrec",{wins:0,games:0,bestPlace:null});rec.games++;if(!rec.bestPlace||Hs[0].place<rec.bestPlace)rec.bestPlace=Hs[0].place;LS.set("surv51_simrec",rec);G.recorded=1}
+  LS.set("surv51_sim",null);
+  $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">🕯️</div>
+   ${multi()?`<h3>Every real player is out!</h3><div class="log" style="text-align:left">${Hs.map(h=>`${B(h.n)}: ${ordinal(h.place)} out of 16`).join("<br>")}</div>`:
+   `<h3>${esc(Hs[0].n)}, the tribe has spoken.</h3><p style="font-weight:800">You finished <b>${ordinal(Hs[0].place)}</b> out of 16, before the merge.</p><p style="font-weight:700">Every great player learns from an early exit. Bond more, build allies sooner, and use 🗣️ pitches to steer the vote!</p>`}
+   <div class="row"><button class="p" id="again">🌴 Play again</button><button id="hm">Menu</button></div></div>`;
+  $("#again").onclick=()=>newGame(Hs.map(h=>h.n),LS.get("surv51_same",false));$("#hm").onclick=home;
+}
+
+/* ================= CHALLENGES ================= */
+const CH={
+  needle:{name:"Stop the Needle",icon:"🎯",how:"Tap <b>STOP</b> when the marker is in the bright green. 3 tries!",play:playNeedle},
+  tap:{name:"Tap Frenzy",icon:"👆",how:"Tap the big button as many times as you can in <b>20 seconds</b>!",play:playTap},
+  food:{name:"Gross Food",icon:"🤢",how:"Tap <b>CHEW</b> fast to finish each bite before your gag meter fills up. 5 gross dishes!",play:playFood},
+  dig:{name:"Sand Dig",icon:"🏖️",how:"Dig up the <b>3 buried bags</b> before time runs out. Tap a spot twice to dig it. Numbers tell you how many bags are touching that spot.",play:playDig},
+  simmotion:{name:"Simmotion",icon:"⚖️",how:"Tilt the plank so the balls don't roll off. Each round adds a ball. Outlast everyone!",play:(box,o,done)=>simmotion(box,o.opps||[],(won,info)=>done(won?100:Math.min(85,info.round*17),{won,round:info.round}))}
+};
+const noZoom=el=>{el.addEventListener("dblclick",e=>e.preventDefault())};
+function playNeedle(box,o,done){
+  box.innerHTML=`<div class="mini"><div class="track" id="trk"><div class="zone" id="z"></div><div class="zone core" id="zc"></div><div class="needle" id="nd"></div></div>
+   <p style="font-weight:900" id="ms">Try 1 of 3</p><button class="tap" id="tap">STOP!</button></div>`;
+  const W=o.merged?14:18,z=rnd(15,85-W);$("#z").style.cssText=`left:${z-6}%;width:${W+12}%`;$("#zc").style.cssText=`left:${z}%;width:${W}%`;
+  let pos=0,dir=1,tries=0,score=0,run=true,last=performance.now();const speed=55+(o.round||3)*4+(100-(o.energy==null?80:o.energy))*.4;
+  const step=t=>{if(!run)return;const dt=(t-last)/1000;last=t;pos+=dir*speed*dt;if(pos>98){pos=98;dir=-1}if(pos<0){pos=0;dir=1}const n=$("#nd");if(n)n.style.left=pos+"%";else run=false;requestAnimationFrame(step)};requestAnimationFrame(step);
+  $("#tap").addEventListener("pointerdown",e=>{e.preventDefault();if(tries>=3)return;const c=z+W/2,d=Math.abs(pos+1-c);const s=d<=W/2?100-d*3:d<=W/2+6?55-(d-W/2)*5:clamp(30-d,0,30);score+=s;tries++;
+    $("#ms").textContent=(s>=85?`🔥 Perfect! (${Math.round(s)})`:s>=50?`👍 Good (${Math.round(s)})`:`😬 Missed (${Math.round(s)})`)+(tries<3?` · Try ${tries+1} of 3`:"");
+    if(tries>=3){run=false;$("#tap").disabled=true;setTimeout(()=>done(score/3),700)}});
+}
+function playTap(box,o,done){
+  box.innerHTML=`<div class="mini"><div class="bigcount" id="tc">0</div><p style="font-weight:900;margin:0" id="tt">⏱ 20.0s</p>
+   <button class="mashbig" id="tb" disabled>Get ready…</button><button class="go" id="ts">▶ Start</button></div>`;
+  let n=0,on=false,t0=0,raf;const tb=$("#tb");noZoom(tb);
+  tb.addEventListener("pointerdown",e=>{e.preventDefault();if(!on)return;n++;$("#tc").textContent=n;tb.classList.remove("bump");void tb.offsetWidth;tb.classList.add("bump")});
+  $("#ts").onclick=()=>{$("#ts").remove();let c=3;tb.textContent=c;const cd=setInterval(()=>{c--;if(c>0){tb.textContent=c;return}clearInterval(cd);
+    on=true;tb.disabled=false;tb.textContent="TAP! 👆";t0=performance.now();const tick=()=>{const left=20-(performance.now()-t0)/1000;if(!$("#tt"))return;
+      if(left<=0){on=false;tb.disabled=true;tb.textContent=`${n} taps!`;$("#tt").textContent="⏱ Time!";const b=LS.get("surv51_tapbest",0);if(n>b)LS.set("surv51_tapbest",n);
+        setTimeout(()=>done(clamp(n/1.3,0,100),{taps:n}),800);return}
+      $("#tt").textContent=`⏱ ${left.toFixed(1)}s`;raf=requestAnimationFrame(tick)};tick()},700)};
+}
+const FOODS=[["🦗","Crunchy crickets",1],["🐛","Live palm grub",2],["🦂","Fried scorpion",2],["🐟","Fish eyeball",2.5],["🍈","Rotten durian",2.5],["🥚","Balut (duck embryo egg)",3],["🐙","Wiggly raw octopus",3],["🐌","Slimy sea snail",3.5],["🧀","Maggot cheese",3.5]];
+function playFood(box,o,done){
+  const menu=shuffle(FOODS).slice(0,5).sort((a,b)=>a[2]-b[2]);let k=0,eaten=0;
+  box.innerHTML=`<div class="mini"><div class="plate" id="pl"></div><p style="font-weight:900;margin:4px 0" id="fn"></p>
+   <p class="lab">😋 Chew</p><div class="track slim"><div class="zone core" id="cb" style="left:0;width:0"></div></div>
+   <p class="lab">🤢 Gag meter</p><div class="track slim"><div class="zone gag" id="gb" style="left:0;width:0"></div></div>
+   <p style="font-weight:900" id="fm">Dish 1 of 5</p><button class="tap mash" id="ch" disabled>😬 CHEW!</button><button class="go" id="fs">🍽️ Lift the lid</button>
+   <p style="font-weight:800;font-size:13px">Eaten: <span id="fe">0</span> / 5</p></div>`;
+  const ch=$("#ch");noZoom(ch);let chew=0,gag=0,need=0,rate=0,on=false,last=0;
+  function serve(){const f=menu[k];$("#pl").textContent=f[0];$("#fn").textContent=f[1]+" "+"🤢".repeat(Math.ceil(f[2]));$("#fm").textContent=`Dish ${k+1} of 5`;
+    chew=0;gag=0;need=10+f[2]*2;rate=100/(6.2-f[2]*.8+((o.energy==null?80:o.energy)-60)/60);upd();$("#fs").textContent="🍽️ Lift the lid";$("#fs").style.display="block";ch.disabled=true}
+  function upd(){$("#cb").style.width=Math.min(100,chew/need*100)+"%";$("#gb").style.width=Math.min(100,gag)+"%"}
+  $("#fs").onclick=()=>{$("#fs").style.display="none";ch.disabled=false;on=true;last=performance.now();requestAnimationFrame(loop)};
+  ch.addEventListener("pointerdown",e=>{e.preventDefault();if(!on)return;chew++;upd();if(chew>=need)fin(true)});
+  function loop(t){if(!on||!$("#gb"))return;gag+=rate*(t-last)/1000;last=t;upd();if(gag>=100)return fin(false);requestAnimationFrame(loop)}
+  function fin(ok){on=false;ch.disabled=true;if(ok){eaten++;$("#fe").textContent=eaten}
+    $("#pl").textContent=ok?"😖✅":"🤮";$("#fm").textContent=ok?pick(["GULP! You got it down!","Swallowed! The crowd goes wild!","Down the hatch! 💪"]):pick(["BLEH! You spit it out.","Nope! Back on the plate.","Your body said no. 🙅"]);
+    k++;setTimeout(()=>{if(!$("#pl"))return;if(k<menu.length)serve();else done(eaten/5*100,{eaten})},1300)}
+  serve();
+}
+function playDig(box,o,done){
+  const N=6,T=40,bags=shuffle([...Array(N*N).keys()]).slice(0,3),depth=Array(N*N).fill(2);let found=0,on=false,t0=0;
+  box.innerHTML=`<div class="mini"><p style="font-weight:900;margin:0" id="dt">⏱ ${T}s · Bags found: 0 / 3</p>
+   <div class="sand" id="sd">${depth.map((_,i)=>`<button class="cell" data-i="${i}" aria-label="Sand spot ${i+1}" disabled></button>`).join("")}</div><button class="go" id="ds">🏖️ Start digging</button></div>`;
+  const near=i=>{const r=i/N|0,c=i%N;let n=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&cc>=0&&rr<N&&cc<N&&bags.includes(rr*N+cc))n++}return n};
+  const cells=[...$("#sd").querySelectorAll(".cell")];noZoom($("#sd"));
+  cells.forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();if(!on)return;const i=+b.dataset.i;if(depth[i]<=0)return;depth[i]--;
+    if(depth[i]==1){b.classList.add("d1");return}
+    b.classList.add("d0");b.disabled=true;if(bags.includes(i)){found++;b.textContent="💰";b.classList.add("bag")}else{const n=near(i);b.textContent=n||"";b.dataset.n=n}
+    if(found>=3)end()}));
+  let raf;function tick(){const left=T-(performance.now()-t0)/1000;if(!$("#dt"))return;if(left<=0)return end();$("#dt").textContent=`⏱ ${left.toFixed(0)}s · Bags found: ${found} / 3`;raf=requestAnimationFrame(tick)}
+  function end(){if(!on)return;on=false;cancelAnimationFrame(raf);const left=Math.max(0,T-(performance.now()-t0)/1000);
+    bags.forEach(i=>{if(depth[i]>0){cells[i].textContent="💰";cells[i].classList.add("miss")}});cells.forEach(c=>c.disabled=true);
+    $("#dt").textContent=found>=3?`🎉 All 3 bags with ${left.toFixed(0)}s to spare!`:`⏱ Time! You found ${found} of 3 bags.`;
+    setTimeout(()=>done(found*25+(found>=3?left/T*25:0),{found}),1200)}
+  $("#ds").onclick=()=>{$("#ds").remove();cells.forEach(c=>c.disabled=false);on=true;t0=performance.now();tick()};
+}
+
+/* ================= WHO KNOWS WHO? (multiplayer guessing) ================= */
+const GQ=[
+ {q:"What's the longest you've ever gone without peeing?",u:"hours",max:48},
+ {q:"At what age did you have your best birthday?",u:"years old",max:99},
+ {q:"How many hours of sleep is perfect on a weekend?",u:"hours",max:24},
+ {q:"How many countries have you been to?",u:"countries",max:200},
+ {q:"How many minutes does it take you to get ready in the morning?",u:"minutes",max:300},
+ {q:"On a scale of 1 to 10, how scared are you of spiders?",u:"out of 10",max:10},
+ {q:"How many days do you think you'd last on Survivor?",u:"days (out of 26)",max:26},
+ {q:"How many pets have you had in your whole life?",u:"pets",max:100},
+ {q:"How many times did you laugh out loud yesterday?",u:"times",max:200},
+ {q:"How many slices of pizza could you eat in one sitting?",u:"slices",max:30},
+ {q:"How old were you when you lost your first tooth?",u:"years old",max:20},
+ {q:"How many hours could you go without your phone before going crazy?",u:"hours",max:500},
+ {q:"What would you bring to the island?",o:["🔪 A knife","🔥 Flint","📖 A good book","🧸 A comfort item"]},
+ {q:"Which gross food would you eat first?",o:["🐛 Live grub","🐟 Fish eyeball","🦂 Scorpion","🥚 Balut"]},
+ {q:"What's your Survivor strategy?",o:["❤️ Make friends","🧠 Mastermind","💪 Challenge beast","🙈 Stay under the radar"]},
+ {q:"Favorite time of day?",o:["🌅 Early morning","☀️ Afternoon","🌆 Evening","🌙 Late night"]},
+ {q:"Pick a superpower:",o:["🦅 Flying","👻 Invisibility","🧠 Mind reading","⏳ Time travel"]},
+ {q:"Best pizza topping?",o:["🧀 Just cheese","🍕 Pepperoni","🍍 Pineapple","🍄 Mushrooms"]},
+ {q:"What scares you most?",o:["🦈 Sharks","🕷️ Spiders","🎤 Public speaking","🌑 The dark"]},
+ {q:"Dream vacation?",o:["🏝️ Beach","🏔️ Mountains","🏙️ Big city","🎢 Theme park"]},
+ {q:"What's your hidden talent?",o:["🎨 Art","🎵 Music","🏃 Sports","😂 Being funny"]},
+ {q:"How would you get voted out?",o:["🗿 Blindside with an idol","🪨 Rocks","🔥 Losing fire","😴 Sleeping through it"]}
+];
+function guessGame(box,names,rounds,onDone,onQuit){
+  const sc=Object.fromEntries(names.map(n=>[n,0])),qs=shuffle(GQ);let r=0;
+  next();
+  function next(){if(r>=rounds)return final();const subj=names[r%names.length],q=qs[r%qs.length],guessers=names.filter(n=>n!==subj);let ans=null;const G2={};
+    passIn(box,subj,`Round ${r+1} of ${rounds}: answer a secret question about YOU. Be honest!`,()=>ask(subj,q,`🤫 ${esc(subj)}, answer for yourself:`,v=>{ans=v;gi(0)}));
+    function gi(k){if(k>=guessers.length)return reveal();const g=guessers[k];
+      passIn(box,g,`Guess what ${esc(subj)} said!`,()=>ask(g,q,`🤔 ${esc(g)}, what did <b>${esc(subj)}</b> answer?`,v=>{G2[g]=v;gi(k+1)}))}
+    function reveal(){let pts={};
+      if(q.o)guessers.forEach(g=>{if(G2[g]===ans)pts[g]=2});
+      else{const d=guessers.map(g=>[g,Math.abs(G2[g]-ans)]),best=Math.min(...d.map(x=>x[1]));d.forEach(([g,x])=>{if(x===best)pts[g]=2;if(x===0)pts[g]=3})}
+      if(Object.keys(pts).length&&q.o)pts[subj]=1;
+      Object.entries(pts).forEach(([n,p])=>sc[n]+=p);
+      box.innerHTML=`<div class="mini"><h3>🎉 The answer!</h3><p style="font-weight:800">${esc(q.q)}</p><div class="parch" style="font-size:26px">${esc(subj)}: ${esc(ans)}${q.u?" "+esc(q.u):""}</div>
+       <div class="log" style="text-align:left">${guessers.map(g=>`<p>${esc(g)} guessed <b>${esc(G2[g])}</b>${pts[g]?` <b style="color:var(--leaf)">+${pts[g]}</b>${pts[g]==3?" 🎯 EXACT!":""}`:""}</p>`).join("")}${pts[subj]?`<p>${esc(subj)} gets <b>+1</b> for being guessable 😄</p>`:""}</div>
+       ${board()}<button class="go" id="gn">${r+1<rounds?"Next round ➜":"Final scores ➜"}</button></div>`;
+      $("#gn").onclick=()=>{r++;next()}}
+  }
+  function ask(who,q,title,cb){
+    box.innerHTML=`<div class="mini"><h3>${title}</h3><p class="qtext">${esc(q.q)}</p>${q.o?`<div class="opts">${q.o.map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:
+     `<input id="gv" type="number" inputmode="numeric" min="0" max="${q.max}" placeholder="?" style="width:60%;padding:12px;border-radius:12px;border:3px solid var(--bark2);font:900 28px var(--body);text-align:center"> <b>${esc(q.u)}</b><button class="go" id="gok">Lock it in 🔒</button>`}
+     ${onQuit?`<div class="row"><button id="gq">Skip this challenge</button></div>`:""}</div>`;
+    if(q.o)box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>cb(b.dataset.v));
+    else{const go=()=>{const v=parseFloat($("#gv").value);if(isNaN(v)||v<0){$("#gv").focus();return}cb(Math.min(v,q.max))};$("#gok").onclick=go;$("#gv").onkeydown=e=>{if(e.key=="Enter")go()}}
+    if(onQuit)$("#gq").onclick=onQuit;
+  }
+  function board(){return `<div class="log" style="text-align:left"><b>Scores</b>${names.slice().sort((a,b)=>sc[b]-sc[a]).map(n=>`<p>${esc(n)}: ${sc[n]}</p>`).join("")}</div>`}
+  function final(){const top=Math.max(...Object.values(sc)),W=names.filter(n=>sc[n]===top);
+    box.innerHTML=`<div class="result"><div style="font-size:60px">🏆</div><h3>${W.map(esc).join(" & ")} know${W.length>1?"":"s"} everyone best!</h3>${board()}<button class="go" id="gd">Continue</button></div>`;
+    if(top>0)celebrate();$("#gd").onclick=()=>onDone(sc)}
+}
+
+/* ================= CHALLENGE ARCADE ================= */
+function arcade(){
+  const best=LS.get("surv51_arc",{});
+  app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="fh"><div class="k">PRACTICE ANY CHALLENGE</div><h2>Challenge Arcade</h2><p>Play solo against 4 castaways, or grab friends for Who Knows Who?</p></div><div class="panel sim" id="pane">
+   <div class="acts">${Object.entries(CH).map(([k,c])=>`<button class="act" data-k="${k}"><b>${c.icon} ${c.name}</b><small>${k=="simmotion"?"The final immunity challenge.":c.how.replace(/<[^>]+>/g,"")}${best[k]!=null?`<br>⭐ Best: ${Math.round(best[k])}`:""}</small></button>`).join("")}
+    <button class="act" data-k="guess"><b>🧑‍🤝‍🧑 Who Knows Who?</b><small>2+ players: guess what your friends say about themselves!</small></button></div></div>`;
+  $("#bk").onclick=home;
+  $("#pane").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>b.dataset.k=="guess"?guessSetup():b.dataset.k=="simmotion"?simmotionSolo():arcadePlay(b.dataset.k));
+}
+function arcadePlay(k){
+  const C=CH[k],me=LS.get("surv51_name","Marka"),ops=shuffle(CAST.map(castName)).slice(0,4);
+  app.innerHTML=`<button class="back" id="bk">← Arcade</button><div class="fh"><div class="k">CHALLENGE ARCADE</div><h2>${C.icon} ${C.name}</h2><p>${C.how}</p></div><div class="panel sim" id="pane"><p style="font-weight:800;margin-top:0">Up against: ${ops.map(B).join(", ")}</p><div id="cbox"></div></div>`;
+  $("#bk").onclick=arcade;
+  C.play($("#cbox"),{energy:80,round:4,merged:1},(perf,info)=>{
+    const best=LS.get("surv51_arc",{});const nb=best[k]==null||perf>best[k];if(nb){best[k]=perf;LS.set("surv51_arc",best)}
+    const fmt=(p,i)=>k=="tap"?`${i?i.taps:Math.round(p*1.3)} taps`:k=="food"?`${i?i.eaten:Math.round(p/20)} / 5 eaten`:k=="dig"?`${i?i.found:Math.min(3,Math.floor(p/25))} / 3 bags`:`${Math.round(p)} pts`;
+    const field=[[me,perf,info]].concat(ops.map(n=>{let p=k=="tap"?rnd(70,125)/1.3:k=="food"?Math.round(rnd(1,5.4)-.4)*20:k=="dig"?Math.min(100,Math.floor(rnd(1,4))*25+rnd(0,12)):rnd(35,92);return [n,clamp(p,0,100),null]})).sort((a,b)=>b[1]-a[1]);
+    const place=field.findIndex(f=>f[0]===me)+1;
+    $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">${place==1?"🏆":"🏅"}</div><h3>${place==1?"You won the challenge!":`You placed ${ordinal(place)}.`}</h3>${nb?`<p style="font-weight:800">⭐ New personal best!</p>`:""}
+     <div class="log" style="text-align:left">${field.map((f,i)=>`<p>${i+1}. ${f[0]===me?"<b>"+esc(me)+" (you)</b>":esc(f[0])}: ${fmt(f[1],f[2])}</p>`).join("")}</div>
+     <div class="row"><button class="p" id="ag">🔁 Again</button><button id="hm">Arcade</button></div></div>`;
+    if(place==1)celebrate();$("#ag").onclick=()=>arcadePlay(k);$("#hm").onclick=arcade;
+  });
+}
+function guessSetup(){
+  let names=LS.get("surv51_names",null)||[LS.get("surv51_name","Marka")];while(names.length<2)names.push("Player "+(names.length+1));
+  app.innerHTML=`<button class="back" id="bk">← Arcade</button><div class="fh"><div class="k">PARTY CHALLENGE</div><h2>Who Knows Who?</h2><p>Each player secretly answers about themselves. Everyone else guesses. Pass the phone!</p></div><div class="panel sim" id="pane"><div id="nl"></div>
+   <div class="row"><button id="add">➕ Add player</button><button id="rm">➖ Remove</button></div><button class="go" id="go">🎉 Play</button></div>`;
+  $("#bk").onclick=arcade;
+  const grab=()=>[...document.querySelectorAll("#nl input")].map((i,k)=>(i.value.trim()||"Player "+(k+1)).slice(0,14));
+  const draw=()=>{$("#nl").innerHTML=names.map((n,i)=>`<input class="nm" maxlength="14" aria-label="Player ${i+1} name" value="${esc(n)}">`).join("")};draw();
+  $("#add").onclick=()=>{names=grab();if(names.length<8){names.push("Player "+(names.length+1));draw()}};
+  $("#rm").onclick=()=>{names=grab();if(names.length>2){names.pop();draw()}};
+  $("#go").onclick=()=>{const L=[];grab().forEach(n=>{let m=n,k=2;while(L.includes(m))m=n+" "+k++;L.push(m)});LS.set("surv51_names",L);
+    guessGame($("#pane"),L,L.length>=3?L.length*2:6,()=>guessSetup())};
+}
 
 /* ================= SIMMOTION ================= */
-/* Tilt the plank so the balls keep rolling without flying off either end. Each round adds a ball. Last one standing wins. */
+/* Tilt the plank so the balls keep rolling without flying off either end. Round 1 has one ball; each round adds one more. Last one standing wins. */
 function simmotion(box,opps,onDone){
   box.innerHTML=`<div class="mini">
     <p style="font-weight:900;margin:0" id="smR">Round 1</p>
@@ -915,30 +1318,30 @@ function simmotion(box,opps,onDone){
     <button class="tap" id="smGo">▶ Start</button></div>`;
   const cv=$("#smC"),ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
   let W,H;const size=()=>{W=cv.clientWidth;H=Math.round(W*.62);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)};size();
-  const ROUND_T=14, MAXB=6;
-  let round=1,balls=[],tilt=0,target=0,t=0,run=false,over=false,jolt=2,last=0,keyDir=0;
+  const ROUND_T=10, MAXB=5;
+  let round=1,balls=[],tilt=0,target=0,t=0,run=false,over=false,jolt=3,last=0,keyDir=0;
   const field=opps.map(p=>({n:p.n,skill:clamp((p.str||60)/100,.3,.95),out:false,at:0}));
-  const L=()=>W*.8, R=()=>W*.028+3;
+  const L=()=>W*.86, R=()=>W*.028+3;
   function addBall(){const r=R(),lim=L()/2-r*3;let u;do{u=rnd(-lim*.5,lim*.5)}while(balls.some(b=>Math.abs(b.u-u)<r*2.4)&&balls.length<8);
     balls.push({u,v:rnd(-40,40),k:rnd(.75,1.25),c:pick(["#ffd23f","#ff7a3d","#f5f1e6","#7fd3e6","#c8f25b","#ff5d8f"])})}
-  function startRound(){t=0;jolt=rnd(1.8,3.2);if(balls.length<round+1)addBall();$("#smR").textContent=`Round ${round} · ${balls.length} ball${balls.length>1?"s":""} · hold on ${ROUND_T}s!`}
+  function startRound(){t=0;jolt=rnd(2.6,4);if(balls.length<round)addBall();$("#smR").textContent=`Round ${round} · ${balls.length} ball${balls.length>1?"s":""} · hold on ${ROUND_T}s!`}
   function opRender(){$("#smO").innerHTML=field.map(o=>`<span class="tb" style="background:${o.out?"#6b4423":"#2f8f4e"}">${o.out?"❌":"🟢"} ${esc(o.n)}</span>`).join("")}
   opRender();
-  const setT=x=>{const r=cv.getBoundingClientRect();target=clamp(((x-r.left)/r.width-.5)*2,-1,1)*.32};
+  const setT=x=>{const r=cv.getBoundingClientRect();target=clamp(((x-r.left)/r.width-.5)*2,-1,1)*.26};
   cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);setT(e.clientX)});
   cv.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType=="touch")setT(e.clientX)});
   const kd=e=>{if(e.key=="ArrowLeft"){keyDir=-1;e.preventDefault()}if(e.key=="ArrowRight"){keyDir=1;e.preventDefault()}},ku=e=>{if(e.key=="ArrowLeft"||e.key=="ArrowRight")keyDir=0};
   addEventListener("keydown",kd);addEventListener("keyup",ku);
   function cleanup(){removeEventListener("keydown",kd);removeEventListener("keyup",ku)}
   function step(dt){
-    if(keyDir)target=clamp(target+keyDir*dt*.9,-.32,.32);
+    if(keyDir)target=clamp(target+keyDir*dt*.8,-.26,.26);
     tilt+=(target-tilt)*Math.min(1,dt*9);
-    const g=900, half=L()/2, r=R();
-    jolt-=dt;if(jolt<=0){jolt=rnd(1.6,3.2)-round*.15;const b=pick(balls);b.v+=(Math.random()<.5?-1:1)*rnd(80,140+round*25)}
-    balls.forEach(b=>{b.v+=g*Math.sin(tilt)*b.k*dt;b.v*=1-.35*dt;b.u+=b.v*dt});
+    const g=620, half=L()/2, r=R();
+    jolt-=dt;if(jolt<=0){jolt=rnd(2.6,4)-round*.12;const b=pick(balls);b.v+=(Math.random()<.5?-1:1)*rnd(45,80+round*14)}
+    balls.forEach(b=>{b.v+=g*Math.sin(tilt)*b.k*dt;b.v*=1-.9*dt;b.u+=b.v*dt});
     balls.sort((a,b)=>a.u-b.u);for(let i=0;i<balls.length-1;i++){const a=balls[i],c=balls[i+1];if(c.u-a.u<r*2){const m=(a.u+c.u)/2;a.u=m-r;c.u=m+r;const tv=a.v;a.v=c.v*.9;c.v=tv*.9}}
-    if(balls.some(b=>Math.abs(b.u)>half+r*.6))return lose();
-    t+=dt;const hazard=dt*(.004+round*.012);
+    if(balls.some(b=>Math.abs(b.u)>half+r*1.1))return lose();
+    t+=dt;const hazard=dt*(.012+round*.02);
     field.forEach(o=>{if(!o.out&&Math.random()<hazard*(1.6-o.skill*1.2)){o.out=true;o.at=round;opRender()}});
     if(field.length&&field.every(o=>o.out))return win(true);
     if(t>=ROUND_T){if(round>=MAXB)return win(false);round++;startRound()}
@@ -960,24 +1363,25 @@ function simmotion(box,opps,onDone){
     $("#smR").textContent=`💥 A ball dropped in round ${round}!`;setTimeout(()=>onDone(false,{round,still,field}),900)}
   function win(byLast){run=false;over=true;cleanup();draw();$("#smR").textContent=byLast?"🏆 Everyone else dropped! You're the last one standing!":"🏆 You survived every round!";
     setTimeout(()=>onDone(true,{round,still:0,field}),1100)}
-  addBall();addBall();draw();
+  addBall();draw();
   $("#smGo").onclick=()=>{$("#smGo").remove();startRound();run=true;last=performance.now();requestAnimationFrame(loop)};
   addEventListener("resize",()=>{if(!over){size();draw()}},{once:true});
 }
 function simmotionSolo(){
   const ops=shuffle(CAST.map(c=>({n:c[0].replace(/^Danny "Kilby" Kilby$/,"Kilby"),str:rnd(40,90)}))).slice(0,4);
-  app.innerHTML=`<button class="back" id="bk">← Menu</button><div class="fh"><div class="k">FINAL IMMUNITY CHALLENGE</div><h2>Simmotion</h2><p>Balance the balls. Each round adds one more. Last one standing wins!</p></div><div class="panel" id="pane"></div>`;
-  $("#bk").onclick=home;
+  app.innerHTML=`<button class="back" id="bk">← Arcade</button><div class="fh"><div class="k">FINAL IMMUNITY CHALLENGE</div><h2>Simmotion</h2><p>Balance the balls. Each round adds one more. Last one standing wins!</p></div><div class="panel" id="pane"></div>`;
+  $("#bk").onclick=arcade;
   simmotion($("#pane"),ops,(won,info)=>{
-    const rec=LS.get("surv51_simmo",{wins:0,bestRound:0});if(won)rec.wins++;rec.bestRound=Math.max(rec.bestRound,won?6:info.round);LS.set("surv51_simmo",rec);
+    const rec=LS.get("surv51_simmo",{wins:0,bestRound:0});if(won)rec.wins++;rec.bestRound=Math.max(rec.bestRound,won?5:info.round);LS.set("surv51_simmo",rec);
     $("#pane").innerHTML=`<div class="result"><div style="font-size:60px">${won?"🏆":"💥"}</div><h3>${won?"You won Simmotion! The necklace is yours! 🗿":`You dropped in round ${info.round}.`}</h3>
      <p style="font-weight:800">${won?"Steady hands, castaway.":info.still?`${info.still} castaway${info.still>1?"s were":" was"} still standing.`:"Everyone else was already out. So close!"}</p>
      <p style="font-weight:700">Simmotion wins: ${rec.wins} · Best round: ${rec.bestRound}</p>
      <div class="row"><button class="p" id="ag">🔁 Again</button><button id="hm">Menu</button></div></div>`;
-    if(won)celebrate();$("#ag").onclick=simmotionSolo;$("#hm").onclick=home;
+    if(won)celebrate();$("#ag").onclick=simmotionSolo;$("#hm").onclick=arcade;
   });
 }
 
+home();
 </script>
 </body>
 </html>
