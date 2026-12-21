@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environmental Science</title>
-<meta name="description" content="Unit-by-unit review: cycles (Unit 4) and energy flow & matter cycling (Unit 5), with an all-units mode for finals">
+<meta name="description" content="Unit-by-unit review: cycles (Unit 4), energy flow (Unit 5), and communities, biodiversity & populations (Unit 6), with an all-units mode for finals">
 <meta name="marka-icon" content="🌍">
 <meta name="marka-subject" content="Env Science">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
@@ -51,7 +51,7 @@
   .muted{color:var(--muted)}
   .tag{display:inline-block;font:700 11px Fredoka,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff}
   .tag.c{background:var(--c)} .tag.n{background:var(--n)} .tag.p{background:var(--p)} .tag.b{background:var(--leaf)}
-  .tag.org{background:#4c8bf5} .tag.web{background:#2e9e6a} .tag.en{background:#e0a100} .tag.mx{background:#8e5cd9} .tag.int{background:#e05297} .tag.fun{background:linear-gradient(90deg,#ff7eb6,#ffc94d)}
+  .tag.org{background:#4c8bf5} .tag.web{background:#2e9e6a} .tag.en{background:#e0a100} .tag.mx{background:#8e5cd9} .tag.int{background:#e05297} .tag.role{background:#2a9d8f} .tag.casc{background:#3d6fd1} .tag.bio{background:#1f9fb8} .tag.adapt{background:#c2702a} .tag.pop{background:#7a5bd1} .tag.grow{background:#d1495b} .tag.fun{background:linear-gradient(90deg,#ff7eb6,#ffc94d)}
   .units{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
   .unit{border:2px solid #fff;background:var(--card);padding:10px 16px;border-radius:16px;font:600 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 4px 14px #24394a14}
   .unit.on{background:linear-gradient(90deg,var(--leaf),var(--sky));color:#fff;border-color:transparent;box-shadow:0 6px 18px #2fb38a55}
@@ -252,6 +252,11 @@
       </div>
       <p class="muted" style="font-size:13px;font-weight:600">10% rule: multiply by 0.10 for each step up · % passed = higher ÷ lower × 100</p>
     </div>
+    <div class="panel" data-unit="u6">
+      <h2>Population math <span class="tag grow" style="vertical-align:middle">Unit 6</span></h2>
+      <div class="diagram"><div style="font-size:18px"><b>Nₜ = N₀ + (B − D) + (I − E)</b></div><div>Density = number ÷ area</div><div>Average = sum ÷ how many</div><div>Abundance = count all · Richness = count kinds</div></div>
+      <p class="muted" style="font-size:13px;font-weight:600">B births ➕ · D deaths ➖ · I moving in ➕ · E moving out (Exit) ➖</p>
+    </div>
     <div class="panel">
       <div class="row" style="justify-content:space-between"><b style="font-family:Fredoka" id="mtProg"></b><span class="muted" style="font-weight:700" id="mtScore"></span></div>
       <div class="bar"><i id="mtBar"></i></div>
@@ -265,6 +270,100 @@
 
   <!-- CHEAT SHEET -->
   <section id="sheet">
+    <div data-unit="u6">
+    <h2 class="unit-h">🦦 Unit 6 · Communities, Biodiversity & Populations</h2>
+    <div class="panel warn">
+      <h2>⚠️ Easy-to-miss stuff</h2>
+      <ul style="padding-left:20px;margin:0;font-weight:600">
+        <li><b>Abundance</b> = how MANY individuals. <b>Richness</b> = how many KINDS. A net with 65 worms and midges (2 kinds) has LOWER richness than one with 15 bugs of 5 kinds.</li>
+        <li><b>Invasive</b> = nonnative <b>and</b> harmful. Not every nonnative species is invasive.</li>
+        <li><b>Not all apex predators are keystone species</b>, but many keystone species are predators.</li>
+        <li>In a trophic cascade, each step <b>flips</b> the effect: orcas ⬆️ → otters ⬇️ → urchins ⬆️ → kelp ⬇️.</li>
+        <li>Grass → grasshoppers → mice, then add snakes: mice ⬇️ → grasshoppers ⬆️ → grass <b>⬇️</b>.</li>
+        <li><b>E is for Exit</b>: emigration REMOVES. Immigration (moving IN) adds.</li>
+        <li>Carrying capacity depends on <b>resources</b>, not on how many animals are alive right now. An ice storm that kills half the mice does NOT change K if the food comes back.</li>
+        <li>Real populations don’t stop at exactly K. They <b>overshoot and crash</b>, or bounce around K.</li>
+        <li>One year of data can be misleading. Use <b>averages over many years</b>.</li>
+        <li>Mycorrhizae and rhizobia trade <b>matter</b>, not food, so a food web arrow can’t show them.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>🌿 Types of species & niches</h2>
+      <div class="scroll"><table>
+        <tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><b>Niche</b></td><td>a species’ specific ecological role</td><td>what it eats, where it lives</td></tr>
+        <tr><td><b>Generalist</b></td><td>broad niche</td><td>raccoon</td></tr>
+        <tr><td><b>Specialist</b></td><td>narrow niche</td><td>koala, panda</td></tr>
+        <tr><td><b>Native</b></td><td>naturally from here</td><td>white-tailed deer</td></tr>
+        <tr><td><b>Nonnative</b></td><td>introduced from elsewhere</td><td>garden tulips</td></tr>
+        <tr><td><b>Invasive</b></td><td>nonnative + disrupts the ecosystem</td><td>emerald ash borer, spotted lanternfly</td></tr>
+        <tr><td><b>Keystone</b></td><td>unique role; big direct + indirect effects</td><td>sea otter, Paine’s starfish</td></tr>
+        <tr><td><b>Indicator</b></td><td>presence/absence shows ecosystem quality</td><td>mayflies, stoneflies</td></tr>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>🦦 Trophic cascades & keystone species</h2>
+      <div class="spheres">
+        <div><b>Paine’s starfish</b>remove starfish → mussels take over → species 15 → 7</div>
+        <div><b>Kelp forest</b>orcas ⬆️ → otters ⬇️ → urchins ⬆️ → kelp ⬇️</div>
+        <div><b>Piper plant</b>add beetles → ants ⬇️ → caterpillars ⬆️ → leaves ⬇️ (≈1,800 vs ≈850 cm²)</div>
+        <div><b>Green world</b>predators keep herbivores in check (top-down), so plants survive</div>
+        <div><b>Bottom-up</b>the amount of producers limits the levels above</div>
+        <div><b>Serengeti</b>rinderpest vaccine (1960) → wildebeest ≈250,000 → ≈1.2 million (K)</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🦟 Measuring biodiversity in a stream</h2>
+      <div class="spheres">
+        <div><b>Abundance</b>number of individuals</div>
+        <div><b>Species richness</b>number of different kinds</div>
+        <div><b>Biodiversity</b>variety of life; richness is one way to measure it</div>
+        <div><b>Sensitive 👍</b>mayflies, stoneflies, caddisflies = clean water</div>
+        <div><b>Tolerant 👎</b>aquatic worms, midge larvae = can survive pollution</div>
+        <div><b>Average</b>add all values ÷ how many values</div>
+      </div>
+      <p style="font-weight:600;margin-bottom:0">Pigeon Creek vs. Crum Creek: 2003 alone was only 5 points apart (61 vs 56), but the 20-year averages were <b>85 vs 61</b>. More pavement in Crum Creek’s watershed → runoff → sediment on the bottom (20% → 60%) → stoneflies 6 → 0, midges 8 → 16.</p>
+    </div>
+    <div class="panel">
+      <h2>🦎 Adaptations</h2>
+      <div class="scroll"><table>
+        <tr><th>Structural (body)</th><th>Behavioral (action)</th></tr>
+        <tr><td>camouflage (goldenrod spider, owl)</td><td>hibernation (bears, bees)</td></tr>
+        <tr><td>toxins: bite or spines (scorpion, lionfish)</td><td>migration (birds, humpback whales)</td></tr>
+        <tr><td>warning coloration (poison dart frog)</td><td>nocturnal (bats, owls)</td></tr>
+        <tr><td>mimicry (viceroy looks like monarch)</td><td>living in herds, schools or groups</td></tr>
+        <tr><td>claws, fangs, long legs, beaks, fur</td><td>stinging, squeezing, burrowing</td></tr>
+      </table></div>
+      <p style="font-weight:600;margin-bottom:0">🦈 <b>Predator</b> adaptations help CATCH food. 🐇 <b>Prey</b> adaptations help AVOID being eaten.</p>
+    </div>
+    <div class="panel">
+      <h2>➕➖ Population change</h2>
+      <div class="diagram"><div style="font-size:20px"><b>Nₜ = N₀ + (B − D) + (I − E)</b></div></div>
+      <div class="spheres">
+        <div><b>B</b>births · adds</div><div><b>D</b>deaths · removes</div>
+        <div><b>I</b>immigration (moving IN) · adds</div><div><b>E</b>emigration (Exit) · removes</div>
+        <div><b>Density</b>number ÷ area</div><div><b>Example</b>200 trout + 30 + 20 = 250</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>📈 Growth & limits</h2>
+      <div class="spheres">
+        <div><b>J curve</b>exponential: unlimited food & space, faster and faster</div>
+        <div><b>S curve</b>logistic: fast (A), slowing (B), levels off at K (C)</div>
+        <div><b>K</b>carrying capacity: largest population supported long-term</div>
+        <div><b>Overshoot</b>grows past what the food can support → dieback (crash)</div>
+        <div><b>Density-dependent</b>stronger when crowded · biotic: competition, disease, predation, waste</div>
+        <div><b>Density-independent</b>same no matter what · abiotic: fire, flood, drought, cold, heat</div>
+      </div>
+      <div class="scroll" style="margin-top:10px"><table>
+        <tr><th>Case</th><th>What happened</th></tr>
+        <tr><td>🦌 St. Matthew reindeer</td><td>29 (1944) → 1,350 (1957) → ≈6,000 (1963) → 42 (1966). No predators, I and E ≈ 0. Lichen ran out (DD) + brutal winter (DI).</td></tr>
+        <tr><td>🦌 Pennsylvania deer</td><td>≈1,000 (1905) → ≈1,000,000 (1928). No predators, young forest, Buck Law. Doe hunting from the 1930s kept it from crashing.</td></tr>
+        <tr><td>🐁 Mouse simulation</td><td>K ≈ food: about 20 with 20 food, about 40 with 40 food, about 60 together.</td></tr>
+        <tr><td>🦬 Serengeti wildebeest</td><td>Rinderpest vaccine in 1960 → S curve leveling off near 1.2 million.</td></tr>
+      </table></div>
+    </div>
+    </div>
     <div data-unit="u5">
     <h2 class="unit-h">⚡ Unit 5 · Energy Flow & Matter Cycling</h2>
     <div class="panel warn">
@@ -734,10 +833,206 @@ const MATH5=[
  ['In that caterpillar model, what PERCENT of the leaf energy was lost as waste + heat?',85,0.6,'(100 + 70) ÷ 200 × 100','170 ÷ 200 × 100 = <b>85%</b>. That’s the "other 90%" idea.'],
 ];
 
+/* ===================== UNIT 6: COMMUNITIES, BIODIVERSITY & POPULATIONS ===================== */
+const CARDS6=[
+ ['role','Niche','The specific ecological role a species plays: where it lives, what it eats, and how it interacts with everything around it.'],
+ ['role','Generalist','A species with a BROAD niche. It can live in many places, eat many foods and handle a wide range of conditions. Example: raccoon.'],
+ ['role','Specialist','A species with a NARROW niche. It lives in one habitat, eats one or a few foods, or tolerates only a narrow range of conditions. Example: koala (only eucalyptus).'],
+ ['role','Native species','A species that naturally originated in that ecosystem.'],
+ ['role','Nonnative species','A species introduced to an ecosystem where it was not found before.'],
+ ['role','Invasive species','A NONnative species that disrupts the ecosystem. Examples in PA: emerald ash borer, spotted lanternfly, garlic mustard.'],
+ ['role','Keystone species','A species that plays a unique role in how the ecosystem works. It has direct AND indirect effects on the abundance and number of species. Remove it and the ecosystem changes a lot.'],
+ ['role','Indicator species','A species whose presence or absence tells you about the quality of an ecosystem. Example: mayfly and stonefly nymphs = clean stream.'],
+ ['role','Interdependent factor','A factor that affects other factors and causes a ripple effect in an ecosystem. Populations are affected by other populations AND by abiotic factors.'],
+ ['role','Are all apex predators keystone species?','No! NOT all apex predators are keystone species, but MANY keystone species are predators. Not all species have strong interactions; removing some has little or no effect.'],
+ ['role','Mycorrhizal fungus + oak tree','A mutualism that trades MATTER: the tree gives the fungus sugar; the fungus threads pull phosphorus and water from the soil for the tree. (Phosphorus cycle!)'],
+ ['role','Rhizobia + soybean','A mutualism that trades MATTER: the soybean gives sugar; rhizobia turn nitrogen gas (N₂) into usable nitrogen. (Nitrogen cycle!) A food web arrow can’t show it because neither eats the other.'],
+ ['role','The oxpecker case','Textbooks called oxpeckers + cattle mutualism. A scientist tested it: ticks on cattle didn’t change, and oxpeckers kept wounds open to feed. New signs: oxpecker +, cattle −. Science changes when new evidence comes in!'],
+ ['casc','Trophic cascade','When the indirect effects of an organism are passed down a food chain. Example: orcas eat otters → more urchins → less kelp.'],
+ ['casc','Top-down control','Predators at the top control the populations below them. (The “green world” idea.)'],
+ ['casc','Bottom-up control','The amount of producers (food) controls the levels above. Before the 1960s most ecologists thought this was the ONLY control.'],
+ ['casc','Green world hypothesis','The world is green because predators keep herbivores in check, so herbivores can’t eat all the plants. That’s top-down control.'],
+ ['casc','Paine’s starfish experiment','Robert Paine removed Pisaster starfish from rocks at Mukkaw Bay. Starfish eat mussels, so mussels took over: species dropped from 15 → 8 → 7 → almost all mussels. Control plots didn’t change. The starfish is a KEYSTONE species.'],
+ ['casc','Sea otters, urchins & kelp','Sea otters eat sea urchins, which eat kelp. In the 1990s orcas (the apex predator) began eating otters → otters decreased, urchins increased, kelp decreased.'],
+ ['casc','Piper plant, ants & beetles','Ants live in piper plants and remove caterpillars. Adding beetles that eat ants → fewer ants → more caterpillars → less leaf area (about 1,800 cm² without beetles vs about 850 cm² with beetles after 18 months).'],
+ ['casc','Serengeti wildebeest','In 1960 cattle were vaccinated against rinderpest, a disease that also killed wildebeest. The wildebeest grew from about 250,000 to about 1.2 million, then leveled off at carrying capacity.'],
+ ['bio','Abundance','The NUMBER of individual organisms you count.'],
+ ['bio','Species richness','The number of DIFFERENT kinds of organisms you find.'],
+ ['bio','Biodiversity','The variety of life in an area. Species richness is one simple way to measure it.'],
+ ['bio','Macroinvertebrates','Animals with no backbone that are big enough to see without a microscope: insect larvae, worms, crayfish. Scientists count them to check stream health.'],
+ ['bio','Pollution-sensitive organisms','Need clean water: mayfly, stonefly and caddisfly nymphs/larvae. Finding them = healthy stream.'],
+ ['bio','Pollution-tolerant organisms','Can survive in polluted water: aquatic worms and midge larvae. A stream with ONLY these is probably polluted.'],
+ ['bio','Biotic Integrity Score','A 0–100 stream health score based on the kinds and variety of macroinvertebrates. Higher = healthier.'],
+ ['bio','Average (mean)','Add up all the values, then divide by how many values there are. Averages over many years are more reliable than one year.'],
+ ['bio','Watershed','All the land that drains into a stream. More pavement in the watershed → more runoff → more sediment covering the stream bottom → fewer sensitive species.'],
+ ['adapt','Adaptation','A structure or behavior that helps an organism survive in its environment.'],
+ ['adapt','Structural adaptation','A PHYSICAL feature that helps an organism survive: body part, shape, color or size. Examples: camouflage, claws, fangs, fur, different beaks.'],
+ ['adapt','Behavioral adaptation','An ACTION that helps an organism survive. Examples: hibernation, migration, being nocturnal, living in herds or schools.'],
+ ['adapt','Camouflage','Coloring that lets an organism blend in with its surroundings. Examples: goldenrod spider, owl.'],
+ ['adapt','Toxins','Poison delivered by a bite or spines. Examples: scorpion, snakes, lionfish.'],
+ ['adapt','Warning coloration','Bright colors that show the organism is dangerous. Examples: poison dart frog, blue-ringed octopus.'],
+ ['adapt','Mimicry','One organism’s features or actions LOOK like those of a different, more dangerous organism. Example: viceroy butterfly looks like the poisonous monarch.'],
+ ['adapt','Hibernation / Migration / Nocturnal','Hibernation: spending the season dormant (bears, bees). Migration: moving to different places (birds, humpback whales). Nocturnal: active at night (bats, owls).'],
+ ['adapt','Predator vs. prey adaptations','Predator adaptations help CATCH food (venom, speed, sharp teeth and claws). Prey adaptations help AVOID being eaten (warning colors, poison, hiding, groups, running fast).'],
+ ['adapt','Competition (and adaptations)','When 2 or more organisms fight for the same limited resource. Competition leads a population to become better suited to its environment with specialized adaptations.'],
+ ['pop','Population','A group of the same species living in the same area at the same time.'],
+ ['pop','Population density','Number of individuals per unit of area. Density = number ÷ area. 200 deer ÷ 10 square miles = 20 deer per square mile.'],
+ ['pop','B, D, I, E','Births (add), Deaths (remove), Immigration = moving IN (add), Emigration = moving OUT, “E for Exit” (remove).'],
+ ['pop','Population change equation','Nₜ = N₀ + (B − D) + (I − E)\nN₀ = starting population · Nₜ = later population\n(B − D) = natural change · (I − E) = net immigration'],
+ ['grow','Exponential growth (J curve)','When a population has all the food and space it needs, it grows RAPIDLY, and the bigger it gets the faster it grows. Makes a J-shaped curve.'],
+ ['grow','Logistic growth (S curve)','Fast growth that slows down and levels off at carrying capacity (K). Makes an S-shaped curve.'],
+ ['grow','Carrying capacity (K)','The LARGEST population an environment can support over a long period of time. At K, births + moving in ≈ deaths + moving out, so the population bounces a little above and below K.'],
+ ['grow','Limiting factor','Anything that LIMITS the growth of a population: food, water, space, predators, disease, competition.'],
+ ['grow','Density-dependent factor','Gets STRONGER as the population gets more crowded. Usually biotic (living): competition, disease, predation, waste buildup.'],
+ ['grow','Density-independent factor','Its effect does NOT depend on crowding: each animal has the same chance of being hit. Usually abiotic: floods, wildfires, drought, heat waves, sudden cold, deep snow.'],
+ ['grow','Overshoot & dieback','Overshoot: a population grows bigger than its food supply can support for long. Dieback (crash): many die when the food runs out.'],
+ ['grow','St. Matthew Island reindeer','29 reindeer released in 1944 → 1,350 in 1957 → about 6,000 in 1963 (exponential). Lichen ran out (density-dependent) + a brutal winter 1963–64 (density-independent) → only 42 left in 1966. No predators, no way to move in or out.'],
+ ['grow','Pennsylvania deer','Almost gone by 1900. Then: no wolves or mountain lions, lots of young forest after logging, the 1907 Buck Law protecting does, and restocking → about 1,000 deer in 1905 to about 1,000,000 by 1928. Doe hunting seasons (1930s) cut the herd so it didn’t crash like St. Matthew.'],
+];
+const QS6=[
+ ['role','A species whose presence or absence tells you about the quality of an ecosystem is a(n)…',['indicator species','keystone species','invasive species','generalist'],'Mayflies and stoneflies are indicators of clean streams.'],
+ ['role','Which species has the BROADEST niche?',['A raccoon that eats almost anything and lives in cities, forests and farms','A koala that eats only eucalyptus leaves','A panda that eats only bamboo','A fish that lives in one cave pool'],'Generalists have broad niches: many foods, many places.'],
+ ['role','Emerald ash borer came from Asia and kills ash trees all over Pennsylvania. It is…',['an invasive species','a native species','a keystone species','an indicator species'],'Nonnative AND disrupts the ecosystem = invasive.'],
+ ['role','What is the difference between a nonnative and an invasive species?',['An invasive species is nonnative AND disrupts the ecosystem','They mean exactly the same thing','Invasive species are always native','Nonnative species always cause harm'],'Some nonnative species fit in without much harm. Invasive ones cause damage.'],
+ ['role','Which statement about keystone species is TRUE?',['Many keystone species are predators, but not all apex predators are keystone species','Every apex predator is a keystone species','Keystone species never affect other species','Removing any species always has a huge effect'],'Not all species have strong interactions; removing some has little or no effect.'],
+ ['role','An interdependent factor is one that…',['affects other factors and causes a ripple effect in the ecosystem','only affects itself','is always a predator','never changes'],'Populations are affected by other populations AND by abiotic factors.'],
+ ['role','In the mycorrhizal fungus + oak tree mutualism, what does the FUNGUS give the tree?',['Phosphorus and water from the soil','Sugar','Nitrogen gas','Sunlight'],'The tree gives the fungus sugar; the fungus gives phosphorus and water. That’s the phosphorus cycle.'],
+ ['role','Why can’t a food web arrow show the soybean–rhizobia relationship?',['Neither one eats the other. They trade matter (sugar and usable nitrogen)','Rhizobia eat the soybean','The soybean eats the rhizobia','Bacteria are never in ecosystems'],'Food web arrows show who EATS whom. These partners trade.'],
+ ['role','A farmer plants soybeans in a field with NO rhizobia. What happens, and what could fix it?',['The soybeans lack usable nitrogen and grow poorly; add nitrogen fertilizer','They grow faster; nothing needed','They get too much phosphorus; add water','Nothing changes'],'Without rhizobia, the soybean can’t get nitrogen from the air.'],
+ ['role','How could soybeans with rhizobia help the Susquehanna River and Chesapeake Bay?',['Less nitrogen fertilizer runs off, so less eutrophication and fewer dead zones','The soybeans clean the water','Rhizobia eat algae','It adds more nitrogen to the bay'],'Less fertilizer runoff = less algae overgrowth.'],
+ ['role','In the oxpecker study, which TWO findings show oxpeckers do NOT help cattle?',['Tick numbers were the same with or without oxpeckers, and wounds healed slower with oxpeckers','Oxpeckers eat ticks and earwax','Cattle like oxpeckers','Oxpeckers ride on zebras too'],'Evidence A and B. Eating some ticks (C) doesn’t prove they help.'],
+ ['role','Based on the evidence, the oxpecker–cattle relationship is best described as…',['Parasitism: oxpecker +, cattle −','Mutualism: +/+','Commensalism: +/0','Competition: −/−'],'The oxpeckers feed on open wounds and keep them from healing.'],
+ ['role','What does the oxpecker case show about how science works?',['Ideas get revised when new evidence comes in, even textbook ideas','Textbooks are never wrong','Scientists never test old ideas','Evidence doesn’t matter'],'Science is always open to testing.'],
+ ['role','A remora attaches to a shark and eats scraps. The shark isn’t helped or harmed. Which interaction?',['Commensalism','Mutualism','Parasitism','Predation'],'+/0.'],
+ ['role','Which observation would best show a sea lamprey is a PARASITE, not a predator?',['It stays attached and feeds on a trout’s blood for days while the trout is still alive','It eats many small fish each day','It eats the same food as the trout','It hides from predators on the trout'],'Parasites usually feed over time without killing the host right away.'],
+ ['casc','A trophic cascade is…',['when indirect effects of an organism are passed down a food chain','when energy increases up a food chain','a waterfall in a river','when every species has equal effects'],'Orcas → otters → urchins → kelp is a classic one.'],
+ ['casc','True or false: all members of a food web are equal in abundance and in their effects on each other.',['False: some species (like keystone species) have much bigger effects','True','True, but only in oceans','False: only producers matter'],'That’s the whole point of the film “Some Animals Are More Equal than Others.”'],
+ ['casc','Why were mussels able to cover the rocks in Paine’s experiment?',['Starfish eat mussels, so without starfish the mussels had no predator and grew unchecked','Paine added more mussels','Starfish took up all the room','Starfish competed with mussels for food'],'Remove the predator → the prey takes over.'],
+ ['casc','After Paine removed the starfish, species dropped from 15 to about 7, and the control plots stayed the same. What does this show?',['Keystone species are critical to the diversity and stability of an ecosystem','Removing a predator always makes all prey increase','Producers disappearing makes predators increase','Starfish are producers'],'Only statement I was supported.'],
+ ['casc','In the 1997 kelp forest food chain, which was the APEX predator?',['Killer whales (orcas)','Sea otters','Sea urchins','Kelp'],'Orcas started eating sea otters in the 1990s.'],
+ ['casc','When orcas started eating sea otters, the otters ___, the urchins ___, and the kelp ___.',['decreased, increased, decreased','decreased, decreased, decreased','increased, decreased, increased','increased, increased, increased'],'Fewer otters → more urchins → urchins eat more kelp.'],
+ ['casc','In the otter data, more sea urchin biomass was associated with…',['more intense grazing on kelp','greater kelp density','otters eating orcas','more otters'],'More urchins eat more kelp.'],
+ ['casc','How is the “green world” hypothesis different from the old “bottom-up” view?',['It says predators control herbivores from the top down, not just the amount of plants','It says plants control everything','It says there are no predators','It says the world is green because of the ocean'],'Before the 1960s, ecologists thought producers were the only limit.'],
+ ['casc','Food chain: grass → grasshoppers → mice. Snakes that eat mice are added. What happens to the grass?',['It decreases: fewer mice → more grasshoppers → more grass eaten','It increases: snakes eat grass','It stays the same','It increases: fewer grasshoppers'],'Each step flips the effect. That’s a trophic cascade.'],
+ ['casc','Letourneau & Dyer added beetles that eat ants to piper plants. What happened?',['Fewer ants → more caterpillars → less leaf area','More ants → fewer caterpillars → more leaves','Beetles ate the leaves directly','Nothing changed'],'Answer C on the worksheet: a trophic cascade that DEcreased leaf area.'],
+ ['casc','After 18 months, about how much leaf area did plants WITHOUT beetles have compared to plants WITH beetles?',['About 1,800 cm² vs about 850 cm²','About 850 cm² vs about 1,800 cm²','Both about 1,400 cm²','About 2,400 cm² vs about 2,000 cm²'],'Without beetles, leaf area kept growing; with beetles, it dropped.'],
+ ['casc','Do the piper plant results support the green world hypothesis?',['Yes: a predator at the top changed the amount of plant leaves (top-down control)','No: plants controlled everything','No: the beetles ate the plants','No: the ants are producers'],'Change the top → the plants change.'],
+ ['casc','Why did the Serengeti wildebeest population explode after 1960?',['Cattle were vaccinated against rinderpest, a disease that also killed wildebeest','Lions disappeared','It rained more every year','People fed them'],'Disease was a limiting factor. Remove it → growth, until K.'],
+ ['bio','Abundance means…',['the number of individual organisms you count','the number of different kinds','how healthy a stream is','the size of the biggest organism'],'Abundance = how many individuals.'],
+ ['bio','Species richness means…',['the number of different kinds of organisms','the total number of organisms','how rich the soil is','the number of predators'],'Richness = how many kinds.'],
+ ['bio','Stream X: 40 midge larvae and 25 aquatic worms. Stream Y: 5 mayflies, 4 stoneflies, 3 caddisflies, 2 riffle beetles and 1 crayfish. Which is correct?',['Stream Y has higher richness because it has more kinds of organisms','Stream X has higher richness because it has more organisms','Both have the same richness','Stream X is healthier because worms survive pollution'],'X: 65 organisms but 2 kinds. Y: 15 organisms but 5 kinds.'],
+ ['bio','A net catches mostly aquatic worms and midge larvae. The stream is most likely…',['polluted','very clean','frozen','a lake'],'Those are pollution-TOLERANT organisms.'],
+ ['bio','Which organisms are pollution-SENSITIVE?',['Mayflies, stoneflies and caddisflies','Aquatic worms and midge larvae','All macroinvertebrates','Only fish'],'They need clean water, so they are indicator species.'],
+ ['bio','Why should scientists use 20-year averages instead of one year to compare Pigeon Creek and Crum Creek?',['One year can be unusual, so averaging many years gives a more reliable comparison','Averages are always higher','The single year was measured wrong','More years makes the difference smaller'],'In 2003 the creeks were only 5 points apart, but the long-term averages were 85 vs 61.'],
+ ['bio','In 2003 Pigeon Creek scored 61 and Crum Creek 56. Using ONLY that year, which claim is best supported?',['The two sites are about equally healthy','Pigeon Creek is MUCH healthier','Crum Creek is MUCH healthier','Neither creek has any life'],'A 5-point difference is small. That’s why one year alone was misleading.'],
+ ['bio','The 20-year averages were Pigeon Creek 85 and Crum Creek 61. Revised claim?',['Pigeon Creek’s site is much healthier','They are about equally healthy','Crum Creek’s site is much healthier','We can’t tell anything'],'A 24-point difference over 20 years is strong evidence.'],
+ ['bio','USGS found Crum Creek was damaged mainly by development. How can more pavement hurt a stream?',['Rain runs off hard surfaces, carrying sediment that fills the spaces between rocks where mayflies live','Pavement makes the water too clean','Pavement adds oxygen','Pavement feeds the insects'],'Paved land 10% → 30%, sediment 20% → 60%, stoneflies 6 → 0.'],
+ ['bio','A student thinks runoff carries soil that fills spaces between rocks. Which ONE measurement best tests this?',['How much mud and sand covers the rocks on the stream bottom','How cloudy the water is right after a storm','How fast the water flows during a storm','The amount of road salt in the water'],'Measure the thing the idea is about: sediment on the bottom.'],
+ ['bio','In the watershed data (Year 1 → Year 6), which organism disappeared and which increased?',['Stoneflies disappeared (6 → 0); midge larvae increased (8 → 16)','Midges disappeared; stoneflies increased','Mayflies increased','Nothing changed'],'Sensitive species dropped; tolerant species rose.'],
+ ['bio','Why do we care about biodiversity?',['More kinds of species make ecosystems more stable and able to recover, and many species depend on each other','It doesn’t matter','Only so scientists have something to count','Because fewer species is always healthier'],'Many species = more connections and more ways to bounce back.'],
+ ['adapt','An adaptation is…',['a structure or behavior that helps an organism survive in its environment','anything an animal wants','a change during one animal’s life only','always a body part'],'Two types: structural and behavioral.'],
+ ['adapt','Which is a BEHAVIORAL adaptation?',['Fish schooling together','A poison dart frog’s bright colors','A cheetah’s long legs','A hawk’s sharp talons'],'Behaviors are actions.'],
+ ['adapt','Warning coloration on a poisonous frog is a…',['structural prey adaptation','behavioral predator adaptation','behavioral prey adaptation','structural predator adaptation'],'Color is physical (structural), and it keeps the frog from being eaten (prey).'],
+ ['adapt','Bees stinging prey to slow it down is a…',['predator adaptation','prey adaptation','mimicry','hibernation'],'It helps catch food.'],
+ ['adapt','A viceroy butterfly looks like a poisonous monarch. This is…',['mimicry','camouflage','toxins','migration'],'Looking like something more dangerous = mimicry.'],
+ ['adapt','A goldenrod spider blends in with yellow flowers to sneak up on insects. Which adaptation?',['Camouflage: structural, predator','Warning coloration: structural, prey','Migration: behavioral, prey','Mimicry: behavioral, predator'],'Blending in to catch prey.'],
+ ['adapt','Bears spending the winter dormant is an example of…',['hibernation','migration','nocturnal behavior','camouflage'],'Hibernation = spending the season dormant.'],
+ ['adapt','Humpback whales traveling to warm water to breed is…',['migration','hibernation','mimicry','toxins'],'Migration = moving to different places.'],
+ ['adapt','Hummingbirds have thin, long beaks that help them drink nectar. They adapted to…',['get food','avoid predators','survive cold','find mates'],'A beak shape for a food source.'],
+ ['adapt','Zebra stripes confuse lions because lions can’t focus on one zebra. Zebras adapted to…',['avoid predators','catch prey','find water','stay warm'],'A prey adaptation.'],
+ ['adapt','Goats living in groups to protect each other is a…',['behavioral prey adaptation','structural prey adaptation','behavioral predator adaptation','structural predator adaptation'],'Groups = behavior; avoiding being eaten = prey.'],
+ ['adapt','Competition between organisms leads a population to…',['become better suited to its environment with specialized adaptations','stop changing','always go extinct','grow without limits'],'The better-adapted ones survive and reproduce.'],
+ ['pop','Which pair ADDS to a population?',['Births and immigration','Deaths and emigration','Births and deaths','Immigration and emigration'],'B and I add. D and E (E for Exit) remove.'],
+ ['pop','Emigration means…',['individuals move OUT','individuals move IN','individuals are born','individuals die'],'E for Exit.'],
+ ['pop','What is the population change equation?',['Nₜ = N₀ + (B − D) + (I − E)','Nₜ = N₀ − (B + D) − (I + E)','Nₜ = B × D × I × E','Nₜ = N₀ ÷ area'],'Start, plus natural change, plus net immigration.'],
+ ['pop','200 deer live in a 10 square mile woods. What is the population density?',['20 deer per square mile','2,000 deer per square mile','210 deer','190 deer per square mile'],'Density = number ÷ area = 200 ÷ 10.'],
+ ['pop','At the bell, 16 students are in class. 2 arrive late and 1 leaves for the nurse. How many at the end?',['17','19','15','16'],'16 + 2 − 1 = 17. Arriving = immigration, leaving = emigration.'],
+ ['pop','On St. Matthew Island, which TWO letters of the equation were about zero?',['I and E: it’s surrounded by ocean, so no reindeer could move in or out','B and D','B and I','D and E'],'Only births and deaths changed the herd.'],
+ ['pop','The last reindeer on St. Matthew died by the 1980s. Which letter became zero, and why?',['B: the 41 females and 1 male (who probably couldn’t reproduce) had no calves','D: nobody died','I: too many moved in','E: they all swam away'],'With no births, deaths eventually took them all.'],
+ ['grow','A population with plenty of food and space grows faster and faster. This is…',['exponential growth (J curve)','logistic growth (S curve)','carrying capacity','a crash'],'Bigger population → more added each time.'],
+ ['grow','Carrying capacity (K) is…',['the largest population an environment can support over a long time','the fastest a population can grow','the starting population','the number of predators'],'At K, the population stops growing on average.'],
+ ['grow','On an S curve, where is growth FAST with plenty of resources?',['At the bottom-middle (point A)','At the top where it levels off (point C)','Where growth is slowing (point B)','Nowhere'],'A = fast, B = slowing as limits matter, C = at K.'],
+ ['grow','A bacterium doubles every generation: 2, 4, 8, 16, 32, 64. As the population gets bigger, it grows…',['faster','slower','at the same speed','backwards'],'From generation 1→2 it added 2, but from 5→6 it added 32. That’s a J curve.'],
+ ['grow','Which factor gets STRONGER as a deer population grows?',['Competition for food','A flood','A cold snap','A wildfire'],'Competition is density-dependent.'],
+ ['grow','Which limiting factor does NOT get stronger when mice are more crowded?',['A flood','Disease spreading between mice','Competition for seeds','Owls hunting mice'],'A flood hits everyone the same: density-independent.'],
+ ['grow','Density-dependent factors are usually ___; density-independent factors are usually ___.',['biotic (living); abiotic (nonliving)','abiotic; biotic','always weather; always animals','the same thing'],'Competition, disease, predation vs. fire, flood, drought, cold.'],
+ ['grow','A forest feeds 20 mice every year. An ice storm kills half the mice, and next year the food is back to normal. What is K after the storm?',['20 mice, because the food supply did not change','10 mice, because half died','40 mice','0 mice'],'K depends on resources, not on how many are alive right now.'],
+ ['grow','Emerald ash borer kills most ash trees, and ash seeds are a big part of the mice’s food. What happens to K for mice?',['It decreases, because the forest produces less food for mice','It increases','It stays the same because mice eat other seeds','It stays the same because only the population changes'],'Less food → lower carrying capacity.'],
+ ['grow','Moose grow to 2,000 on an island that can only support about 800. What most likely happens next?',['The population drops sharply','It keeps growing','It stays at 2,000','It drops to exactly 800 and stays there'],'That’s overshoot → dieback. Real populations don’t stop at exactly K.'],
+ ['grow','From 1944 to 1963, the St. Matthew reindeer showed…',['exponential (J) growth','logistic (S) growth','no growth','a steady decline'],'29 → 1,350 → about 6,000, adding more each year.'],
+ ['grow','In 1957 Klein saw lichen patches already trampled and overgrazed. What does this suggest?',['The herd was already putting pressure on its food supply','The reindeer were starving in 1957','There were predators on the island','The lichen was growing faster'],'An early warning sign of overshoot.'],
+ ['grow','The lichen running out because so many reindeer ate it is…',['density-dependent','density-independent','not a limiting factor','immigration'],'The more reindeer, the stronger the effect.'],
+ ['grow','Deep snow and ice in the winter of 1963–64 is…',['density-independent','density-dependent','a birth','a keystone species'],'Weather hits each animal the same no matter how crowded.'],
+ ['grow','About how many St. Matthew reindeer died between 1963 and 1966?',['About 5,958','About 6,042','About 1,350','About 42'],'6,000 − 42 = 5,958.'],
+ ['grow','From about 1,000 deer in 1905 to about 1,000,000 in 1928, Pennsylvania deer showed…',['exponential (J) growth','logistic (S) growth','a crash','no change'],'The herd doubled about every 2–3 years.'],
+ ['grow','Which TWO things let Pennsylvania’s deer grow so fast?',['No wolves or mountain lions, and lots of young forest for food (plus the Buck Law protecting does)','Too many hunters and no food','Harsh winters and disease','Wolves and mountain lions'],'No predators + lots of food = J curve.'],
+ ['grow','Why did Pennsylvania’s deer NOT crash to almost zero like the St. Matthew reindeer?',['Starting in 1928, doe hunting seasons cut the herd down before it destroyed all its food','Deer can’t starve','Wolves came back right away','The reindeer moved to Pennsylvania'],'Hunting acted like a predator, keeping the herd closer to K.'],
+ ['grow','The number of bucks harvested by hunters went up. Could the harvest go up even if the deer population stayed the same?',['Yes: for example, more hunters or longer seasons','No, never','Only if deer immigrate from Ohio','Only if the deer are counted twice'],'A harvest count isn’t a population count.'],
+ ['grow','In the mouse simulation, which group’s population ended higher: 20 food or 40 food per round?',['40 food: more food means a higher carrying capacity','20 food','They were the same','Neither had mice left'],'K ≈ the food supply.'],
+ ['grow','K was about 20 mice in the 20-food woodlot and about 40 in the 40-food woodlot. Take down the fence. About what is K for the whole area?',['About 60 mice','About 20 mice','About 40 mice','About 800 mice'],'1 food per mouse: 20 + 40 = 60.'],
+ ['grow','Wildebeest numbers bounced around about 1,200,000 from the late 1970s to 2006. Why is that average a better estimate of K than the highest count?',['Populations at K bounce a little above and below it, so the middle level is the long-term number','The highest count is always correct','Wildebeest can’t be counted','K is always the lowest count'],'K is a long-term average, not a peak.'],
+];
+const ROUNDS6={
+ species:{label:'🌿 Types of species',prompt:'Which type of species is this?',
+   bins:['🏡 Native','✈️ Nonnative','🚨 Invasive','🔑 Keystone','🔬 Indicator'],
+   items:[['White-tailed deer in a PA forest',0,'Naturally from here.'],['Emerald ash borer killing PA ash trees',2,'Nonnative AND harmful.'],['Spotted lanternfly damaging grapevines',2,'Nonnative AND harmful.'],['Paine’s starfish: remove it and mussels take over',3,'A unique role that holds the ecosystem together.'],
+     ['Sea otters keeping urchins from eating all the kelp',3,'Keystone predator.'],['Stonefly nymphs that only live in clean streams',4,'Their presence shows water quality.'],['Mayfly nymphs in a stream sample',4,'Pollution-sensitive = indicator.'],['A garden tulip planted in PA that doesn’t spread',1,'Introduced, but not disrupting anything.'],
+     ['Garlic mustard taking over the forest floor',2,'Crowds out native wildflowers.'],['Eastern hemlock, PA’s state tree',0,'Naturally from here.']]},
+ adapt:{label:'🦎 Structural or behavioral?',prompt:'Is this a STRUCTURAL (body) or BEHAVIORAL (action) adaptation?',
+   bins:['🦴 Structural','🏃 Behavioral'],
+   items:[['A cheetah’s long legs for speed',0,'Body part.'],['Fish schooling together',1,'An action.'],['A rattlesnake’s venom',0,'Physical feature.'],['Bears hibernating',1,'An action.'],['Poison dart frog’s bright colors',0,'Color is physical.'],
+     ['Birds migrating south',1,'An action.'],['Owls hunting at night',1,'Nocturnal behavior.'],['A goldenrod spider’s yellow color',0,'Camouflage = physical.'],['Goats living in groups',1,'An action.'],['A hawk’s sharp talons',0,'Body part.'],['A turtle’s hard shell',0,'Body part.'],['An anaconda squeezing its prey',1,'An action.']]},
+ pp:{label:'🦈 Predator or prey adaptation?',prompt:'Does this help CATCH food (predator) or AVOID being eaten (prey)?',
+   bins:['🦈 Predator','🐇 Prey'],
+   items:[['Bees stinging prey to slow it down',0,'Helps catch food.'],['Warning colors on a poisonous frog',1,'Says “don’t eat me.”'],['A cheetah’s speed',0,'Catches prey.'],['A goldenrod spider hiding on a flower to ambush insects',0,'Camouflage to catch food.'],
+     ['Zebra stripes that confuse lions',1,'Avoids being caught.'],['A rattlesnake’s venom',0,'Kills prey.'],['A killdeer faking a broken wing to lead predators away from its nest',1,'Protects the chicks.'],['A pancake tortoise squeezing into rock cracks',1,'Hiding.'],['A shark’s rows of sharp teeth',0,'Catches food.'],['Gophers digging burrows',1,'Hiding underground.']]},
+ dd:{label:'📉 Density-dependent or independent?',prompt:'Does this limiting factor get stronger when the population is crowded?',
+   bins:['👥 Density-dependent','🌪️ Density-independent'],
+   items:[['Competition for food within the population',0,'More animals = more competition.'],['Wildfire',1,'Burns everyone the same.'],['Disease spreading between animals',0,'Spreads faster when crowded.'],['Sudden extreme cold',1,'Weather.'],['Owls hunting mice',0,'More mice = easier hunting.'],
+     ['Buildup of waste',0,'More animals = more waste.'],['Drought',1,'Weather.'],['Heat wave',1,'Weather.'],['A flood',1,'Hits every animal the same.'],['Lichen running out on St. Matthew Island',0,'More reindeer ate it faster.'],['Deep snow in the winter of 1963–64',1,'Weather.']]},
+ bdie:{label:'➕➖ B, D, I or E?',prompt:'Which letter of the population equation is this?',
+   bins:['👶 Births (B)','💀 Deaths (D)','➡️ Immigration (I)','⬅️ Emigration (E)'],
+   items:[['10 goslings hatch at the school pond',0,'New individuals born.'],['24 geese fly away to other ponds',3,'Moving OUT (E for Exit).'],['35 mallards fly into a Susquehanna River marsh',2,'Moving IN.'],['A student arrives late to class',2,'Moving IN.'],['A student leaves for the nurse',3,'Moving OUT.'],
+     ['A fox catches and eats a rabbit',1,'An individual dies.'],['50 fawns are born in a park',0,'Births.'],['Reindeer starve in the winter of 1963–64',1,'Deaths.'],['Robins move into Bartram’s Garden',2,'Immigration.']]},
+ casc:{label:'🦦 Trophic cascade: up or down?',prompt:'Orcas start eating sea otters. What happens to this?',
+   bins:['⬆️ Increases','⬇️ Decreases'],
+   items:[['Sea otters',1,'Orcas eat them.'],['Sea urchins',0,'Fewer otters eating them.'],['Kelp',1,'More urchins grazing.'],['Grazing intensity on kelp',0,'More urchins = more grazing.']]},
+ curve:{label:'📈 J curve or S curve?',prompt:'Exponential (J) or logistic (S) growth?',
+   bins:['📈 J curve (exponential)','〰️ S curve (logistic)'],
+   items:[['Bacteria doubling with unlimited food: 2, 4, 8, 16, 32, 64',0,'Faster and faster.'],['St. Matthew reindeer, 1944 to 1963',0,'29 → 6,000 with no limits yet.'],['PA deer, 1905 to 1928',0,'Doubling every 2–3 years.'],['Serengeti wildebeest leveling off near 1.2 million',1,'Grew, then leveled at K.'],
+     ['A mouse population that grows, then bounces around its food level',1,'Leveled off at K.'],['Growth that slows down as limiting factors start to matter',1,'The bend of the S.']]},
+};
+const MATH6=[
+ ['Density: 200 deer live in a 10 square mile woods. How many deer per square mile?',20,0.01,'Density = number ÷ area.','200 ÷ 10 = <b>20 deer per square mile</b>'],
+ ['Robins in Bartram’s Garden (practice numbers): N₀ = 1,000, B = 200, D = 100, I = 80, E = 50. Find Nₜ.',1130,0.01,'Step 1: B − D. Step 2: I − E. Step 3: N₀ + both.','(200 − 100) = 100 · (80 − 50) = 30 · 1,000 + 100 + 30 = <b>1,130</b>'],
+ ['Brook trout (PA’s state fish): N₀ = 200, B = 150, D = 120, I = 30, E = 10. Find Nₜ.',250,0.01,'B − D = 30, I − E = 20.','150 − 120 = 30 · 30 − 10 = 20 · 200 + 30 + 20 = <b>250</b>'],
+ ['Canada geese: 40 geese in April. 10 goslings hatch, 6 geese die, none arrive, and 24 fly away. Find Nₜ.',20,0.01,'B = 10, D = 6, I = 0, E = 24.','(10 − 6) = 4 · (0 − 24) = −24 · 40 + 4 − 24 = <b>20</b> (the population went DOWN)'],
+ ['35 mallards fly into a Susquehanna River marsh and 15 fly out. What is the net immigration (I − E)?',20,0.01,'I − E','35 − 15 = <b>20</b>'],
+ ['A park starts with 100 deer and ends with 130. No deer moved in or out. 50 fawns were born. How many deer died?',20,0.01,'It went up by 30, so B − D = 30.','130 − 100 = 30 · 50 − D = 30 → D = <b>20</b>'],
+ ['A pond has 80 frogs. 30 are born, 10 die, 5 move in and 15 move out. Find Nₜ.',90,0.01,'(B − D) + (I − E)','(30 − 10) = 20 · (5 − 15) = −10 · 80 + 20 − 10 = <b>90</b>'],
+ ['Class: 16 students at the bell, 2 arrive late, 1 leaves for the nurse. How many at the end?',17,0.01,'Immigration adds, emigration removes.','16 + 2 − 1 = <b>17</b>'],
+ ['St. Matthew Island: about 6,000 reindeer in 1963 and 42 in 1966. About how many died?',5958,0.01,'Subtract.','6,000 − 42 = <b>5,958</b>'],
+ ['St. Matthew Island is about 32 miles long and 4 miles wide. About how many square miles is that?',128,0.01,'Area of a rectangle = length × width.','32 × 4 = <b>128 square miles</b>. (6,000 reindeer ÷ 128 ≈ 47 per square mile, matching Klein’s number!)'],
+ ['St. Matthew started with 29 reindeer in 1944: 24 females and the rest males. How many males?',5,0.01,'29 − 24','29 − 24 = <b>5 males</b>'],
+ ['Doubling: a bacterium splits every generation. Generation 1 has 2 cells. How many in generation 6?',64,0.01,'2, 4, 8, 16, 32, …','2 → 4 → 8 → 16 → 32 → <b>64</b>'],
+ ['How many bacteria were ADDED from generation 5 (32) to generation 6 (64)?',32,0.01,'64 − 32','<b>32</b>, compared to only 2 added from generation 1 to 2. Faster and faster = J curve.'],
+ ['Pigeon Creek scores 2002–2006 were 78, 61, 79, 97 and 82. What is the SUM?',397,0.01,'Add them all.','78 + 61 + 79 + 97 + 82 = <b>397</b>'],
+ ['Now find Pigeon Creek’s 5-year AVERAGE.',79.4,0.01,'sum ÷ how many values','397 ÷ 5 = <b>79.4</b>'],
+ ['Crum Creek scores 2002–2006 were 64, 56, 60, 62 and 63. Find the 5-year average.',61,0.01,'Add, then divide by 5.','64 + 56 + 60 + 62 + 63 = 305 · 305 ÷ 5 = <b>61</b>'],
+ ['Difference between the two 5-year averages (79.4 and 61)?',18.4,0.01,'Subtract.','79.4 − 61 = <b>18.4</b>, much bigger than the 5-point difference in 2003 alone.'],
+ ['Crum Creek biodiversity scores over 4 years: 65, 69, 64 and 62. Find the average.',65,0.01,'Add, then divide by 4.','65 + 69 + 64 + 62 = 260 · 260 ÷ 4 = <b>65</b>'],
+ ['Towers of blocks 4, 6, 5, 9 and 6 tall. If you even them out, how tall is every tower?',6,0.01,'That’s the average.','4 + 6 + 5 + 9 + 6 = 30 · 30 ÷ 5 = <b>6</b>'],
+ ['Net B: 3 mayflies, 3 stoneflies, 2 caddisflies, 2 riffle beetles, 2 midge larvae, 1 aquatic worm. What is the ABUNDANCE (total organisms)?',13,0.01,'Abundance = add up every individual.','3 + 3 + 2 + 2 + 2 + 1 = <b>13</b>'],
+ ['Same Net B. What is the species RICHNESS?',6,0.01,'Count the different kinds.','Mayfly, stonefly, caddisfly, riffle beetle, midge, worm = <b>6 kinds</b>'],
+ ['Watershed: paved land went from 10% in Year 1 to 30% in Year 6. By how many percentage points did it go up?',20,0.01,'Subtract.','30 − 10 = <b>20</b> percentage points (it tripled!)'],
+ ['Mouse woodlots: K is about 20 in one and about 40 in the other. Take down the fence. About what is K for the whole area?',60,0.01,'1 food per mouse, so add the food.','20 + 40 = <b>60 mice</b>'],
+];
+
 /* ===================== UNITS ===================== */
 const UNITS={
  u4:{icon:'🔁',short:'Unit 4: Cycles',name:'Unit 4 · Biogeochemical Cycles',sub:'Carbon, nitrogen & phosphorus cycles + carbon budget math',topics:{b:'Big ideas',c:'Carbon',n:'Nitrogen',p:'Phosphorus'},cards:CARDS4,qs:QS4,rounds:ROUNDS4,math:MATH4},
  u5:{icon:'⚡',short:'Unit 5: Energy Flow',name:'Unit 5 · Energy Flow & Matter Cycling',sub:'Levels of organization, food webs, the 10% rule, matter vs. energy, species interactions',topics:{org:'Levels of organization',web:'Food webs',en:'Energy & 10% rule',mx:'Matter vs. energy',int:'Species interactions'},cards:CARDS5,qs:QS5,rounds:ROUNDS5,math:MATH5},
+ u6:{icon:'🦦',short:'Unit 6: Populations',name:'Unit 6 · Communities, Biodiversity & Populations',sub:'Keystone species, trophic cascades, biodiversity, adaptations, population growth & carrying capacity',topics:{role:'Species roles',casc:'Trophic cascades',bio:'Biodiversity',adapt:'Adaptations',pop:'Population change',grow:'Growth & limits'},cards:CARDS6,qs:QS6,rounds:ROUNDS6,math:MATH6},
 };
 /* joke questions: in every unit, one shows up in each "Everything" quiz */
 const JOKES=[
@@ -746,7 +1041,7 @@ const JOKES=[
  ['fun','How do you know if Zoey is home?',['It smells like lavender','It is quiet','You can’t see any Reismans','You can see the floor'],'Just follow your nose. 💜'],
 ];
 const TOPIC=Object.assign({fun:'😄 Just for fun'},...Object.values(UNITS).map(u=>u.topics));
-let UNIT=store.get('unit','u5'); if(UNIT!=='all'&&!UNITS[UNIT])UNIT='u5';
+let UNIT=store.get('unit','u6'); if(!store.get('seen_u6',false)){UNIT='u6';store.set('seen_u6',true)} if(UNIT!=='all'&&!UNITS[UNIT])UNIT='u6';
 const unitIds=()=>UNIT==='all'?Object.keys(UNITS):[UNIT];
 let D={};
 function buildData(){
