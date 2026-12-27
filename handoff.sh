@@ -10,6 +10,7 @@
 #   <meta name="marka-icon" content="🧬">
 #   <meta name="description" content="Cell parts practice for Friday's test">
 #   <meta name="marka-subject" content="Biology">
+#   <meta name="marka-link" content="https://…">   (card opens this address instead; for apps that live elsewhere)
 # Without them, the card uses the page <title> and a guessed icon/subject.
 
 set -euo pipefail
@@ -51,10 +52,11 @@ while IFS= read -r -d '' f; do
   icon=$(meta "$f" marka-icon); [ -z "$icon" ] && icon="${g%%|*}"
   subj=$(meta "$f" marka-subject); [ -z "$subj" ] && subj="${g##*|}"
   desc=$(meta "$f" description)
+  link=$(meta "$f" marka-link); href=$(urlenc "$f"); [ -n "$link" ] && href="$link"   # marka-link: card opens an app that lives elsewhere
   descp=""; [ -n "$desc" ] && descp="<p>$(printf '%s' "$desc" | esc)</p>"
   updated=$(git log -1 --format=%cs -- "$f" 2>/dev/null || true)
   [ -z "$updated" ] && updated=$(date +%F)
-  CARDS+="      <a class=\"card\" href=\"$(urlenc "$f")\" data-search=\"$(printf '%s %s %s' "$title" "$subj" "$desc" | tr '[:upper:]' '[:lower:]' | esc)\">
+  CARDS+="      <a class=\"card\" href=\"$href\" data-search=\"$(printf '%s %s %s' "$title" "$subj" "$desc" | tr '[:upper:]' '[:lower:]' | esc)\">
         <span class=\"icon\">$icon</span>
         <span class=\"tag\">$(printf '%s' "$subj" | esc)</span>
         <h2>$(printf '%s' "$title" | esc)</h2>
