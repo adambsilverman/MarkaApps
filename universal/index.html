@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#fbf6ea">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1d4a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Universal">
 <title>Universal Orlando</title>
 <meta name="description" content="Our Universal Orlando trip: plan, ride tracker with Express, Back to hotel, Bingo and games.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<style>@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Caveat';font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Patrick Hand';font-weight:400;font-display:swap;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
+<style>@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin-wght-normal.woff2) format('woff2')}
 /* ===== Sketchbook: cream paper, navy ink, red & gold ===== */
 :root{
   --paper:#fbf6ea; --paper2:#f4ecd8; --ink:#1f3a5f; --ink2:#4a5d78; --muted:#7a8496; --line:#1f3a5f;
   --red:#c8372d; --gold:#b98a2e; --green:#2f7d4f; --blue:#4f8cff;
   --sight:#1f3a5f; --meal:#c8372d; --snack:#b98a2e; --travel:#6b7a90; --hotel:#6a4c93;
   --wob:255px 12px 225px 14px/14px 225px 12px 255px; --wob2:12px 225px 14px 255px/225px 14px 255px 12px;
-  --hand:'Caveat',cursive; --body:'Patrick Hand','Kalam','Comic Sans MS',system-ui,sans-serif;
+  --hand:'Bebas Neue','Arial Narrow',Impact,sans-serif; --body:'Nunito',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -445,6 +444,126 @@ a.plink:active{color:var(--red)}
 .card.ride.got{border-color:#7fb48a}
 .xmini{margin-top:8px}
 .feature.rides{background:#fffaf0}
+
+/* ================================================================
+   UNIVERSAL THEME: midnight navy + globe gold, marquee headings
+   ================================================================ */
+:root{
+  --paper:#eef2fa; --paper2:#e2e8f5; --ink:#0b1d4a; --ink2:#3a4d78; --muted:#6b7896; --line:#d5dced;
+  --red:#e2402f; --gold:#f2b705; --gold2:#ffd54a; --blue:#1d5be0; --green:#1d8a5a;
+  --sight:#1d5be0; --meal:#e2402f; --snack:#e39a00; --travel:#6b7896; --hotel:#7a4cc2;
+  --wob:16px; --wob2:16px; --night:linear-gradient(160deg,#0b1d4a 0%,#14307a 55%,#1d5be0 120%);
+  --stars:radial-gradient(1.5px 1.5px at 12% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 34% 68%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#ffe9a8 60%,transparent),radial-gradient(1px 1px at 76% 52%,#fff 60%,transparent),radial-gradient(2px 2px at 90% 14%,#ffe9a8 60%,transparent),radial-gradient(1px 1px at 22% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 66% 84%,#fff 60%,transparent);
+}
+body{font-size:17px;line-height:1.4;background:var(--paper);background-image:radial-gradient(circle at 15% 0%,rgba(29,91,224,.10),transparent 45%),radial-gradient(circle at 100% 40%,rgba(242,183,5,.10),transparent 40%)}
+h1,h2,h3,.hand{font-family:var(--hand);font-weight:400;letter-spacing:.03em;line-height:1}
+h2{font-size:1.9rem} h3{font-size:1.35rem}
+.hand.big{font-size:1.7rem} .hand.huge{font-size:2.6rem}
+.ic.big{color:var(--blue)}
+/* kill the sketchbook wobble, tape and tilt */
+
+.days button,.chip,.thumbs img,.logitem img,.cell.on:before,.btn:active{transform:none!important}
+.feature.french:before,.feature.ftq:before,.logitem:before,.wash:before{display:none!important}
+.btn:active{opacity:.85}
+/* header & nav: night sky */
+header.top{background:var(--night);background-image:var(--stars),var(--night);border:0;border-image:none;box-shadow:0 2px 12px rgba(11,29,74,.35);color:#fff}
+.brand svg{color:var(--gold)}
+.brand h1{font-size:1.75rem;color:#fff;letter-spacing:.06em}
+.brand small{color:#c9d5f2;font-family:var(--body)}
+.hbtn{border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-family:var(--body);font-weight:700}
+.hbtn.red{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+nav.bottom{background:#0b1d4a;border-top:0;box-shadow:0 -2px 12px rgba(11,29,74,.3)}
+nav.bottom button{color:#9fb0d8;font-family:var(--body);font-weight:600;font-size:.74rem}
+nav.bottom button[aria-selected=true]{color:var(--gold)}
+/* buttons */
+.btn{font-family:var(--body);font-weight:700;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,29,74,.08)}
+.btn.sm{font-size:.85rem;padding:5px 12px;box-shadow:none}
+.btn.primary{background:linear-gradient(180deg,#2a6af0,#1546b8);border-color:#1546b8;color:#fff}
+.btn.red{background:linear-gradient(180deg,#ffcf33,#f2b705);border-color:#e0a800;color:var(--ink)}
+.btn.big{border-radius:18px;font-family:var(--hand);font-weight:400;font-size:1.6rem;letter-spacing:.05em;padding:12px 18px;box-shadow:0 4px 14px rgba(242,183,5,.35)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+/* cards */
+.card,.stop,.gtile,.htile,dialog,.feature.french,.feature.ftq,.feature.rides,.days button{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(11,29,74,.07)}
+.card h3{font-size:1.35rem}
+.htile{padding:12px 4px 10px}
+.htile .ic,.gtile .ic{color:var(--blue)}
+.htile b,.gtile b{font-size:1.3rem;letter-spacing:.04em}
+.htile:active,.gtile:active{background:#f6f8ff}
+.days button{min-width:74px}
+.days b{font-size:1.35rem;letter-spacing:.04em}
+.days button[aria-selected=true]{background:var(--night);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(29,91,224,.35)}
+.days button[aria-selected=true] b{color:var(--gold2)}
+.days button.today{border-color:var(--gold);border-width:2px}
+/* hero + day header: night-sky banners */
+.hero,.dayhead{background:var(--stars),var(--night);color:#fff;border-radius:20px;padding:16px 16px 10px;box-shadow:0 6px 20px rgba(11,29,74,.25)}
+.hero .fr,.dayhead .fr{font-family:var(--body);font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold2)}
+.hero h2{font-size:2.3rem;color:#fff}
+.dayhead h2{font-size:2rem;color:#fff}
+.hero p,.dayhead p,.hero .muted{color:#d5def5}
+.dayhead .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.dayhead .btn.red{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.wx{color:#ffe9a8}
+.card .wx,.pad>.wx{color:var(--ink2)}
+.skyline{stroke:#ffe9a8;opacity:.75}
+/* section labels & kickers */
+.sec{font-family:var(--body);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:4px}
+.kicker{font-family:var(--body);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.due{font-family:var(--body);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.empty{font-family:var(--body);font-size:1.05rem}
+/* plan stops */
+.stop{padding:12px 12px 12px 14px;overflow:hidden}
+.stop:before{left:0;top:0;bottom:0;width:6px;border-radius:0;opacity:1}
+.stop.next{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(242,183,5,.25)}
+.stop.next:after{font-family:var(--body);font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;background:var(--gold);color:var(--ink);top:0;right:0;padding:2px 8px;border-radius:0 0 0 10px}
+.time{font-family:var(--hand);font-size:1.3rem;letter-spacing:.03em;color:var(--ink)}
+.st{font-family:var(--body);font-weight:800;font-size:1.08rem;line-height:1.25}
+.stop.done .st{text-decoration-color:var(--muted)}
+.chip{font-family:var(--body);font-weight:700;font-size:.68rem;border-radius:999px;padding:2px 9px;background:var(--tape,#e6ecf8)!important;box-shadow:none;border:0}
+.chip.must{--tape:#ffe08a}
+.musttry{background:#fff7d6;border-radius:10px;padding:5px 9px;margin-top:6px}
+.musttry .ic{color:#e39a00}
+.xtip{border-radius:10px}
+/* hops */
+.hop{border-radius:14px;border:1.5px dashed #b8c4e0;background:rgba(255,255,255,.75)}
+.hoptxt b{font-family:var(--body);font-weight:800;font-size:1rem}
+.hop.walk .hoptxt b{color:var(--green)} .hop.metro .hoptxt b{color:var(--blue)} .hop.taxi .hoptxt b{color:#c07d00}
+.hopgo{font-family:var(--body);font-weight:800;font-size:.9rem;color:var(--blue)}
+.hoptxt .hopfrom{font-family:var(--body);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hopfig{stroke:var(--blue)}
+/* features on home */
+.feature.rides,.feature.ftq{padding:14px;border-top:4px solid var(--gold)}
+.feature.rides h3,.feature.ftq h3{font-size:1.6rem}
+.nextup{border-left:6px solid var(--c)!important}
+.nextup h3{font-size:1.7rem}
+/* bits that used the handwriting font: switch to bold Nunito where long text sits */
+.switcher button,.form label,.form-l,.thumbs figcaption,.addedby b,.steps .clk,.pl b,.sc b,.cuprow b,.steprow b,.quiz .qn,.reveal,.winner,.dist,.seg button,.pmbar span,.modes b{font-family:var(--body);font-weight:800;letter-spacing:0}
+.switcher button{font-size:.9rem;border-radius:999px;border:1.5px solid var(--line);padding:4px 12px}
+.switcher button[aria-selected=true]{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.form label,.form-l{font-size:.85rem;color:var(--ink2)}
+.form input,.form textarea,.form select{border:1.5px solid var(--line);border-radius:10px}
+.modes button{border-radius:14px}
+.modes .big-t,.score-big,.pts,.big-dist,.taxicard b{font-family:var(--hand);letter-spacing:.03em}
+.cell{border-radius:8px!important;border:1px solid var(--line)}
+.cell.on:before{background:radial-gradient(circle,rgba(242,183,5,.75),rgba(242,183,5,.35) 65%,transparent 72%)}
+.cell.on{color:var(--ink);font-weight:800}
+.cell.free{background:var(--night)}
+.toast{border-radius:999px;background:var(--ink)}
+.toast button{color:var(--gold2)}
+.updbar{border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800}
+dialog{border-radius:20px}
+.dh h3{font-size:1.7rem}
+.xcard.on{background:linear-gradient(135deg,#fff8dc,#fff);border-color:#f0d36b}
+.xsw .knob{border-color:var(--ink);background:#dfe5f2}
+.xsw input:checked+.knob{background:var(--gold)}
+.card.ride.got{border-color:#9fd3b6;background:linear-gradient(0deg,#f2fbf6,#fff)}
+.who-rode span{background:#eef2fa}
+.star.on{color:var(--gold)}
+.todo input[type=checkbox]:checked:after{color:var(--green);font-family:var(--body)}
+.dayhead h2{font-size:1.75rem}
+.opt{border-radius:12px!important;background:#fff!important;border:1.5px solid var(--line)!important;font-family:var(--body);font-weight:700}
+.opt.right{background:#e3f6ec!important;border-color:var(--green)!important}
+.opt.wrong{background:#fde8e5!important;border-color:var(--red)!important}
+.plink,.sp a{text-decoration-color:rgba(29,91,224,.45)}
 </style>
 <script src="qrcode.js"></script>
 </head><body>
@@ -482,7 +601,7 @@ a.plink:active{color:var(--red)}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
-const BUILD = '20261229132950';
+const BUILD = '20261229133354';
 'use strict';
 /* ================================================================
    Universal Orlando trip app (MarkaApps). One page, no build step.
