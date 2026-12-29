@@ -564,6 +564,17 @@ dialog{border-radius:20px}
 .opt.right{background:#e3f6ec!important;border-color:var(--green)!important}
 .opt.wrong{background:#fde8e5!important;border-color:var(--red)!important}
 .plink,.sp a{text-decoration-color:rgba(29,91,224,.45)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-family:var(--body);font-weight:700;font-size:.82rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.secret-c.got{border-color:#9fd3b6;background:linear-gradient(0deg,#f2fbf6,#fff)}
+.secret-c h3{font-family:var(--body);font-weight:800;font-size:1.08rem;letter-spacing:0;margin:4px 0 2px}
+.secret-t{background:#f3efff;border-left-color:#7a4cc2}
+.feature.secret-f{border:1px solid var(--line);border-top:4px solid #7a4cc2;border-radius:16px;background:#fbf9ff;padding:14px;margin:0 0 14px;box-shadow:0 2px 10px rgba(11,29,74,.07)}
+.feature.secret-f .card{box-shadow:none;margin:8px 0 0}
+.linkbtn{font:inherit;background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:6px 0;text-align:left}
+.stop .linkbtn{font-family:var(--body);font-size:.9rem;text-decoration:none}
 </style>
 <script src="qrcode.js"></script>
 </head><body>
@@ -577,6 +588,7 @@ dialog{border-radius:20px}
   <section id="v-home"></section>
   <section id="v-plan" hidden></section>
   <section id="v-rides" hidden></section>
+  <section id="v-hacks" hidden></section>
   <section id="v-wish" hidden></section>
   <section id="v-pack" hidden></section>
   <section id="v-map" hidden></section>
@@ -601,7 +613,7 @@ dialog{border-radius:20px}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
-const BUILD = '20261229133354';
+const BUILD = '20261229134842';
 'use strict';
 /* ================================================================
    Universal Orlando trip app (MarkaApps). One page, no build step.
@@ -626,7 +638,7 @@ const IDB = (() => {
   return { get: k => run('readonly', s => s.get(k)).catch(() => null), put: (k, v) => run('readwrite', s => s.put(v, k)).catch(() => null), del: k => run('readwrite', s => s.delete(k)).catch(() => null) };
 })();
 
-const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases', 'snaps', 'pprompts', 'prices', 'pguess', 'fr', 'quiz', 'pastries', 'rates', 'steps', 'ftq', 'wish', 'pack', 'packed', 'rides'];
+const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases', 'snaps', 'pprompts', 'prices', 'pguess', 'fr', 'quiz', 'pastries', 'rates', 'steps', 'ftq', 'wish', 'pack', 'packed', 'rides', 'found'];
 const PUBLIC_URL = 'https://adambsilverman.github.io/MarkaApps/universal/';
 let T = null;
 let conn = LS.get('conn');
@@ -867,7 +879,7 @@ function renderPlan() {
       <div class="time">${esc(t12(s.time))}<div class="cat">${icon(ic)}</div></div>
       <div class="sbody"><div class="st" data-toggle="${s.id}">${esc(s.title)}${st ? `<span class="chip ${st[1]}">${esc(s.status === 'booked' ? 'Booked' : st[0])}</span>` : ''}${s.must ? '<span class="chip must">Must-try</span>' : ''}</div>
       ${where ? `<div class="sp">${placeLink(s, where)}</div>` : s.search ? `<div class="sp"><a class="plink" href="${esc(searchUrl(s.search))}" target="_blank" rel="noopener">Find nearby: ${esc(s.search)}</a></div>` : ''}${s.must ? `<div class="musttry">${icon('star')} <b>Get:</b> ${esc(s.must)}</div>` : ''}${s.conf ? `<div class="conf">Confirmation: ${esc(s.conf)}</div>` : ''}${(s.ex || s.nx) ? (() => { const on = expOn(s.park || 'ioa'); const tip = on ? s.ex : s.nx; return tip ? `<div class="xtip${on ? ' on' : ''}">${on ? '⚡ <b>Express plan:</b> ' : '⏰ <b>No-Express plan:</b> '}${esc(tip)}</div>` : ''; })() : ''}
-      ${open ? `${s.notes ? `<div class="more">${esc(s.notes)}</div>` : ''}
+      ${open ? `${s.notes ? `<div class="more">${esc(s.notes)}</div>` : ''}${(() => { const pref = s.cat === 'meal' || s.cat === 'snack' ? 'food' : 'line'; const xs = secretsNear(s).filter(x => x[1] !== 'hidden').sort((x, y) => (y[1] === pref) - (x[1] === pref)).slice(0, 2), hid = secretsNear(s).filter(x => x[1] === 'hidden').length; return xs.map(x => `<div class="xtip secret-t">🤫 <b>${esc(x[3])}:</b> ${esc(x[4])}</div>`).join('') + (hid ? `<button class="linkbtn" data-goto="hacks" data-hackpark="${LANDS[secretsNear(s)[0][2]][1]}">🔍 ${hid} hidden detail${hid > 1 ? 's' : ''} to find nearby ›</button>` : ''); })()}
       <div class="acts">${s.address || hasLoc(s) ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(s)))}" target="_blank" rel="noopener">Directions</a>${origin ? `<a class="btn sm" href="${esc(dirUrl(destOf(s), origin))}" target="_blank" rel="noopener">${prev.isHotel ? "From the hotel" : "From previous stop"}</a>` : ''}<a class="btn sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Map</a>`
         : s.search ? `<a class="btn sm primary" href="${esc(searchUrl(s.search))}" target="_blank" rel="noopener">Find nearby</a>` : ''}
         ${webOf(s) && webOf(s) !== s.link ? linkBtn(webOf(s), 'Website') : ''}${linkBtn(s.link, s.linkLabel || 'Website')}
@@ -1297,7 +1309,7 @@ function renderPlay() {
       ${switcherHTML()}
       <div class="gamegrid">${GAMES.map(([k, n, ic, d]) => `<button class="gtile" data-game="${k}">${icon(ic)}<b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('')}</div>
       <div class="card cup"><h3>${icon('star')} The Family Cup</h3><div class="cuprows">${cup.rows.map((r, i) => `<div class="cuprow${i === 0 && r.pts ? ' lead' : ''}"><b>${esc(r.p)}</b><span class="bar" style="--w:${cup.max ? Math.round(r.pts / cup.max * 100) : 0}%"></span><span class="pts">${r.pts}</span></div>`).join('')}</div>
-      <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bingo win 3 · cache found 2 · price round won 2 · photo 1 · each different ride ridden 1 · trivia answer right 1 (lands & home page) · top steps of the day 2</p></div></div>`;
+      <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bingo win 3 · cache found 2 · price round won 2 · photo 1 · each different ride ridden 1 · hidden detail found 1 · trivia answer right 1 (lands & home page) · top steps of the day 2</p></div></div>`;
     return;
   }
   $('#v-play').innerHTML = `<div class="pad"><div class="gamebar"><button class="btn sm" data-game="home">‹ All games</button><h2>${esc(GAMES.find(x => x[0] === g)[1])}</h2></div><div id="playBody"></div></div>`;
@@ -1312,6 +1324,7 @@ function familyCup() {
   for (const s of list('snaps')) add(s.player, 1);
   for (const r of list('prices')) if (r.revealed) for (const w of priceWinners(r)) add(w, 2);
   for (const r of list('rides')) if (r.n > 0) add(r.player, 1);
+  for (const f of list('found')) if (SECRET[f.secret] && SECRET[f.secret][1] === 'hidden') add(f.player, 1);
   for (const q of list('quiz')) { const m = TRIVIA[q.mon]; if (!m) continue; for (const k in q.answers || {}) if (m.qs[+k.slice(1)] && m.qs[+k.slice(1)][2] === q.answers[k]) add(q.player, 1); }
   for (const r of list('ftq')) for (const k in r.answers || {}) { const q = FT[+k.slice(1)]; if (q && q[2] === r.answers[k]) add(r.player, 1); }
   const byDay = {}; for (const s of list('steps')) if (s.n > 0) (byDay[s.date] = byDay[s.date] || []).push(s);
@@ -1636,7 +1649,7 @@ function renderRides() {
     h += `<div class="card ride${mine.n ? ' got' : ''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><h3>${r[5] === 'hp' ? '⚡ ' : r[5] === 'marvel' ? '💥 ' : ''}${esc(r[1])}</h3>
       <button class="btn sm ${mine.n ? '' : 'primary'}" data-rode="${r[0]}">${mine.n ? `Rode it ×${mine.n} +` : 'Rode it!'}</button></div>
       <div class="sp">${esc(land)} ${x ? (r[3] ? '<span class="chip booked">Express ✓</span>' : '<span class="chip book">No Express</span>') : ''}${r[4] ? '<span class="chip walkin">Single rider</span>' : ''}</div>
-      <div class="more">${esc(rideTip(r))}</div>
+      <div class="more">${esc(rideTip(r))}</div>${secretsForRide(r[0]).map(s => `<div class="xtip secret-t">🤫 <b>${esc(s[3])}:</b> ${esc(s[4])}</div>`).join('')}
       ${me ? `<div class="rate"><div><span>${esc(me)}’s rating</span>${[1, 2, 3, 4, 5].map(v => `<button class="star${(mine.stars || 0) >= v ? ' on' : ''}" data-ridestar="${r[0]}" data-v="${v}">★</button>`).join('')}</div></div>` : ''}
       <div class="who-rode">${T.meta.people.map(p => { const x2 = rideRec(r[0], p); return x2 && x2.n ? `<span>${esc(p)} ×${x2.n}${x2.stars ? ' ' + '★'.repeat(x2.stars) : ''}</span>` : ''; }).join('')}${mine.n ? ` <button class="linkbtn" data-unrode="${r[0]}">undo</button>` : ''}</div></div>`;
   }
@@ -1669,6 +1682,113 @@ document.addEventListener('change', e => {
 });
 
 /* ================================================================
+   SECRETS & HACKS: line tricks, food hacks and hidden details to find.
+   found/<secret>_<player> = {secret, player, t}  (hidden details: +1 Family Cup)
+   Checked Dec 2026 against AllEars, Disney Food Blog, Orlando Informer & Universal.
+   ================================================================ */
+const HACK_CATS = { line: ['Line tricks', '⏱️'], food: ['Food & drink', '🍔'], hidden: ['Find it!', '🔍'], ride: ['On the ride', '🎢'] };
+// [id, cat, land, title, text, ride]
+const SECRETS = [
+  // ---- line & timing tricks
+  ['l1', 'line', 'ministry', 'Battle at the Ministry: the late-afternoon sweet spot', 'Its line can hit 2+ hours minutes after opening (even at Early Park Admission), and it sometimes closes the line well before the park closes. Testers found the sweet spot is joining 3–4 hours before closing.', 'ministry'],
+  ['l2', 'line', 'berk', 'Epic Early Park Admission alternative', 'If the Ministry line is already huge at 8 am, flip it: start in the Isle of Berk with Hiccup’s Wing Gliders, then Super Nintendo World (Mine-Cart Madness first). Do the Ministry in the late afternoon instead.', 'hiccup'],
+  ['l3', 'line', 'nintendo', 'The last hour at Epic', 'Lines in Super Nintendo World and the Isle of Berk often drop in the last hour: save anything you missed for then.', ''],
+  ['l4', 'line', 'ministry', 'Shows when lines peak', 'Watch shows in the afternoon, when ride waits are longest. For Le Cirque Arcanus, grab a frozen Butterbeer and line up about 30 minutes before showtime.', 'cirque'],
+  ['l5', 'line', 'nintendo', 'Single rider isn’t always faster', 'Check the posted times: one test saved 1.5 hours on Mario Kart with single rider, but Mine-Cart Madness’s single rider line was about as slow as standby.', 'mariokart'],
+  ['l6', 'line', 'diagon', 'Gringotts pre-show trick', 'In the Bill Weasley pre-show room, work your way to the back-left: you’ll be first out when the doors open. Then ask for the back row: it’s the better seat.', 'gringotts'],
+  ['l7', 'line', 'usfmain', 'Revenge of the Mummy single rider', 'Locals swear by the Mummy’s single rider line: often a fraction of the posted wait.', 'mummy'],
+  ['l8', 'line', 'hogsmeade', 'Mobile order like a pro', 'Order in the Universal app any time (no extra charge), but your food isn’t made until you tap “Prepare My Order”. Do that when you’re a few minutes away. Some quick-service tables have QR codes so you can order from your seat.', ''],
+  // ---- on the ride
+  ['r1', 'ride', 'usfmain', 'Rip Ride Rockit’s secret song list', 'After you pick your song, press and hold the ride logo on the screen for about 10 seconds: a hidden menu with 100+ extra songs appears. Type in a number.', 'rockit'],
+  ['r2', 'ride', 'nintendo', 'Rack up coins on Mario Kart', 'When the ride tells drivers to turn the wheel, keep it turned as long as you can: the coins keep adding up.', 'mariokart'],
+  ['r3', 'ride', 'hogsmeade', 'Voldemort on the Hogwarts Express', 'Riding from Hogsmeade to King’s Cross, watch for lightning near Malfoy Manor: Voldemort appears.', 'hexh'],
+  ['r4', 'ride', 'marvel', 'Stan Lee ×4 on Spider-Man', 'Stan Lee shows up four times on The Amazing Adventures of Spider-Man; the first is the truck driver at the start. There’s also a hidden Iron Man poster near the beginning.', 'spidey'],
+  ['r5', 'ride', 'usfmain', 'Spot Spielberg on Men in Black', 'After the training session, zap the “alien” reading a newspaper in a baseball cap to reveal Steven Spielberg.', 'mib'],
+  ['r6', 'ride', 'hogsmeade', 'Eavesdrop in the Forbidden Journey line', 'In the castle queue, listen at the Potions classroom door: a professor is giving a lesson.', 'fj'],
+  // ---- food & drink
+  ['f1', 'food', 'hogsmeade', 'The Butterbeer shortcut', 'Skip the Butterbeer carts and the Three Broomsticks line: walk into the Hog’s Head bar next door. Usually much shorter, indoors, hot or cold Butterbeer, same price.', ''],
+  ['f2', 'food', 'celestial', 'Free ice water', 'Any quick-service spot will give you a free cup of ice water, and at Epic the Coca-Cola Freestyle stations give free ice and water too.', ''],
+  ['f3', 'food', 'celestial', 'Epic’s refill mug', 'Buying one of Epic Universe’s souvenir soda mugs gets you unlimited Freestyle refills all day.', ''],
+  ['f4', 'food', 'celestial', 'Pizza Moon: get a whole pie', 'Order a whole pizza to go instead of waiting in the slice line: great for three people.', ''],
+  ['f5', 'food', 'celestial', 'Meteor Astropub cool-down', 'Need a break? You can usually walk straight in and grab a seat inside for a drink or snack.', ''],
+  ['f6', 'food', 'hogsmeade', 'Eat at 11:30', 'Lunch at 11:30 (or after 2) beats the noon rush at almost every counter. Pick dinner before anyone gets hangry.', ''],
+  ['f7', 'food', 'springfield', 'The Flaming Moe', 'Moe’s in Springfield serves the Flaming Moe from the episode: a bubbling, smoking orange soda (no alcohol).', ''],
+  ['f8', 'food', 'diagon', 'Gringotts money is real (at Universal)', 'Swap dollars for Gringotts bank notes at the Money Exchange (left after you exit the bank). They’re a great souvenir and work as money all over Universal Orlando.', ''],
+  // ---- hidden details to find
+  ['h1', 'hidden', 'hogsmeade', 'Moaning Myrtle', 'Use the Hogsmeade restrooms and listen: Moaning Myrtle is complaining and crying in there.', ''],
+  ['h2', 'hidden', 'hogsmeade', 'Hog’s Head talking heads', 'Inside the Hog’s Head pub, look at the heads on the wall: straight out of Prisoner of Azkaban.', ''],
+  ['h3', 'hidden', 'diagon', 'Call the Ministry', 'In the red phone booth outside Diagon Alley, dial MAGIC (62442).', ''],
+  ['h4', 'hidden', 'diagon', 'Chat with the Knight Bus head', 'The shrunken head hanging in the Knight Bus will hold a real conversation with you.', ''],
+  ['h5', 'hidden', 'diagon', 'Singing shrunken heads', 'In Knockturn Alley the shrunken heads sing “Show Me the Way to Go Home”: a nod to Jaws, which used to stand here.', ''],
+  ['h6', 'hidden', 'diagon', 'Parseltongue at the Menagerie', 'At the back of the Magical Menagerie, the snake speaks Parseltongue.', ''],
+  ['h7', 'hidden', 'diagon', 'Jaws is still here', 'Find the giant shark jawbone in Mulpepper’s Apothecary window (next to Florean Fortescue’s). Diagon Alley replaced the Jaws ride.', ''],
+  ['h8', 'hidden', 'diagon', 'Umbridge in the joke shop', 'Weasleys’ Wizard Wheezes has a moving Dolores Umbridge doll.', ''],
+  ['h9', 'hidden', 'diagon', 'Wand spell secrets', 'With an interactive wand, cast at the spell spots (look for the brass plaques): some windows reveal hidden messages, one releases a “dragon dung” smell.', ''],
+  ['h10', 'hidden', 'springfield', 'The Kwik-E-Mart phone', 'Answer the ringing phone outside the Kwik-E-Mart: different Simpsons characters are on the line.', ''],
+  ['h11', 'hidden', 'jurassic', 'Nedry’s shaving-cream can', 'In the Jurassic Park Discovery Center (ground floor, near the Burger Digs), find Dennis Nedry’s Barbasol can in a display case.', ''],
+  ['h12', 'hidden', 'usfmain', 'A golden ape in the Mummy', 'In the Mummy’s treasure room, look for a golden ape statue: a tribute to the old King Kong ride.', ''],
+  ['h13', 'hidden', 'ministry', 'Muggle posters turn magic', 'Walk under the arch into the Ministry of Magic land: halfway through, the posters switch from Muggle ads to wizarding ads.', ''],
+  ['h14', 'hidden', 'ministry', 'The Niffler heist', 'Find the anti-Niffler security sign… right next to a Niffler breaking into the jewelry shop.', ''],
+  ['h15', 'hidden', 'ministry', 'The soaking above the tailor’s', 'Above the tailor shop on Rue Furstemburg, watch a staged argument end with someone soaked by a water spell. At night you see silhouettes in the windows.', ''],
+  ['h16', 'hidden', 'ministry', 'The Mona Lisa went missing', 'Find the poster joking that the Mona Lisa left her frame and an Obliviator is needed. (A preview of Paris in March!)', ''],
+  ['h17', 'hidden', 'ministry', 'Flamel’s crystal ball', 'At Nicolas Flamel’s workshop window, cast the divination spell on the crystal ball: it shows Harry holding the Philosopher’s Stone.', ''],
+  ['h18', 'hidden', 'ministry', 'The Vanishing Cabinet', 'Look in the antique shop window for the Vanishing Cabinet.', ''],
+  ['h19', 'hidden', 'nintendo', 'Hidden Pikmin', 'Over a dozen Pikmin are hiding around Super Nintendo World: check bushes, corners and the rafters.', ''],
+  ['h20', 'hidden', 'nintendo', 'Bowser Jr. Shadow Showdown', 'Win mini-games with a Power-Up Band to collect 3 keys and unlock the secret Bowser Jr. battle. Look for half-hidden M and DK symbols. Only one person in the group needs the keys.', ''],
+  ['h21', 'hidden', 'celestial', 'A Back to the Future nod', 'Look closely at Stardust Racers: there’s a flux capacitor hidden in the design.', 'stardust'],
+];
+const SECRET = Object.fromEntries(SECRETS.map(s => [s[0], s]));
+const foundBy = (id, p) => !!T.found[`fd_${id}_${pkey(p)}`];
+const secretsForRide = rideId => SECRETS.filter(s => s[5] === rideId);
+function secretsNear(o, r = 320) { if (!hasLoc(o)) return []; return SECRETS.filter(s => { const L = LANDS[s[2]]; return L && distM(o, { lat: L[2], lng: L[3] }) <= r; }); }
+let hackPark = LS.get('hackPark', null), hackCat = LS.get('hackCat', 'all');
+function secretCard(s, compact) {
+  const me = who(), [cat, icn] = [HACK_CATS[s[1]][0], HACK_CATS[s[1]][1]], L = LANDS[s[2]];
+  const finders = T.meta.people.filter(p => foundBy(s[0], p));
+  return `<div class="card secret-c${me && foundBy(s[0], me) ? ' got' : ''}"><div class="kicker">${icn} ${esc(cat)} · ${esc(L ? L[0] : '')}</div><h3>${esc(s[3])}</h3><p class="sp">${esc(s[4])}</p>
+    ${s[1] === 'hidden' ? `<div class="row" style="justify-content:space-between"><span class="who-rode">${finders.map(p => `<span>✓ ${esc(p)}</span>`).join('')}</span><button class="btn sm ${me && foundBy(s[0], me) ? '' : 'primary'}" data-found="${s[0]}">${me && foundBy(s[0], me) ? 'Found ✓ (undo)' : 'I found it!'}</button></div>` : ''}</div>`;
+}
+function renderHacks() {
+  const park = PARKS[hackPark] ? hackPark : 'all';
+  const xs = SECRETS.filter(s => (park === 'all' || LANDS[s[2]][1] === park) && (hackCat === 'all' || s[1] === hackCat));
+  const me = who(), nHidden = SECRETS.filter(s => s[1] === 'hidden').length;
+  let h = `<div class="pagehead">${icon('wand', 'big')}<div><h2>Secrets & hacks</h2><p class="muted">Line tricks, food hacks and hidden details. Each hidden detail you find = 1 Family Cup point.</p></div></div>
+    <div class="days">${[['all', 'All parks'], ...Object.entries(PARKS)].map(([k, n]) => `<button data-hackpark="${k}" aria-selected="${k === park}"><b>${esc(n)}</b></button>`).join('')}</div>
+    <div class="filters">${[['all', 'Everything'], ...Object.entries(HACK_CATS).map(([k, v]) => [k, v[1] + ' ' + v[0]])].map(([k, n]) => `<button data-hackcat="${k}" aria-pressed="${k === hackCat}">${esc(n)}</button>`).join('')}</div>
+    ${switcherHTML('Finding as')}
+    <div class="score">${T.meta.people.map(p => `<span class="sc"><b>${esc(p)}</b> ${SECRETS.filter(s => s[1] === 'hidden' && foundBy(s[0], p)).length}/${nHidden} found</span>`).join('')}</div>`;
+  let land = null;
+  for (const s of xs.sort((a, b) => LANDS[a[2]][1].localeCompare(LANDS[b[2]][1]) || a[2].localeCompare(b[2]))) {
+    if (s[2] !== land) { h += `<div class="sec">${esc(LANDS[s[2]][0])} · ${esc(PARKS[LANDS[s[2]][1]])}</div>`; land = s[2]; }
+    h += secretCard(s);
+  }
+  if (!xs.length) h += `<p class="empty">Nothing here: try another filter.</p>`;
+  h += `<p class="muted" style="font-size:.78rem;margin-top:16px">Gathered Dec 2026 from <a href="https://allears.net/2021/03/08/42-hidden-details-youre-missing-in-universal-orlando" target="_blank" rel="noopener">AllEars</a>, <a href="https://www.disneyfoodblog.com/2026/05/22/ive-been-on-every-ride-at-epic-universe-and-im-sharing-my-3-favorite-tips/" target="_blank" rel="noopener">Disney Food Blog</a>, <a href="https://orlandoinformer.com/blog/universal-epic-universe-secrets-hidden-gems" target="_blank" rel="noopener">Orlando Informer</a> and Universal. Hacks can stop working: if one fails, tell the family!</p>`;
+  $('#v-hacks').innerHTML = `<div class="pad">${h}</div>`;
+}
+let hackShuffle = 0;
+function homeSecretHTML() {
+  const park = todaysPark(), me = who();
+  const pool = SECRETS.filter(s => LANDS[s[2]][1] === park || park === 'ioa' && LANDS[s[2]][1] === 'usf' || park === 'usf' && LANDS[s[2]][1] === 'ioa');
+  const left = pool.filter(s => !(me && foundBy(s[0], me)));
+  const s = (left.length ? left : pool)[hackShuffle % Math.max(1, (left.length ? left : pool).length)];
+  if (!s) return '';
+  return `<section class="feature secret-f"><div class="fhead"><div><div class="kicker">🤫 Secret of the moment</div></div><button class="btn sm" data-hack-shuffle>Another ↻</button></div>${secretCard(s)}<div class="acts"><button class="btn primary" data-goto="hacks">All ${SECRETS.length} secrets & hacks</button></div></section>`;
+}
+document.addEventListener('click', e => {
+  let b;
+  if ((b = e.target.closest('[data-hackpark]'))) { hackPark = b.dataset.hackpark; LS.set('hackPark', hackPark); return renderHacks(); }
+  if ((b = e.target.closest('[data-hackcat]'))) { hackCat = b.dataset.hackcat; LS.set('hackCat', hackCat); return renderHacks(); }
+  if (e.target.closest('[data-hack-shuffle]')) { hackShuffle++; return renderHome(); }
+  if ((b = e.target.closest('[data-found]'))) {
+    const me = who(); if (!me) return toast('Tap your name first');
+    const id = `fd_${b.dataset.found}_${pkey(me)}`;
+    if (T.found[id]) return del('found', id, null);
+    return put('found', { id, secret: b.dataset.found, player: me, t: Date.now() }, `🔍 ${me} found: ${SECRET[b.dataset.found][3]}`, { undo: false });
+  }
+});
+
+/* ================================================================
    HOME: the front page
    ================================================================ */
 let homeShuffle = 0;
@@ -1697,7 +1817,7 @@ function renderHome() {
   $('#v-home').innerHTML = `<div class="pad">
     <div class="hgrid">
       <button class="htile" data-goto="plan">${icon('book')}<b>Plan</b><small>${daysList().length} days</small></button>
-      <button class="htile" data-goto="map">${icon('map')}<b>Map</b><small>Everything nearby</small></button>
+      <button class="htile" data-goto="hacks">${icon('wand')}<b>Secrets</b><small>${SECRETS.length} hacks & hidden details</small></button>
       <button class="htile" data-goto="play">${icon('star')}<b>Games</b><small>${lead ? `${esc(lead.p)} leads the Cup` : '7 family games'}</small></button>
       <button class="htile" data-goto="buy">${icon('bag')}<b>Shopping</b><small>${list('buy').filter(b => !b.bought).length} on the list</small></button>
       <button class="htile" data-goto="log">${icon('pin')}<b>Travel log</b><small>${list('log').length} places</small></button>
@@ -1718,6 +1838,7 @@ function renderHome() {
     </div>
 
     ${homeRidesHTML()}
+    ${homeSecretHTML()}
 
     <button class="btn big red" data-hotel>${icon('bed')} Back to the hotel</button>
 
@@ -2297,7 +2418,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(checkUpdate, 30 * 60000);
 
 /* ---------- view switching ---------- */
-const VIEWS = ['home', 'rides', 'wish', 'pack', 'plan', 'map', 'log', 'buy', 'play', 'more'];
+const VIEWS = ['home', 'rides', 'hacks', 'wish', 'pack', 'plan', 'map', 'log', 'buy', 'play', 'more'];
 let shownOnce = false;
 function show(v) {
   shownOnce = true;
@@ -2311,7 +2432,7 @@ function show(v) {
 function render() {
   if (!T) return;
   const v = state.view;
-  if (v === 'home') renderHome(); else if (v === 'rides') renderRides(); else if (v === 'wish') renderWish(); else if (v === 'pack') renderPack(); else if (v === 'plan') renderPlan(); else if (v === 'map') renderMap(); else if (v === 'log') renderLog(); else if (v === 'buy') renderBuy(); else if (v === 'play') renderPlay(); else if (v === 'more') renderMore();
+  if (v === 'home') renderHome(); else if (v === 'rides') renderRides(); else if (v === 'hacks') renderHacks(); else if (v === 'wish') renderWish(); else if (v === 'pack') renderPack(); else if (v === 'plan') renderPlan(); else if (v === 'map') renderMap(); else if (v === 'log') renderLog(); else if (v === 'buy') renderBuy(); else if (v === 'play') renderPlay(); else if (v === 'more') renderMore();
 }
 function refresh(remote) {
   if (!T) return;
