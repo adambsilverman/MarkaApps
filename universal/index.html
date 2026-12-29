@@ -482,7 +482,7 @@ a.plink:active{color:var(--red)}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
-const BUILD = '20261229132254';
+const BUILD = '20261229132950';
 'use strict';
 /* ================================================================
    Universal Orlando trip app (MarkaApps). One page, no build step.
@@ -2206,7 +2206,8 @@ function welcome(msg) {
   $('#v-plan').hidden = false;
   $('#v-plan').innerHTML = `<div class="pad"><div class="card" style="margin-top:8vh"><h2 class="hand huge">Hi there!</h2>${msg ? `<p class="warn">${esc(msg)}</p>` : ''}<p>This is a private trip planner. Open the trip link (or scan the QR code) a family member sent you. On an iPhone Home Screen icon: tap “I have a link” and paste the trip link.</p><p><a href="../index.html">← Marka’s hub</a></p><div class="acts"><button class="btn primary" data-share>I have a link</button><button class="btn" data-restore>Open a backup</button></div></div></div>`;
 }
-const DEFAULT_DB = 'https://goldstein-tree-default-rtdb.firebaseio.com';
+const DEFAULT_DB = 'https://shmuel-c99c1-default-rtdb.firebaseio.com';
+window.addEventListener('hashchange', () => { if (/^#(join|seed)=/.test(location.hash) && !(conn && location.hash.includes(conn.key))) location.reload(); });
 async function importSeed(h) {
   const [db, b64] = decodeURIComponent(h).split('|');
   const bin = Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
